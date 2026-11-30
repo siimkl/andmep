@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="styles.css?v=14">
   <link rel="stylesheet" href="../api-common.css?v=16">
   <link rel="stylesheet" href="../readability.css?v=3">
+  <link rel="stylesheet" href="../request-flow.css?v=1">
 </head>
 <body>
   <main class="shell" id="app">
@@ -248,19 +249,26 @@ write.csv(andmed, "tsitaadid.csv", row.names = FALSE, fileEncoding = "UTF-8")</c
         <div><h2 id="flowDialogTitle">HTML-ist andmetabeliks</h2><p id="flowDialogDescription">R küsib veebiserverilt lehe HTML-i. Kui vastus saabub, leiab R selle seest selektorite abil tsitaadikirjed.</p></div>
         <div class="flow-status" role="status" aria-live="polite"><span>PÄRINGU OLEK</span><b id="dialogFlowStatus">Valmistab päringut ette</b></div>
       </div>
-      <div class="dialog-flow-stage" id="dialogFlowStage" aria-label="R küsib veebilehe HTML-i ja koostab andmetabeli">
-        <div class="dialog-node dialog-client-node"><span class="dialog-node-icon" id="dialogClientIcon">R</span><small id="dialogClientRole">KLIENT</small><b id="dialogClientName">R</b><em id="dialogClientAction">Saadab GET-päringu</em></div>
-        <div class="dialog-route dialog-route-one"><span class="dialog-route-label"><i>1</i>PÄRING</span></div>
-        <div class="dialog-node dialog-api-node"><span class="dialog-node-icon" id="dialogApiIcon">&lt;/&gt;</span><small id="dialogApiRole">HARJUTUSVEEB</small><b id="dialogApiName">/page/1/</b><em id="dialogApiAction">Server tagastab HTML-i</em></div>
-        <div class="dialog-route dialog-route-two"><span class="dialog-route-label"><i>2</i>ERALDAMINE</span></div>
-        <div class="dialog-node dialog-service-node"><span class="dialog-node-icon" id="dialogServiceIcon">▦</span><small id="dialogServiceRole">TÖÖTLUS R-IS</small><b id="dialogServiceName">rvest</b><em id="dialogServiceAction">Leiab tabeli väljad</em></div>
-        <div class="dialog-packet" aria-hidden="true"><span></span></div>
-        <div class="dialog-response-path"><span>HTML-VASTUS R-ILE</span></div>
+      <div class="request-flow" id="dialogFlowStage" data-processing-side="client" aria-hidden="true">
+        <div class="request-node request-client"><span class="request-icon">R</span><small>Klient</small><b>R</b></div>
+        <div class="request-node request-server"><span class="request-icon">&lt;/&gt;</span><small>Harjutusveeb</small><b id="dialogApiName">/page/1/</b></div>
+        <div class="request-wires">
+          <div class="request-lane request-lane--outbound">
+            <b>Päring serverile</b>
+            <div class="request-track"><span class="request-trail"></span><span class="request-packet-track"><span class="request-packet" data-flow-method>GET</span></span></div>
+          </div>
+          <div class="request-lane request-lane--response">
+            <b>Vastus kliendile</b>
+            <div class="request-track"><span class="request-trail"></span><span class="request-packet-track"><span class="request-packet" data-flow-format>HTML</span></span></div>
+          </div>
+        </div>
+        <div class="request-detail"><span class="request-icon">▦</span><div><small>Töötlus R-is</small><b>rvest</b><small id="dialogServiceAction">Leiab tabeli väljad</small></div></div>
       </div>
       <div class="flow-dialog-footer"><button class="primary-button" id="flowDialogClose" type="button" disabled><span>Koostatakse näidistabelit</span></button></div>
     </div>
   </dialog>
   <script src="../api-nav.js?v=2"></script>
-  <script src="app.js?v=15"></script>
+  <script src="../request-flow.js?v=1"></script>
+  <script src="app.js?v=16"></script>
 </body>
 </html>

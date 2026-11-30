@@ -91,7 +91,9 @@ with tempfile.TemporaryDirectory(prefix="andmep-api1-chrome-") as profile:
 
         def send_get():
             evaluate("getMetadata.click()")
+            assert evaluate("dialogFlowStage.dataset.flowPhase === 'sending' && flowDialogClose.disabled")
             wait_until("flowDialog.open && !flowDialogClose.disabled")
+            assert evaluate("dialogFlowStage.dataset.flowPhase === 'complete'")
             assert evaluate("dialogFlowStatus.textContent === '200 OK'")
             evaluate("flowDialogClose.click()")
             wait_until("!stageCard.hidden && !readingSection.hidden && !flowDialog.open")
@@ -109,11 +111,13 @@ with tempfile.TemporaryDirectory(prefix="andmep-api1-chrome-") as profile:
 
         snapshots = json.loads((ROOT / "dist/api1/pa111-metadata.json").read_text(encoding="utf-8"))
         command("Network.enable")
-        command("Network.setBlockedURLs", {"urls": ["*pa111-metadata.json*"]})
+        command("Network.setBlockedURLs", {"urls": [], "urlPatterns": [
+            {"urlPattern": URL + "pa111-metadata.json?*", "block": True}
+        ]})
         evaluate("getMetadata.click()")
         wait_until("!requestError.hidden && !flowDialog.open")
         assert evaluate("!getMetadata.disabled && !requestLanguage.disabled && stageCard.hidden")
-        command("Network.setBlockedURLs", {"urls": []})
+        command("Network.setBlockedURLs", {"urls": [], "urlPatterns": []})
         send_get()
         assert evaluate("progressValue.textContent") == "33%"
         assert evaluate("""getMetadata.disabled && requestLanguage.disabled

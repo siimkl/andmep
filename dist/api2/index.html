@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="styles.css?v=4">
   <link rel="stylesheet" href="../api-common.css?v=16">
   <link rel="stylesheet" href="../readability.css?v=3">
+  <link rel="stylesheet" href="../request-flow.css?v=1">
 </head>
 <body>
   <main class="shell" id="app">
@@ -156,23 +157,20 @@ Accept: application/json</pre>
           </div>
         </div>
 
-        <div class="flow-stage flow-stage-dialog" id="dialogFlowStage" aria-label="Päring liigub R-ist Statistikaameti API-le, mis koostab vastuse tabeli PA111 põhjal">
-          <div class="node client-node">
-            <span class="node-icon">R</span>
-            <small>KLIENT</small><b>R</b><em>Saadab päringu</em>
+        <div class="request-flow" id="dialogFlowStage" aria-hidden="true">
+          <div class="request-node request-client"><span class="request-icon">R</span><small>Klient</small><b>R</b></div>
+          <div class="request-node request-server"><span class="request-icon">{ }</span><small>API otspunkt</small><b>Statistikaamet</b></div>
+          <div class="request-wires">
+            <div class="request-lane request-lane--outbound">
+              <b>Päring serverile</b>
+              <div class="request-track"><span class="request-trail"></span><span class="request-packet-track"><span class="request-packet" data-flow-method>GET</span></span></div>
+            </div>
+            <div class="request-lane request-lane--response">
+              <b>Vastus kliendile</b>
+              <div class="request-track"><span class="request-trail"></span><span class="request-packet-track"><span class="request-packet" data-flow-format>JSON</span></span></div>
+            </div>
           </div>
-          <div class="route route-one"><span class="route-label"><i>1</i>PÄRING</span></div>
-          <div class="node api-node">
-            <span class="node-icon braces">{ }</span>
-            <small>OTSPUNKT</small><b>Statistikaameti API</b><em>Koostab vastuse</em>
-          </div>
-          <div class="route route-two"><span class="route-label"><i>2</i>TÖÖTLEMINE</span></div>
-          <div class="node service-node">
-            <span class="node-icon">▦</span>
-            <small>ANDMEALLIKAS</small><b>Tabel PA111</b><em>Tabeli kirjeldus ja andmed</em>
-          </div>
-          <div class="packet" aria-hidden="true"><span></span></div>
-          <div class="response-path"><span><i>3</i>VASTUS KLIENDILE</span></div>
+          <div class="request-detail"><span class="request-icon">▦</span><div><small>Andmeallikas</small><b>Tabel PA111</b><small>Tabeli kirjeldus ja andmed</small></div></div>
         </div>
 
         <div class="flow-dialog-footer">
@@ -326,6 +324,7 @@ Accept: application/json</pre>
     </footer>
   </main>
   <script src="../api-nav.js"></script>
-  <script src="app.js?v=6"></script>
+  <script src="../request-flow.js?v=1"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>

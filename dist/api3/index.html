@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="styles.css?v=68">
   <link rel="stylesheet" href="../api-common.css?v=16">
   <link rel="stylesheet" href="../readability.css?v=3">
+  <link rel="stylesheet" href="../request-flow.css?v=1">
 </head>
 <body>
   <main class="shell" id="app">
@@ -351,23 +352,20 @@ Accept: application/json</pre></div>
         </div>
       </div>
 
-      <div class="dialog-flow-stage" id="dialogFlowStage">
-        <div class="dialog-node dialog-client-node">
-          <span class="dialog-node-icon" id="dialogClientIcon">R</span>
-          <small id="dialogClientRole">KLIENT</small><b id="dialogClientName">R</b><em id="dialogClientAction">Saadab päringu</em>
+      <div class="request-flow" id="dialogFlowStage" aria-hidden="true">
+        <div class="request-node request-client"><span class="request-icon">R</span><small>Klient</small><b>R</b></div>
+        <div class="request-node request-server"><span class="request-icon">{ }</span><small>API otspunkt</small><b id="dialogApiName">Statistikaameti API</b></div>
+        <div class="request-wires">
+          <div class="request-lane request-lane--outbound">
+            <b>Päring serverile</b>
+            <div class="request-track"><span class="request-trail"></span><span class="request-packet-track"><span class="request-packet" data-flow-method>GET</span></span></div>
+          </div>
+          <div class="request-lane request-lane--response">
+            <b>Vastus kliendile</b>
+            <div class="request-track"><span class="request-trail"></span><span class="request-packet-track"><span class="request-packet" data-flow-format>JSON</span></span></div>
+          </div>
         </div>
-        <div class="dialog-route dialog-route-one"><span class="dialog-route-label"><i>1</i>PÄRING</span></div>
-        <div class="dialog-node dialog-api-node">
-          <span class="dialog-node-icon" id="dialogApiIcon">{ }</span>
-          <small id="dialogApiRole">OTSPUNKT</small><b id="dialogApiName">Statistikaameti API</b><em id="dialogApiAction">Võtab päringu vastu</em>
-        </div>
-        <div class="dialog-route dialog-route-two"><span class="dialog-route-label"><i>2</i>TÖÖTLEMINE</span></div>
-        <div class="dialog-node dialog-service-node">
-          <span class="dialog-node-icon" id="dialogServiceIcon">PA</span>
-          <small id="dialogServiceRole">ANDMEALLIKAS</small><b id="dialogServiceName">Tabel PA111</b><em id="dialogServiceAction">Sisaldab palgaandmeid</em>
-        </div>
-        <div class="dialog-packet" aria-hidden="true"><span></span></div>
-        <div class="dialog-response-path"><span><i>3</i>VASTUS KLIENDILE</span></div>
+        <div class="request-detail"><span class="request-icon" id="dialogServiceIcon">PA</span><div><small id="dialogServiceRole">Andmeallikas</small><b id="dialogServiceName">Tabel PA111</b><small id="dialogServiceAction">Sisaldab palgaandmeid</small></div></div>
       </div>
 
       <div class="flow-dialog-footer">
@@ -377,6 +375,7 @@ Accept: application/json</pre></div>
     </div>
   </dialog>
   <script src="../api-nav.js"></script>
-  <script src="app.js?v=72"></script>
+  <script src="../request-flow.js?v=1"></script>
+  <script src="app.js?v=73"></script>
 </body>
 </html>

@@ -222,7 +222,7 @@
     syncHeight();
   }
 
-  function openFlowDialog(step) {
+  async function openFlowDialog(step) {
     const config = dialogConfigs[step];
     pendingDialogStep = step;
     running = true;
@@ -231,24 +231,20 @@
     els.dialogFlowStatus.textContent = "Valmistab päringut ette";
     els.flowDialogClose.disabled = true;
     els.flowDialogClose.querySelector("span").textContent = "Koostatakse näidistabelit";
-    els.dialogFlowStage.classList.remove("sending", "returning");
     els.flowDialog.showModal();
-    window.setTimeout(() => {
-      els.dialogFlowStage.classList.add("sending");
-      els.dialogFlowStatus.textContent = "Veebiserver tagastab HTML-i";
-    }, 250);
-    window.setTimeout(() => {
-      els.dialogFlowStage.classList.remove("sending");
-      els.dialogFlowStage.classList.add("returning");
-      els.dialogFlowStatus.textContent = "R seob väljad kirjeteks";
-    }, 1250);
-    window.setTimeout(() => {
-      els.dialogFlowStage.classList.remove("returning");
-      els.dialogFlowStatus.textContent = "Näidistabel on valmis";
-      els.flowDialogClose.querySelector("span").textContent = config.close;
-      els.flowDialogClose.disabled = false;
-      els.flowDialogClose.focus({ preventScroll: true });
-    }, 2200);
+    await window.playRequestFlow(els.dialogFlowStage, els.dialogFlowStatus, {
+      method: "GET",
+      format: "HTML",
+      sending: "R küsib veebiserverilt HTML-i",
+      returning: "Veebiserver saadab HTML-i R-ile",
+      processing: "R eraldab HTML-ist tabeli väljad",
+      arrived: "Näidistabel on valmis",
+      processAfterReturn: true
+    });
+    els.dialogFlowStatus.textContent = "Näidistabel on valmis";
+    els.flowDialogClose.querySelector("span").textContent = config.close;
+    els.flowDialogClose.disabled = false;
+    els.flowDialogClose.focus({ preventScroll: true });
   }
 
   function runStep(step) {

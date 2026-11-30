@@ -3,7 +3,6 @@
 
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
-  const wait = (ms) => new Promise((resolve) => window.setTimeout(resolve, ms));
 
   const TOTAL_STEPS = 4;
   const GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/interactions";
@@ -542,10 +541,10 @@
       method: "GET",
       api: "Statistikaameti API",
       icon: "PA",
-      serviceRole: "ANDMEALLIKAS",
+      serviceRole: "Andmeallikas",
       service: "Tabel PA111",
       serviceAction: "Tabeli kirjeldus ja valikud",
-      processing: "API koostab tabeli kirjelduse",
+      processing: "API loeb tabeli PA111 metaandmeid",
       result: "GET-vastus sisaldab tabeli kirjeldust ja valikukoode.",
       close: "Vaata tabeli kirjeldust"
     },
@@ -553,10 +552,10 @@
       method: "POST",
       api: "Statistikaameti API",
       icon: "PA",
-      serviceRole: "ANDMEALLIKAS",
+      serviceRole: "Andmeallikas",
       service: "Tabel PA111",
       serviceAction: "Valitud andmete allikas",
-      processing: "API koostab vastuse tabeli PA111 põhjal",
+      processing: "API valib tabelist PA111 küsitud andmed",
       result: "POST-vastus sisaldab valitud näitaja ja perioodide väärtusi.",
       close: "Vaata andmeid ja arvutust"
     },
@@ -564,7 +563,7 @@
       method: "POST",
       api: "Gemini API",
       icon: "AI",
-      serviceRole: "VASTUSE KOOSTAJA",
+      serviceRole: "Vastuse koostaja",
       service: "Keelemudel",
       serviceAction: "Koostab selgituse",
       processing: "Keelemudel koostab vastuse",
@@ -574,6 +573,7 @@
   };
 
   function openFlowDialog(config) {
+    $("#flowDialogTitle").textContent = `${config.method}-päringu liikumine`;
     els.dialogFlowStatus.textContent = `${config.method}-päring on teel`;
     els.flowDialogResult.textContent = "";
     els.flowDialogResult.className = "";
@@ -584,8 +584,6 @@
     els.dialogServiceAction.textContent = config.serviceAction;
     els.flowDialogClose.disabled = true;
     els.flowDialogClose.querySelector("span").textContent = "Päring on töötlemisel";
-    els.dialogFlowStage.classList.remove("sending", "returning");
-    $$(".dialog-node", els.dialogFlowStage).forEach((node) => node.classList.remove("flow-active"));
     if (!els.flowDialog.open) els.flowDialog.showModal();
   }
 
@@ -598,47 +596,17 @@
     els.flowDialogClose.focus({ preventScroll: true });
   }
 
-  async function animateDialogFlow(config) {
-    const stage = els.dialogFlowStage;
-    const nodes = $$(".dialog-node", stage);
-    const activate = (index) => nodes.forEach((node, nodeIndex) => node.classList.toggle("flow-active", nodeIndex === index));
-    stage.classList.remove("sending", "returning");
-    void stage.offsetWidth;
-
-    activate(0);
-    els.dialogFlowStatus.textContent = "R saadab päringu";
-    stage.classList.add("sending");
-    await wait(800);
-
-    activate(1);
-    els.dialogFlowStatus.textContent = "Päring jõuab API otspunkti";
-    await wait(800);
-
-    activate(2);
-    els.dialogFlowStatus.textContent = config.processing;
-    await wait(800);
-
-    stage.classList.remove("sending");
-    void stage.offsetWidth;
-    stage.classList.add("returning");
-    els.dialogFlowStatus.textContent = "Vastus liigub tagasi";
-    await wait(900);
-
-    activate(1);
-    await wait(450);
-    activate(0);
-    els.dialogFlowStatus.textContent = "R saab vastuse";
-    await wait(450);
-
-    stage.classList.remove("returning");
-    nodes.forEach((node) => node.classList.remove("flow-active"));
-  }
-
   async function animateFlow(config) {
     els.flowPackage.classList.add("active");
     openFlowDialog(config);
     els.flowMap.classList.add("sending");
-    await animateDialogFlow(config);
+    await window.playRequestFlow(els.dialogFlowStage, els.dialogFlowStatus, {
+      method: config.method,
+      sending: `R saadab ${config.method}-päringu`,
+      processing: config.processing,
+      returning: "API saadab JSON-vastuse R-ile",
+      arrived: "R sai vastuse"
+    });
     els.flowMap.classList.remove("sending");
     els.flowApi.classList.add("active");
   }

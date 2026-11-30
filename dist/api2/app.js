@@ -3,7 +3,6 @@
 
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
-  const wait = (ms) => new Promise(resolve => window.setTimeout(resolve, ms));
 
   const els = {
     progressValue: $("#progressValue"), progressText: $("#progressText"), progressBar: $("#progressBar"), completedCount: $("#completedCount"),
@@ -494,6 +493,7 @@
 
   function openFlowDialog(method) {
     els.flowStatus.textContent = "Päring käib…";
+    $("#flowDialogTitle").textContent = `${method}-päringu liikumine`;
     els.dialogFlowStatus.textContent = `${method}-päring on teel`;
     els.flowDialogResult.textContent = "";
     els.flowDialogResult.className = "";
@@ -518,55 +518,13 @@
 
   async function animateFlow(method) {
     openFlowDialog(method);
-    const stages = [{ stage: els.dialogFlowStage, status: els.dialogFlowStatus }];
-    const flows = stages.map(({ stage, status }) => ({
-      stage,
-      status,
-      nodes: [$(".client-node", stage), $(".api-node", stage), $(".service-node", stage)]
-    }));
-    const activate = index => flows.forEach(flow => {
-      flow.nodes.forEach((node, nodeIndex) => node.classList.toggle("flow-active", nodeIndex === index));
+    await window.playRequestFlow(els.dialogFlowStage, els.dialogFlowStatus, {
+      method,
+      sending: `R saadab ${method}-päringu`,
+      processing: method === "GET" ? "API loeb tabeli PA111 metaandmeid" : "API valib tabelist PA111 küsitud andmed",
+      returning: "API saadab JSON-vastuse R-ile",
+      arrived: "R sai vastuse"
     });
-    const setFlowStatus = text => flows.forEach(flow => { flow.status.textContent = text; });
-
-    flows.forEach(flow => {
-      flow.stage.classList.remove("returning", "sending");
-      flow.nodes.forEach(node => node.classList.remove("flow-active"));
-      void flow.stage.offsetWidth;
-    });
-
-    activate(0);
-    setFlowStatus("Klient saadab päringu");
-    flows.forEach(flow => flow.stage.classList.add("sending"));
-    await wait(800);
-
-    activate(1);
-    setFlowStatus("Päring jõuab API otspunkti");
-    await wait(800);
-
-    activate(2);
-    setFlowStatus("API koostab vastuse tabeli PA111 põhjal");
-    await wait(800);
-
-    flows.forEach(flow => {
-      flow.stage.classList.remove("sending");
-      void flow.stage.offsetWidth;
-      flow.stage.classList.add("returning");
-    });
-    setFlowStatus("Vastus liigub tagasi");
-    await wait(900);
-
-    activate(1);
-    await wait(450);
-    activate(0);
-    setFlowStatus("Klient saab vastuse");
-    await wait(450);
-
-    flows.forEach(flow => {
-      flow.stage.classList.remove("returning");
-      flow.nodes.forEach(node => node.classList.remove("flow-active"));
-    });
-    setFlowStatus("Vastus saabus");
   }
 
   async function loadMetadata() {

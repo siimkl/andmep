@@ -117,11 +117,6 @@
     return savedMetadata;
   }
 
-  function pauseAnimation() {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return Promise.resolve();
-    return new Promise(resolve => window.setTimeout(resolve, 450));
-  }
-
   function updateRequestAvailability() {
     const sent = pendingResponse !== null || completedSteps > 0;
     const disabled = running || sent;
@@ -136,30 +131,39 @@
     running = true;
     updateRequestAvailability();
     flowClose.disabled = true;
+    flowClose.textContent = "Päring on töötlemisel";
     requestError.hidden = true;
     $("#flowDialogResult").textContent = "";
-    flowStatus.textContent = "Brauser saadab päringu";
-    flowStage.classList.add("sending");
+    const animation = new AbortController();
     flowDialog.showModal();
 
     try {
-      const [metadata] = await Promise.all([loadSnapshots(), pauseAnimation()]);
-      flowStage.classList.replace("sending", "returning");
-      flowStatus.textContent = "API saadab vastuse";
-      await pauseAnimation();
+      const [metadata] = await Promise.all([
+        loadSnapshots(),
+        window.playRequestFlow(flowStage, flowStatus, {
+          method: "GET",
+          sending: "Brauser saadab GET-päringu",
+          processing: "API loeb tabeli PA111 metaandmeid",
+          returning: "API saadab JSON-vastuse brauserile",
+          arrived: "Brauser sai vastuse",
+          signal: animation.signal
+        })
+      ]);
       pendingResponse = { address: endpoint(language), body: metadata[language] };
       flowStatus.textContent = "200 OK";
       $("#flowDialogResult").textContent = "Näidisvastus sisaldab tabeli PA111 pealkirja ja muutujaid.";
+      flowClose.textContent = "Vaata JSON-vastust";
       flowClose.disabled = false;
       flowClose.focus();
     } catch {
+      animation.abort();
+      delete flowStage.dataset.flowPhase;
       flowDialog.close();
       requestError.textContent = "Salvestatud näidisvastust ei õnnestunud laadida. Proovi päringut uuesti.";
       requestError.hidden = false;
     } finally {
       running = false;
       updateRequestAvailability();
-      flowStage.classList.remove("sending", "returning");
     }
   }
 
