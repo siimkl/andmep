@@ -139,6 +139,11 @@ with tempfile.TemporaryDirectory(prefix="andmep-api1-chrome-") as profile:
         assert evaluate("!getMetadata.disabled && !requestLanguage.disabled && stageCard.hidden")
         command("Network.setBlockedURLs", {"urls": [], "urlPatterns": []})
         send_get()
+        assert evaluate("""(() => {
+          const request = document.querySelector('.get-lab > .control-card');
+          return Math.abs(request.offsetHeight - stageCard.offsetHeight) <= 1
+            && responseOutput.clientHeight > 400;
+        })()""")
         assert evaluate("progressValue.textContent") == "33%"
         assert evaluate("""getMetadata.disabled && requestLanguage.disabled
           && getMetadata.textContent === 'GET-päring tehtud'

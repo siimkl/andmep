@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Statistikaameti API vastuse töötlemine R-is, Gemini API päringu koostamine ja mudeli selgituse kontrollimine.">
   <title>API 3 · Keelemudeli kasutamine API kaudu</title>
-  <link rel="stylesheet" href="styles.css?v=68">
+  <link rel="stylesheet" href="styles.css?v=69">
   <link rel="stylesheet" href="../api-common.css?v=16">
   <link rel="stylesheet" href="../readability.css?v=3">
   <link rel="stylesheet" href="../request-flow.css?v=1">
@@ -97,7 +97,7 @@ Accept: application/json</pre></div>
         <div class="lesson-nav"><button id="prevLesson" type="button" disabled>Eelmine samm</button><button id="nextLesson" type="button" disabled>Järgmine samm</button></div>
       </aside>
 
-      <section class="stage-card card awaiting-response" id="stageCard" aria-disabled="true" hidden>
+      <section class="stage-card card awaiting-response" id="stageCard" aria-labelledby="stageTitle" aria-disabled="true" tabindex="0" hidden>
         <div class="card-heading">
           <h2 id="stageTitle" tabindex="-1">Päringu vastus</h2>
           <div class="status-chip neutral" id="statusChip" role="status" aria-live="polite">
@@ -145,7 +145,7 @@ Accept: application/json</pre></div>
 
         <div class="workspace-panel terminal" id="consolePanel">
           <div class="terminal-bar"><span></span><span></span><span></span><b id="terminalTitle">vastus.json</b><em id="consoleBadge" class="neutral">—</em></div>
-          <pre id="consoleOutput" aria-live="polite"><code>{
+          <pre id="consoleOutput" aria-live="polite" tabindex="0" aria-labelledby="terminalTitle"><code>{
   "status": "Päringut pole veel saadetud"
 }</code></pre>
         </div>
@@ -153,8 +153,8 @@ Accept: application/json</pre></div>
         <div class="workspace-panel post-response-workspace" id="jsonPanel" hidden>
           <div class="post-response-content">
             <div class="terminal post-response-terminal" aria-label="Statistikaameti POST-päringu JSON-vastus">
-              <div class="terminal-bar"><span></span><span></span><span></span><b>andmed.json</b><em class="success">200 OK</em></div>
-              <pre id="postResponseOutput" aria-live="polite"><code>{}</code></pre>
+              <div class="terminal-bar"><span></span><span></span><span></span><b id="postResponseFile">andmed.json</b><em class="success">200 OK</em></div>
+              <pre id="postResponseOutput" aria-live="polite" aria-labelledby="postResponseFile"><code>{}</code></pre>
             </div>
           </div>
         </div>
@@ -376,6 +376,7 @@ Accept: application/json</pre></div>
   </dialog>
   <script src="../api-nav.js"></script>
   <script src="../request-flow.js?v=1"></script>
-  <script src="app.js?v=73"></script>
+  <script src="app.js?v=74"></script>
+  <script src="../response-layout.js?v=1"></script>
 </body>
 </html>

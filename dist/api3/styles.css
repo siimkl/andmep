@@ -657,7 +657,7 @@ body:has(.flow-dialog[open]){overflow:hidden}
 .post-response-workspace{border:0!important;background:transparent!important;overflow:visible!important}
 .post-response-content{display:grid;gap:12px}
 .post-response-terminal{margin:0;border:1px solid #afc5d4;border-radius:17px;background:#f4f7fa;overflow:hidden}
-.post-response-terminal pre{min-height:360px;max-height:520px;color:#173f73;background:#f8fafc}
+.post-response-terminal pre{color:#173f73;background:#f8fafc}
 .response-value,.response-code{display:inline-block;border-radius:5px;transition:color .18s ease,background-color .18s ease,box-shadow .18s ease,transform .18s ease}
 .response-value{margin:1px 0;padding:0 6px;border:1px solid #e8a04d;color:#843b06;background:#fff0d8;box-shadow:0 2px 6px rgba(132,59,6,.1);font-weight:850;cursor:help}
 .response-value:hover,.response-value:focus-visible,.response-value.is-linked{color:#fff;background:#d75b0a;box-shadow:0 0 0 3px rgba(238,126,36,.24),0 6px 14px rgba(132,59,6,.22);outline:none;transform:translateY(-1px)}
@@ -730,11 +730,12 @@ body:has(.flow-dialog[open]){overflow:hidden}
 
 /* Keep the live response beside the current lesson on desktop. */
 @media(min-width:1001px){
+  .lab-grid > .control-card { align-self: start; }
   .stage-card{
     position:sticky;
     top:12px;
     align-self:start;
-    max-height:calc(100dvh - 24px);
+    max-height:min(var(--request-card-height, 100dvh), calc(100dvh - 24px));
     overflow:auto;
     overscroll-behavior:contain;
     scrollbar-gutter:stable;
@@ -864,7 +865,7 @@ body:has(.flow-dialog[open]){overflow:hidden}
 .data-summary p, .model-result p { color: #38546b; }
 .data-summary .comparison-note, .model-result .comparison-note { margin-bottom: 0; }
 .data-summary .comparison-note { font-weight: 700; }
-.data-table-wrap { max-height: 17rem; overflow: auto; }
+.data-table-wrap { overflow: auto; }
 
 .data-table {
   width: 100%;
@@ -890,7 +891,14 @@ body:has(.flow-dialog[open]){overflow:hidden}
 }
 
 .data-table thead th { background: #e6eff6; }
-.post-response-terminal pre { min-height: 0; max-height: 17rem; }
+.stage-card .terminal > pre {
+  min-height: 0;
+  max-height: none;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1000px) {
+  .stage-card #consoleOutput { max-height: max(22rem, 65svh); }
+}
 .terminal-bar em { white-space: nowrap; }
 
 .response-next-cue {

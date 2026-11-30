@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Statistikaameti API vastusest R-i andmetabeli koostamine ja palgamuutuse arvutamine.">
   <title>API 2 · API-andmete töötlemine R-is</title>
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
   <link rel="stylesheet" href="../api-common.css?v=16">
   <link rel="stylesheet" href="../readability.css?v=3">
   <link rel="stylesheet" href="../request-flow.css?v=1">
@@ -41,9 +41,9 @@
     </nav>
 
     <section class="lab-grid result-pending" aria-label="API päringu simulatsioon">
-      <div class="stage-card card awaiting-response" aria-disabled="true" hidden>
+      <section class="stage-card card awaiting-response" aria-labelledby="responseTitle" aria-disabled="true" tabindex="0" hidden>
         <div class="card-heading">
-          <h2>Päringu vastus</h2>
+          <h2 id="responseTitle">Päringu vastus</h2>
           <div class="flow-status" role="status" aria-live="polite">
             <span>VASTUSE OLEK</span>
             <b id="flowStatus">Päringut pole veel saadetud</b>
@@ -57,7 +57,7 @@
 
         <div class="terminal" aria-label="API vastus">
           <div class="terminal-bar"><span></span><span></span><span></span><b id="terminalTitle">vastus.json</b><em id="statusBadge" class="neutral">—</em></div>
-          <pre id="responseOutput"><code>{
+          <pre id="responseOutput" tabindex="0" aria-labelledby="terminalTitle"><code>{
   "status": "Päringut pole veel saadetud"
 }</code></pre>
         </div>
@@ -78,7 +78,7 @@
             <pre class="r-code" tabindex="0" aria-label="R-koodi näide"><code id="rExampleCode"></code></pre>
           </details>
         </section>
-      </div>
+      </section>
 
       <aside class="control-card card">
         <div class="control-head">
@@ -325,6 +325,7 @@ Accept: application/json</pre>
   </main>
   <script src="../api-nav.js"></script>
   <script src="../request-flow.js?v=1"></script>
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=8"></script>
+  <script src="../response-layout.js?v=1"></script>
 </body>
 </html>

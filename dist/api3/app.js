@@ -533,6 +533,8 @@
 
   function showResponsePanel(panelId) {
     $$(".workspace-panel").forEach((panel) => { panel.hidden = panel.id !== panelId; });
+    els.stageCard.scrollTop = 0;
+    els.consoleOutput.scrollTop = 0;
     syncHeight();
   }
 

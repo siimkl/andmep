@@ -2229,7 +2229,7 @@ footer { padding-top: 24px; }
 }
 .get-lab {
   grid-template-columns: minmax(0, .8fr) minmax(0, 1.32fr);
-  align-items: start;
+  align-items: stretch;
 }
 .get-lab .control-card,
 .get-lab .get-response,
@@ -2288,7 +2288,7 @@ footer { padding-top: 24px; }
 }
 .get-response .terminal pre {
   min-height: 0;
-  max-height: 24rem;
+  max-height: clamp(24rem, 54svh, 34rem);
   overflow: auto;
   white-space: pre;
 }
@@ -2471,5 +2471,5 @@ footer { padding-top: 24px; }
   .get-steps { grid-template-columns: minmax(0, 1fr); }
   .get-steps .step { min-height: 44px; }
   .get-code-fields, .get-exercise #periodOptions { grid-template-columns: minmax(0, 1fr); }
-  .get-response .terminal pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .get-response .terminal pre { max-height: max(24rem, 65svh); white-space: pre-wrap; overflow-wrap: anywhere; }
 }

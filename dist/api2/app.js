@@ -8,7 +8,7 @@
     progressValue: $("#progressValue"), progressText: $("#progressText"), progressBar: $("#progressBar"), completedCount: $("#completedCount"),
     currentStepLabel: $("#currentStepLabel"),
     resetButton: $("#resetButton"),
-    labGrid: $(".lab-grid"), stageCard: $(".stage-card"), controlCard: $(".control-card"), flowStatus: $("#flowStatus"),
+    labGrid: $(".lab-grid"), stageCard: $(".stage-card"), flowStatus: $("#flowStatus"),
     flowDialog: $("#flowDialog"), dialogFlowStage: $("#dialogFlowStage"), dialogFlowStatus: $("#dialogFlowStatus"),
     flowDialogResult: $("#flowDialogResult"), flowDialogClose: $("#flowDialogClose"),
     responseContext: $("#responseContext"), responseContextLabel: $("#responseContextLabel"), responseContextText: $("#responseContextText"),
@@ -445,14 +445,13 @@
       .forEach(item => item.classList.toggle("is-linked", active));
   }
   function setResponseContext(label, text, kind = "neutral") {
-    const fillDesktopHeight = kind === "metadata" && window.matchMedia("(min-width: 1041px)").matches;
-    const controlHeight = fillDesktopHeight ? els.controlCard.getBoundingClientRect().height : null;
     els.responseContextLabel.textContent = label;
     els.responseContextText.textContent = text;
     els.responseContext.className = `response-context ${kind}`;
     els.stageCard.classList.remove("response-neutral", "response-metadata", "response-data", "response-error");
     els.stageCard.classList.add(`response-${kind}`);
-    els.stageCard.style.height = fillDesktopHeight ? `${controlHeight}px` : "";
+    els.stageCard.scrollTop = 0;
+    els.responseOutput.scrollTop = 0;
   }
   function highlightNext(target = null) {
     $$(".is-next").forEach(item => item.classList.remove("is-next"));

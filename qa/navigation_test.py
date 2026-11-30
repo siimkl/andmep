@@ -75,6 +75,21 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
             result = command("Page.captureScreenshot", {"format": "png", "captureBeyondViewport": False})
             (ROOT / "qa" / name).write_bytes(base64.b64decode(result["data"]))
 
+        def assert_response_fits(json_id):
+            metrics = evaluate(f"""new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => {{
+              const json = document.getElementById("{json_id}");
+              const control = document.querySelector(".lab-grid > .control-card");
+              const response = document.querySelector(".lab-grid > .stage-card");
+              resolve({{
+                requestHeight: control.getBoundingClientRect().height,
+                responseHeight: response.getBoundingClientRect().height,
+                jsonHeight: json.clientHeight,
+                jsonContentHeight: json.scrollHeight
+              }});
+            }})))""")
+            assert metrics["responseHeight"] <= metrics["requestHeight"] + 1, metrics
+            assert metrics["jsonHeight"] >= metrics["jsonContentHeight"] - 1, metrics
+
         def wait_for_counter(expected):
             for _ in range(75):
                 actual = evaluate("document.querySelector('.control-head .stage-counter').textContent.trim()")
@@ -115,6 +130,14 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
         def assert_api2_result():
             evaluate("flowDialogClose.click()")
             submit_api2_request()
+            assert_response_fits("responseOutput")
+            assert evaluate("""(() => {
+              const response = document.querySelector(".stage-card");
+              return response.scrollHeight <= response.clientHeight + 1;
+            })()""")
+            evaluate("document.querySelectorAll('.control-card .full-request-preview').forEach(panel => panel.open = false)")
+            assert_response_fits("responseOutput")
+            evaluate("document.querySelectorAll('.control-card .full-request-preview').forEach(panel => panel.open = true)")
             result = evaluate(r"""({
               rows: [...rTableRows.rows].map(row => [...row.cells].map(cell => cell.textContent.replace(/\s+/g, ' '))),
               values: JSON.parse(responseOutput.textContent).value,
@@ -136,7 +159,8 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
             command("Emulation.setDeviceMetricsOverride", {"width": 390, "height": 844, "deviceScaleFactor": 1, "mobile": True})
             evaluate("rResult.scrollIntoView({block:'start', behavior:'instant'})")
             assert evaluate("""document.documentElement.scrollWidth === document.documentElement.clientWidth
-              && document.querySelector('.r-result-table').getBoundingClientRect().right <= innerWidth""")
+              && document.querySelector('.r-result-table').getBoundingClientRect().right <= innerWidth
+              && responseOutput.clientHeight >= responseOutput.scrollHeight - 1""")
             screenshot("api2-r-result-mobile.png")
             command("Emulation.setDeviceMetricsOverride", {"width": 1440, "height": 1000, "deviceScaleFactor": 1, "mobile": False})
 
@@ -190,6 +214,7 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
             wait_for_counter("SAMM 3 / 4")
             run_dialog_step(3)
             wait_for_counter("SAMM 4 / 4")
+            assert_response_fits("postResponseOutput")
             result = evaluate(r"""({
               rows: [...dataRows.rows].map(row => [...row.cells].map(c => c.textContent.replace(/\s+/g, ' '))),
               values: JSON.parse(postResponseOutput.textContent).value,
@@ -205,6 +230,7 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
             assert "+236 € (+11,8%)" in result["change"] and result["chartRemoved"] and result["choicesLocked"], result
 
             run_dialog_step(4)
+            assert_response_fits("consoleOutput")
             assert evaluate("""!modelResult.hidden && !dataSummary.hidden
               && modelAnswer.textContent.includes('+236 € (+11,8%)')
               && JSON.parse(consoleOutput.textContent).steps[0].content[0].text === modelAnswer.textContent
