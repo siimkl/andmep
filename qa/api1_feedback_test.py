@@ -109,6 +109,26 @@ with tempfile.TemporaryDirectory(prefix="andmep-api1-chrome-") as profile:
             for kind in ("mousePressed", "mouseReleased"):
                 command("Input.dispatchMouseEvent", {"type": kind, "button": "left", "clickCount": 1, **point})
 
+        def assert_empty_selection():
+            assert evaluate("""indicatorSelect.value === '' && activitySelect.value === ''
+              && !periodOptions.querySelector('input:checked') && clearPeriods.disabled
+              && [selectedIndicatorCode, selectedActivityCode, selectedPeriodCodes].every(
+                item => item.textContent === 'Valik puudub')
+              && selectionMath.textContent === '0 × 0 × 0' && valueCount.textContent === '= 0 väärtust'
+              && !readingForm.querySelector('[aria-invalid]') && readingFeedback.hidden && nextSelectionTask.hidden""")
+
+        def set_selection(indicator, activity, periods):
+            assert evaluate(f"""(([indicator, activity, periods]) => {{
+              indicatorSelect.value = indicator;
+              indicatorSelect.dispatchEvent(new Event('change', {{bubbles:true}}));
+              activitySelect.value = activity;
+              activitySelect.dispatchEvent(new Event('change', {{bubbles:true}}));
+              for (const input of periodOptions.querySelectorAll('input')) {{
+                if (input.checked !== periods.includes(input.value)) input.click();
+              }}
+              return selectedPeriodCodes.textContent === periods.join(', ');
+            }})({json.dumps([indicator, activity, periods])})""")
+
         snapshots = json.loads((ROOT / "dist/api1/pa111-metadata.json").read_text(encoding="utf-8"))
         command("Network.enable")
         command("Network.setBlockedURLs", {"urls": [], "urlPatterns": [
@@ -133,9 +153,15 @@ with tempfile.TemporaryDirectory(prefix="andmep-api1-chrome-") as profile:
         screenshot("api1-selection-first-task.png")
         assert evaluate("JSON.parse(responseOutput.textContent)") == snapshots["et"]
         assert evaluate("liveResponse.href") == "https://andmed.stat.ee/api/v1/et/stat/PA111"
-        assert evaluate("""indicatorSelect.options.length === 12 && activitySelect.options.length === 20
+        assert evaluate("""indicatorSelect.options.length === 13 && activitySelect.options.length === 21
+          && indicatorSelect.selectedOptions[0].textContent === 'Vali näitaja'
+          && activitySelect.selectedOptions[0].textContent === 'Vali tegevusala'
           && periodOptions.querySelectorAll('input').length === 22 && periodOptions.children.length === 6""")
         assert evaluate("selectionCounts.textContent") == "12 näitajat · 20 tegevusala · 22 vaatlusperioodi"
+        assert_empty_selection()
+        click_visible("#checkSelection")
+        assert evaluate("nextSelectionTask.hidden && readingFeedback.textContent.startsWith('Vali näitaja ja tegevusala.')")
+        set_selection("GR_W_AVG", "TOTAL", ["2024Q2", "2025Q2", "2026Q2"])
         assert evaluate("selectionMath.textContent + ' ' + valueCount.textContent") == "1 × 1 × 3 = 3 väärtust"
         assert evaluate("selectedPeriodCodes.textContent") == "2024Q2, 2025Q2, 2026Q2"
         assert evaluate("""Array.from(periodOptions.querySelectorAll('input:checked + span .period-checkmark'))
@@ -170,6 +196,7 @@ with tempfile.TemporaryDirectory(prefix="andmep-api1-chrome-") as profile:
         assert evaluate("JSON.parse(responseOutput.textContent)") == snapshots["en"]
         assert evaluate("liveResponse.href") == "https://andmed.stat.ee/api/v1/en/stat/PA111"
         assert evaluate("getMetadata.disabled && requestLanguage.disabled")
+        assert_empty_selection()
         evaluate("""(() => {
           indicatorSelect.value = 'GR_W_D5';
           indicatorSelect.dispatchEvent(new Event('change', {bubbles:true}));
@@ -193,24 +220,14 @@ with tempfile.TemporaryDirectory(prefix="andmep-api1-chrome-") as profile:
             "readingFeedback.textContent"
         )
 
-        def select_for_task(indicator, activity, periods):
-            assert evaluate(f"""(([indicator, activity, periods]) => {{
-              indicatorSelect.value = indicator;
-              indicatorSelect.dispatchEvent(new Event('change', {{bubbles:true}}));
-              activitySelect.value = activity;
-              activitySelect.dispatchEvent(new Event('change', {{bubbles:true}}));
-              for (const input of periodOptions.querySelectorAll('input')) {{
-                if (input.checked !== periods.includes(input.value)) input.click();
-              }}
-              return selectedPeriodCodes.textContent === periods.join(', ');
-            }})({json.dumps([indicator, activity, periods])})""")
-            evaluate("checkSelection.click()")
-
-        select_for_task("GR_W_AVG", "TOTAL", ["2024Q2", "2025Q2", "2026Q2"])
+        set_selection("GR_W_AVG", "TOTAL", ["2024Q2", "2025Q2", "2026Q2"])
+        evaluate("checkSelection.click()")
         assert evaluate("!nextSelectionTask.hidden && valueCount.textContent === '= 3 väärtust'")
         evaluate("nextSelectionTask.click()")
         assert evaluate("selectionTaskCount.textContent") == "Ülesanne 2 / 3"
-        select_for_task("GR_W_D5", "P", ["2024Q2", "2026Q2"])
+        assert_empty_selection()
+        set_selection("GR_W_D5", "P", ["2024Q2", "2026Q2"])
+        evaluate("checkSelection.click()")
         assert evaluate("nextSelectionTask.hidden && periodField.getAttribute('aria-invalid') === 'true'")
         assert evaluate("readingFeedback.textContent") == (
             "Lisa 2025. aasta II kvartal. Eemalda 2024. aasta II kvartal."
@@ -225,7 +242,9 @@ with tempfile.TemporaryDirectory(prefix="andmep-api1-chrome-") as profile:
         assert evaluate("!nextSelectionTask.hidden && valueCount.textContent === '= 2 väärtust'")
         evaluate("nextSelectionTask.click()")
         assert evaluate("selectionTaskCount.textContent") == "Ülesanne 3 / 3"
-        select_for_task("NR_EMPL", "F", ["2025Q1", "2025Q2", "2025Q3", "2025Q4"])
+        assert_empty_selection()
+        set_selection("NR_EMPL", "F", ["2025Q1", "2025Q2", "2025Q3", "2025Q4"])
+        evaluate("checkSelection.click()")
         assert evaluate("""!quizSection.hidden && progressValue.textContent === '67%'
           && !selectionComplete.hidden && continueToSelection.hidden && valueCount.textContent === '= 4 väärtust'""")
         evaluate("readingSection.scrollIntoView({block:'start', behavior:'instant'})")
@@ -254,10 +273,11 @@ with tempfile.TemporaryDirectory(prefix="andmep-api1-chrome-") as profile:
           && selectionTaskCount.textContent === 'Ülesanne 1 / 3'""")
         send_get()
         assert evaluate("JSON.parse(responseOutput.textContent)") == snapshots["et"]
-        assert evaluate("indicatorSelect.value === 'GR_W_AVG' && activitySelect.value === 'TOTAL' && valueCount.textContent === '= 3 väärtust'")
+        assert_empty_selection()
+        set_selection("GR_W_AVG", "TOTAL", ["2024Q2", "2025Q2", "2026Q2"])
         click_visible("#checkSelection")
         assert evaluate("!nextSelectionTask.hidden && readingFeedback.classList.contains('success')")
-        print("API 1 passed in both languages, including request lock, failed-request retry, ordered tasks and reset.")
+        print("API 1 passed in both languages, including empty selections at every task, failed-request retry and reset.")
     finally:
         process.terminate()
         process.wait(timeout=10)

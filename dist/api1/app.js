@@ -28,7 +28,7 @@
 
   const selectionTasks = [
     {
-      prompt: "Kontrolli, et algvalik sisaldab kõigi tegevusalade keskmist brutokuupalka 2024., 2025. ja 2026. aasta II kvartalis.",
+      prompt: "Vali kõigi tegevusalade keskmine brutokuupalk 2024., 2025. ja 2026. aasta II kvartalis.",
       indicator: "GR_W_AVG",
       activity: "TOTAL",
       periods: ["2024Q2", "2025Q2", "2026Q2"]
@@ -198,22 +198,21 @@
     return $$("#periodOptions input:checked").map(input => input.value);
   }
 
-  function fillSelect(select, variable, code) {
+  function fillSelect(select, variable, prompt) {
+    const placeholder = new Option(prompt, "", true, true);
+    placeholder.disabled = true;
     const options = variable.values.map((value, index) => {
       return new Option(variable.valueTexts[index] + " · " + value, value);
     });
-    select.replaceChildren(...options);
-    if (variable.values.includes(code)) select.value = code;
+    select.replaceChildren(placeholder, ...options);
   }
 
   function renderSelectionChoices() {
     const [indicator, activity, period] = ["Näitaja", "Tegevusala", "Vaatlusperiood"].map(code =>
       response.body.variables.find(variable => variable.code === code)
     );
-    const initial = selectionTasks[0];
-    const checkedPeriods = new Set(initial.periods);
-    fillSelect(indicatorSelect, indicator, initial.indicator);
-    fillSelect(activitySelect, activity, initial.activity);
+    fillSelect(indicatorSelect, indicator, "Vali näitaja");
+    fillSelect(activitySelect, activity, "Vali tegevusala");
 
     const years = new Map();
     period.values.forEach((code, index) => {
@@ -234,7 +233,6 @@
         const input = document.createElement("input");
         input.type = "checkbox";
         input.value = code;
-        input.checked = checkedPeriods.has(code);
         input.setAttribute("aria-label", name);
         const text = document.createElement("span");
         text.className = "period-label";
@@ -259,13 +257,15 @@
 
   function updateSelectionSummary() {
     const periods = selectedPeriods();
-    const count = periods.length;
-    clearPeriods.disabled = count === 0;
-    $("#selectedIndicatorCode").textContent = indicatorSelect.value;
-    $("#selectedActivityCode").textContent = activitySelect.value;
-    $("#selectedPeriodCodes").textContent = count ? periods.join(", ") : "Valik puudub";
-    $("#selectionMath").textContent = "1 × 1 × " + count;
-    $("#valueCount").textContent = "= " + count + (count === 1 ? " väärtus" : " väärtust");
+    const indicators = indicatorSelect.value ? 1 : 0;
+    const activities = activitySelect.value ? 1 : 0;
+    const total = indicators * activities * periods.length;
+    clearPeriods.disabled = periods.length === 0;
+    $("#selectedIndicatorCode").textContent = indicatorSelect.value || "Valik puudub";
+    $("#selectedActivityCode").textContent = activitySelect.value || "Valik puudub";
+    $("#selectedPeriodCodes").textContent = periods.length ? periods.join(", ") : "Valik puudub";
+    $("#selectionMath").textContent = [indicators, activities, periods.length].join(" × ");
+    $("#valueCount").textContent = "= " + total + (total === 1 ? " väärtus" : " väärtust");
   }
 
   function clearSelectionFeedback() {
@@ -281,6 +281,8 @@
     $("#selectionActions").hidden = !task;
     $("#selectionComplete").hidden = Boolean(task);
     if (!task) return;
+    readingForm.reset();
+    updateSelectionSummary();
     $("#selectionTaskCount").textContent = "Ülesanne " + (selectionTaskIndex + 1) + " / " + selectionTasks.length;
     $("#selectionTaskPrompt").textContent = task.prompt;
   }
@@ -300,13 +302,15 @@
     const extraPeriods = periods.filter(code => !task.periods.includes(code));
     periodField.setAttribute("aria-invalid", String(Boolean(missingPeriods.length || extraPeriods.length)));
     const checks = [
-      { field: indicatorSelect, label: "näitajat", correct: indicatorSelect.value === task.indicator },
-      { field: activitySelect, label: "tegevusala", correct: activitySelect.value === task.activity }
+      { field: indicatorSelect, name: "näitaja", label: "näitajat", correct: indicatorSelect.value === task.indicator },
+      { field: activitySelect, name: "tegevusala", label: "tegevusala", correct: activitySelect.value === task.activity }
     ];
     checks.forEach(({ field, correct }) => field.setAttribute("aria-invalid", String(!correct)));
 
     const hints = [];
-    const fields = checks.filter(check => !check.correct).map(check => check.label);
+    const missingFields = checks.filter(check => !check.field.value).map(check => check.name);
+    const fields = checks.filter(check => check.field.value && !check.correct).map(check => check.label);
+    if (missingFields.length) hints.push("Vali " + listFormat.format(missingFields) + ".");
     if (fields.length) hints.push("Kontrolli uuesti " + listFormat.format(fields) + ".");
     if (missingPeriods.length) hints.push("Lisa " + describePeriods(missingPeriods) + ".");
     if (extraPeriods.length) hints.push("Eemalda " + describePeriods(extraPeriods) + ".");
