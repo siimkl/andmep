@@ -2421,6 +2421,18 @@ footer { padding-top: 24px; }
 .get-question-count {
   color: #38546b;
 }
+.get-quiz-excerpt {
+  max-width: 42rem;
+  margin: .6rem 0 .85rem;
+  padding: .75rem;
+  border: 1px solid #b8ccd9;
+  border-radius: 8px;
+  background: #f5f9fb;
+  color: #102f55;
+  font: .875rem/1.5 "DM Mono", monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 .get-answers {
   display: grid;
   gap: .5rem;

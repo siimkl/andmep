@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Harjutus Statistikaameti API GET-päringu koostamiseks ja tabeli kirjelduse lugemiseks JSON-vastusest.">
   <title>API 1 · GET-päring Statistikaameti API-s</title>
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=9">
   <link rel="stylesheet" href="../api-common.css?v=16">
   <link rel="stylesheet" href="../readability.css?v=3">
   <link rel="stylesheet" href="../request-flow.css?v=1">
@@ -143,8 +143,10 @@ Accept: application/json</pre>
     <section class="card get-exercise practice-suite" id="quizSection" aria-labelledby="practiceTitle" hidden>
       <h2 id="practiceTitle" tabindex="-1">GET-päringu lühitest</h2>
       <div id="quizQuestion">
+        <p>Vastamisel saad kasutada ülal kuvatud tabeli PA111 metaandmeid.</p>
         <p class="get-question-count" id="quizCount"></p>
         <h3 id="quizPrompt" tabindex="-1"></h3>
+        <pre class="get-quiz-excerpt" id="quizExcerpt" aria-label="JSON-i väljavõte" hidden></pre>
         <div class="get-answers" id="quizOptions" role="group" aria-labelledby="quizPrompt"></div>
         <p id="quizFeedback" class="feedback" role="status" hidden></p>
         <button class="quiz-next" id="quizNext" type="button" hidden>Järgmine küsimus</button>
@@ -187,6 +189,6 @@ Accept: application/json</pre>
   </main>
   <script src="../api-nav.js"></script>
   <script src="../request-flow.js?v=1"></script>
-  <script src="app.js?v=11"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>

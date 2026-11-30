@@ -250,16 +250,36 @@ with tempfile.TemporaryDirectory(prefix="andmep-api1-chrome-") as profile:
         evaluate("readingSection.scrollIntoView({block:'start', behavior:'instant'})")
         screenshot("api1-selection-desktop.png")
 
-        evaluate("quizOptions.children[1].click()")
-        assert evaluate("!quizFeedback.hidden && !quizNext.hidden && quizCount.textContent === 'Küsimus 1 / 3'")
-        time.sleep(1.9)
-        assert evaluate("quizCount.textContent === 'Küsimus 1 / 3'")
-        evaluate("quizNext.click()")
-        for answer in (1, 2):
+        answers = (1, 1, 2, 0, 2, 1, 0, 2, 1, 0)
+        excerpts = {6: "Tegevusala", 7: "Näitaja"}
+        for number, answer in enumerate(answers, start=1):
+            assert evaluate("quizCount.textContent") == f"Küsimus {number} / 10"
+            assert evaluate("quizNext.hidden && quizFeedback.hidden")
+            if number in excerpts:
+                assert evaluate("!quizExcerpt.hidden")
+                excerpt = evaluate("JSON.parse(quizExcerpt.textContent)")
+                assert excerpt["code"] == excerpts[number]
+                variable = next(v for v in snapshots["et"]["variables"] if v["code"] == excerpt["code"])
+                names_by_code = dict(zip(variable["values"], variable["valueTexts"]))
+                assert excerpt["valueTexts"] == [names_by_code[code] for code in excerpt["values"]]
+                if number == 7:
+                    command("Emulation.setDeviceMetricsOverride", {"width": 320, "height": 700, "deviceScaleFactor": 1, "mobile": False})
+                    assert evaluate("quizExcerpt.scrollWidth <= quizExcerpt.clientWidth")
+                    assert evaluate("document.documentElement.scrollWidth <= innerWidth")
+                    command("Emulation.setDeviceMetricsOverride", {"width": 1440, "height": 1000, "deviceScaleFactor": 1, "mobile": False})
+            else:
+                assert evaluate("quizExcerpt.hidden")
             evaluate(f"quizOptions.children[{answer}].click()")
+            assert evaluate("!quizFeedback.hidden && !quizNext.hidden")
+            feedback_class = "error" if number == 1 else "success"
+            assert evaluate(f"quizFeedback.classList.contains('{feedback_class}')")
+            assert evaluate("quizNext.textContent") == ("Lõpeta lühitest" if number == 10 else "Järgmine küsimus")
+            if number == 1:
+                time.sleep(1.9)
+                assert evaluate("quizCount.textContent") == "Küsimus 1 / 10"
             evaluate("quizNext.click()")
         assert evaluate("!quizSummary.hidden && progressValue.textContent === '100%'")
-        assert "2 / 3" in evaluate("quizScore.textContent")
+        assert "9 / 10" in evaluate("quizScore.textContent")
 
         command("Emulation.setDeviceMetricsOverride", {"width": 390, "height": 844, "deviceScaleFactor": 1, "mobile": True})
         assert evaluate("document.documentElement.scrollWidth <= innerWidth")
@@ -277,7 +297,7 @@ with tempfile.TemporaryDirectory(prefix="andmep-api1-chrome-") as profile:
         set_selection("GR_W_AVG", "TOTAL", ["2024Q2", "2025Q2", "2026Q2"])
         click_visible("#checkSelection")
         assert evaluate("!nextSelectionTask.hidden && readingFeedback.classList.contains('success')")
-        print("API 1 passed in both languages, including empty selections at every task, failed-request retry and reset.")
+        print("API 1 passed in both languages, including task resets, request retry and all 10 quiz questions.")
     finally:
         process.terminate()
         process.wait(timeout=10)

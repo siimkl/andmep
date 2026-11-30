@@ -49,7 +49,7 @@
   const quiz = [
     {
       prompt: "Mida sisaldab tabeli PA111 GET-vastus?",
-      options: ["Tabeli muutujad ja lubatud valikud", "Palga suurus igal kvartalil", "Andmetest koostatud joonis"],
+      options: ["Tabeli muutujad ja lubatud valikud", "Kõigi tegevusalade kvartalipalgad", "Ainult tabeli pealkiri ja andmete uuendamise aeg"],
       correct: 0,
       explanation: "See otspunkt tagastab metaandmed ehk tabeli kirjelduse, sealhulgas valikute koodid ja nimetused."
     },
@@ -60,10 +60,85 @@
       explanation: "Olekukood kirjeldab päringu tulemust. Vastuse sisu tuleb vaadata JSON-ist."
     },
     {
-      prompt: "GET-päring tagastas 404 Not Found. Mida tasub kõigepealt kontrollida?",
-      options: ["Kvartali palgaväärtust", "JSON-i taandeid", "Päringu aadressi ja tabeli tunnust"],
+      prompt: "Päring GET /api/v1/et/stat/PA11 tagastas 404 Not Found. Mida tasub kõigepealt kontrollida?",
+      options: ["Kas valitud kvartalis on palgaandmeid", "Kas vastuse keele tähis peaks olema en", "Kas aadressis on õige tabeli tunnus"],
       correct: 2,
-      explanation: "404 tähendab, et aadressilt ei leitud soovitud ressurssi. Näiteks võib aadressis olla vale tabeli tunnus."
+      explanation: "404 tähendab, et aadressilt ei leitud soovitud ressurssi. Selle tabeli tunnus on PA111."
+    },
+    {
+      prompt: "Soovid sama tabeli metaandmeid inglise keeles ja JSON-vormingus. Mis peaks muutuma?",
+      options: [
+        "Aadressis asendan et tähisega en. Päis Accept: application/json jääb samaks.",
+        "Aadress jääb samaks ja päiseks saab Accept: en.",
+        "Aadress ja päis jäävad samaks. Päringukehasse lisatakse language: en."
+      ],
+      correct: 0,
+      explanation: "Selles otspunktis määrab vastuse keele aadressi osa et või en. Päis Accept: application/json ütleb, millises vormingus klient vastust ootab."
+    },
+    {
+      prompt: "Kust leiad GET-vastuses tabeli tegevusalade lubatud valikud?",
+      options: [
+        "Väljalt title, mis sisaldab tabeli pealkirja ja tegevusalade koode.",
+        "Muutuja Näitaja väljadelt values ja valueTexts.",
+        "Massiivi variables objektist, mille välja code väärtus on Tegevusala."
+      ],
+      correct: 2,
+      explanation: "Massiiv variables koondab tabeli muutujad. Igal muutujal on oma valikukoodid ja nimetused."
+    },
+    {
+      prompt: "Milline kood vastab selles väljavõttes ehitusele?",
+      excerpt: `{
+  "code": "Tegevusala",
+  "values": ["C", "F", "P"],
+  "valueTexts": ["Töötlev tööstus", "Ehitus", "Haridus"]
+}`,
+      options: ["C", "F", "P"],
+      correct: 1,
+      explanation: "Kood ja nimetus paiknevad oma massiivides samal kohal. Teisele nimetusele „Ehitus“ vastab teine kood F."
+    },
+    {
+      prompt: "Mida näitab koodiga GR_W_AVG_SM valitud näitaja 2025. aasta II kvartali puhul?",
+      excerpt: `{
+  "code": "Näitaja",
+  "values": ["GR_W_AVG", "GR_W_AVG_SM"],
+  "valueTexts": [
+    "Keskmine brutokuupalk, eurot",
+    "Keskmise brutokuupalga muutus võrreldes eelmise aasta sama perioodiga, %"
+  ]
+}`,
+      options: [
+        "Keskmise brutokuupalga muutust protsentides võrreldes 2024. aasta II kvartaliga.",
+        "Keskmist brutokuupalka eurodes 2025. aasta II kvartalis.",
+        "Keskmise brutokuupalga muutust protsentides võrreldes 2025. aasta I kvartaliga."
+      ],
+      correct: 0,
+      explanation: "Nimetus annab nii ühiku kui ka võrdlusperioodi. Eelmise aasta sama periood on siin 2024. aasta II kvartal."
+    },
+    {
+      prompt: "Näidisvastuses on vaatlusperioodide seas 2026Q1 ja 2026Q2, kuid puudub 2026Q3. Mida saab selle põhjal järeldada?",
+      options: [
+        "Tabeli värskeimates metaandmetes puudub 2026Q3 kindlasti ka praegu.",
+        "Tabelis on 2026. aasta III kvartali palgaväärtus 0 eurot.",
+        "Selle näidisvastuse põhjal saab valida 2026Q1 ja 2026Q2. Värskeimaid perioode tuleb kontrollida ajakohasest vastusest."
+      ],
+      correct: 2,
+      explanation: "Väli values loetleb vastuses pakutavad perioodikoodid. Salvestatud näidisvastus võib olla vanem kui Statistikaameti praegune vastus."
+    },
+    {
+      prompt: "Millised näitaja, tegevusala ja perioodi koodid vastavad töötleva tööstuse keskmisele brutokuupalgale 2025. aasta IV kvartalis?",
+      options: ["GR_W_D5 · C · 2025Q4", "GR_W_AVG · C · 2025Q4", "GR_W_AVG · F · 2025Q4", "GR_W_AVG · C · 2025Q3"],
+      correct: 1,
+      explanation: "GR_W_AVG tähistab keskmist brutokuupalka, C töötlevat tööstust ja 2025Q4 2025. aasta IV kvartalit."
+    },
+    {
+      prompt: "Valid töötajate arvu hariduses ja ehituses 2025. aasta I ja II kvartalis. Mitmele tabelilahtrile see valik vastab?",
+      options: [
+        "Neljale lahtrile. Kummalgi tegevusalal on üks lahter kummagi kvartali kohta.",
+        "Kahele lahtrile. Kummalgi tegevusalal on üks lahter mõlema kvartali peale kokku.",
+        "Ühele lahtrile. Töötajate arv liidetakse mõlema tegevusala ja kvartali peale kokku."
+      ],
+      correct: 0,
+      explanation: "Üks näitaja, kaks tegevusala ja kaks perioodi annavad 1 × 2 × 2 = 4 kombinatsiooni. Iga kombinatsioon määrab ühe tabelilahtri."
     }
   ];
 
@@ -341,6 +416,9 @@
     answered = false;
     $("#quizCount").textContent = "Küsimus " + (quizIndex + 1) + " / " + quiz.length;
     $("#quizPrompt").textContent = question.prompt;
+    const excerpt = $("#quizExcerpt");
+    excerpt.textContent = question.excerpt ?? "";
+    excerpt.hidden = !question.excerpt;
     quizFeedback.hidden = true;
     quizNext.hidden = true;
     quizOptions.replaceChildren(...question.options.map((option, index) => {
