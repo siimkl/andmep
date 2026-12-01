@@ -130,6 +130,7 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
         def assert_api2_result():
             evaluate("flowDialogClose.click()")
             submit_api2_request()
+            assert evaluate("document.querySelector('.request-client b').textContent === 'Rakendus'")
             assert_response_fits("responseOutput")
             assert evaluate("""(() => {
               const response = document.querySelector(".stage-card");
@@ -142,7 +143,7 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
               rows: [...rTableRows.rows].map(row => [...row.cells].map(cell => cell.textContent.replace(/\s+/g, ' '))),
               values: JSON.parse(responseOutput.textContent).value,
               comparison: rComparison.textContent,
-              example: rExampleCode.textContent,
+              example: comparisonExample.textContent,
               visible: !rResult.hidden && !validationFields.disabled,
               chartRemoved: !document.querySelector('.bar-chart, .result-viz')
             })""")
@@ -152,7 +153,8 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
                 ["2026 II kv", "2 243 €", "+117 €"],
             ], result
             assert result["values"] == [2007, 2126, 2243] and "+236 €" in result["comparison"], result
-            assert "diff(andmed$vaartus)" in result["example"] and result["visible"] and result["chartRemoved"], result
+            calculation = " ".join(result["example"].split())
+            assert "2 126 − 2 007 = +119 €" in calculation and result["visible"] and result["chartRemoved"], result
             evaluate("document.querySelector('.r-example').open = true; rResult.scrollIntoView({block:'start', behavior:'instant'})")
             screenshot("api2-r-result-desktop.png")
 
@@ -167,7 +169,7 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
             evaluate("[...validationFields.querySelectorAll('input')].forEach(input => input.click())")
             assert evaluate("progressValue.textContent === '100%' && !document.querySelector('.practice-suite').classList.contains('locked')")
             evaluate("[0, 1, 2, 3, 4, 5].forEach(step => workflowOptions.querySelector(`[data-step=\"${step}\"]`).click()); workflowNext.click()")
-            assert evaluate("!document.querySelector('[data-test=rcode]').hidden && practiceCompleted.textContent === '1 / 5'")
+            assert evaluate("!document.querySelector('[data-test=jsonQuiz]').hidden && practiceCompleted.textContent === '1 / 5'")
             evaluate("[...selectionFields.querySelectorAll('input:checked')].slice(1).forEach(input => input.click())")
             submit_api2_request()
             assert evaluate("""rTableRows.rows.length === 1
@@ -188,11 +190,11 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
               if (next) button.click();
               return true;
             }"""
-            evaluate("rcodeOptions.querySelector('[data-answer=\"0\"]').click()")
-            assert evaluate("""!rcodeHintPanel.hidden
-              && rcodeHintPanel.textContent.includes('kõik kolm koodi')
-              && rcodeNext.hidden""")
-            assert evaluate(f"({complete_quiz})(['rcode', [1, 2, 0, 2], true])")
+            evaluate("jsonQuizOptions.querySelector('[data-answer=\"0\"]').click()")
+            assert evaluate("""!jsonQuizHintPanel.hidden
+              && jsonQuizHintPanel.textContent.includes('vaatlusperiood')
+              && jsonQuizNext.hidden""")
+            assert evaluate(f"({complete_quiz})(['jsonQuiz', [1, 2, 0, 2], true])")
             assert evaluate("""!document.querySelector('[data-test=url]').hidden
                 && document.querySelector('.practice-example code').textContent.includes('forecast_days=7')""")
             assert evaluate(f"({complete_quiz})(['url', [0, 2, 1, 2], true])")
@@ -223,17 +225,21 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
               rows: [...dataRows.rows].map(row => [...row.cells].map(c => c.textContent.replace(/\s+/g, ' '))),
               values: JSON.parse(postResponseOutput.textContent).value,
               input: JSON.parse(modelInputPreview.textContent),
-              rCode: code4.textContent,
+              request: modelRequestPreview.textContent,
               change: dataComparison.textContent,
               chartRemoved: !document.querySelector('.result-viz, .bar-chart'),
               choicesLocked: selectionFields.disabled
             })""")
             assert result["rows"] == [["2024 II kv", "2 007 €"], ["2025 II kv", "2 126 €"], ["2026 II kv", "2 243 €"]], result
             assert result["input"]["vaartused"] == result["values"] == [2007, 2126, 2243], result
+            request_header, request_body = result["request"].split("\n\n", 1)
+            assert request_header.startswith("POST https://generativelanguage.googleapis.com/"), request_header
+            assert json.loads(json.loads(request_body)["input"]) == result["input"]
             assert result["input"]["muutus"] == 236 and result["input"]["suhteline_muutus_protsentides"] == 11.8, result
             assert "+236 € (+11,8%)" in result["change"] and result["chartRemoved"] and result["choicesLocked"], result
 
             run_dialog_step(4)
+            assert evaluate("flowDialogDescription.textContent.includes('Geminile arvud') && dialogApiName.textContent === 'Gemini API'")
             assert_response_fits("consoleOutput")
             assert evaluate("""!modelResult.hidden && !dataSummary.hidden
               && modelAnswer.textContent.includes('+236 € (+11,8%)')
@@ -284,7 +290,7 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
             assert alternate["input"]["vaartused"] == alternate["values"] == [4.4, 5], alternate
             assert alternate["input"]["suhteline_muutus_protsentides"] is None and "(Haridus)" in alternate["answer"], alternate
             assert "+0,6 protsendipunkti" in alternate["answer"], alternate
-            return {"rCode": result["rCode"], "input": result["input"]}
+            return {"request": result["request"], "input": result["input"]}
 
         def assert_shared_footer(columns):
             footer = evaluate("""(() => {

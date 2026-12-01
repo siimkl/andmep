@@ -424,37 +424,8 @@
       suhteline_muutus_protsentides: data.relativeChange
     };
     els.modelInputPreview.textContent = JSON.stringify(input, null, 2);
-    $("#code4").textContent = [
-      `perioodid <- c(${data.periods.map((period) => JSON.stringify(period)).join(", ")})`,
-      `vaartused <- c(${data.values.join(", ")})`,
-      `uhik <- ${JSON.stringify(data.unit)}`,
-      "esimene <- vaartused[1]",
-      "viimane <- tail(vaartused, 1)",
-      "vordlus <- length(vaartused) >= 2",
-      "muutus <- if (vordlus) round(viimane - esimene, 1) else NA_real_",
-      "suhteline <- if (vordlus && uhik != \"%\" && esimene != 0) {",
-      "  round((viimane / esimene - 1) * 100, 1)",
-      "} else NA_real_",
-      "",
-      "sisend <- jsonlite::toJSON(list(",
-      `  ulesanne = ${JSON.stringify(task)},`,
-      `  allikas = ${JSON.stringify(source)},`,
-      `  naitaja = ${JSON.stringify(data.indicatorName)},`,
-      `  tegevusala = ${JSON.stringify(data.activityName)},`,
-      "  perioodid = I(perioodid), vaartused = I(vaartused), uhik = uhik,",
-      `  muutus = muutus, muutuse_uhik = ${JSON.stringify(data.changeUnit)},`,
-      "  suhteline_muutus_protsentides = suhteline",
-      "), auto_unbox = TRUE, na = \"null\")",
-      "",
-      "voti <- Sys.getenv(\"GEMINI_API_KEY\")",
-      "stopifnot(nzchar(voti))",
-      `vastus <- httr2::request(${JSON.stringify(GEMINI_ENDPOINT)}) |>`,
-      "  httr2::req_headers_redacted(\"x-goog-api-key\" = voti) |>",
-      `  httr2::req_body_json(list(model = ${JSON.stringify(GEMINI_MODEL)},`,
-      "    input = as.character(sisend), store = FALSE)) |>",
-      "  httr2::req_perform() |>",
-      "  httr2::resp_body_json(simplifyVector = FALSE)"
-    ].join("\n");
+    const requestBody = { model: GEMINI_MODEL, input: JSON.stringify(input), store: false };
+    $("#modelRequestPreview").textContent = `POST ${GEMINI_ENDPOINT}\nContent-Type: application/json\n\n${JSON.stringify(requestBody, null, 2)}`;
   }
 
   function modelResponse(data) {
@@ -542,6 +513,7 @@
     1: {
       method: "GET",
       api: "Statistikaameti API",
+      description: "Rakendus küsib Statistikaametilt tabeli PA111 kirjeldust. Vastusest saad teada, milliseid koode andmepäringus kasutada.",
       icon: "PA",
       serviceRole: "Andmeallikas",
       service: "Tabel PA111",
@@ -553,17 +525,19 @@
     3: {
       method: "POST",
       api: "Statistikaameti API",
+      description: "Rakendus saadab Statistikaametile sinu valitud koodid ja saab tagasi neile vastavad arvud.",
       icon: "PA",
       serviceRole: "Andmeallikas",
       service: "Tabel PA111",
       serviceAction: "Valitud andmete allikas",
       processing: "API valib tabelist PA111 küsitud andmed",
-      result: "Sinu valitud arvud on käes. Nende põhjal saad vaadata, mida R muutuse kohta arvutas.",
+      result: "Sinu valitud arvud on käes. Rakendus paneb need perioodide kaupa tabelisse ja arvutab muutuse.",
       close: "Andmete ja arvutuse juurde"
     },
     4: {
       method: "POST",
       api: "Gemini API",
+      description: "Rakendus saadab Geminile arvud, arvutatud muutuse ja ülesande. Tagasi tuleb mudeli sõnastatud selgitus.",
       icon: "AI",
       serviceRole: "Vastuse koostaja",
       service: "Keelemudel",
@@ -576,6 +550,7 @@
 
   function openFlowDialog(config) {
     $("#flowDialogTitle").textContent = `${config.method}-päringu liikumine`;
+    $("#flowDialogDescription").textContent = config.description;
     els.dialogFlowStatus.textContent = `${config.method}-päring on teel`;
     els.flowDialogResult.textContent = "";
     els.flowDialogResult.className = "";
@@ -604,9 +579,9 @@
     els.flowMap.classList.add("sending");
     await window.playRequestFlow(els.dialogFlowStage, els.dialogFlowStatus, {
       method: config.method,
-      sending: `R saadab ${config.method}-päringu`,
+      sending: `Rakendus saadab ${config.method}-päringu`,
       processing: config.processing,
-      returning: "API saadab JSON-vastuse R-ile",
+      returning: "JSON-vastus liigub rakendusse tagasi",
       arrived: "Vastus on kohal"
     });
     els.flowMap.classList.remove("sending");

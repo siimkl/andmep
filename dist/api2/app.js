@@ -19,7 +19,7 @@
     sendFields: $("#sendFields"), requestPreview: $("#requestPreview"), sendRequest: $("#sendRequest"),
     requestFeedback: $("#requestFeedback"), rResult: $("#rResult"), rDataSource: $("#rDataSource"),
     rTableCaption: $("#rTableCaption"), rTableRows: $("#rTableRows"), rComparison: $("#rComparison"),
-    rExampleCode: $("#rExampleCode"), validationSection: $("#validationSection"),
+    comparisonExample: $("#comparisonExample"), validationSection: $("#validationSection"),
     validationFields: $("#validationFields"), checkScore: $("#checkScore"), takeaway: $("#takeaway"),
     practiceSuite: $(".practice-suite"), practiceCompleted: $("#practiceCompleted"), testMap: $("#testMap"),
     practiceCelebration: $("#practiceCelebration"), restartTests: $("#restartTests"),
@@ -33,7 +33,7 @@
     xp: 0, awards: new Set(), completedTests: new Set(), unlockedTests: new Set(["workflow"]), activeTest: "workflow",
     workflow: { next: 0, complete: false },
     quizzes: {
-      rcode: { index: 0, score: 0, locked: false, complete: false },
+      jsonQuiz: { index: 0, score: 0, locked: false, complete: false },
       url: { index: 0, score: 0, locked: false, complete: false },
       method: { index: 0, score: 0, locked: false, complete: false },
       detective: { index: 0, score: 0, locked: false, complete: false }
@@ -116,32 +116,32 @@
   });
 
   const workflowSteps = [
-    "Alguses läheb sul vaja paketti pxweb.",
-    "Järgmiseks saad panna tabeli PA111 aadressi muutujasse url.",
-    "Kui aadress on olemas, saad küsida tabeli kirjeldust, et näha lubatud valikuid.",
-    "Metaandmete põhjal saad list()-iga oma andmevaliku kokku panna.",
-    "Nüüd saad oma valiku päringusse panna ja küsida vajalikke arve.",
-    "Kui vastus on käes, saad sellest teha R-i andmetabeli."
+    "Alustuseks tasub mõelda, mida tahad andmetest teada saada.",
+    "Kui küsimus on selge, saad leida sobiva tabeli ja selle API aadressi.",
+    "Sellelt aadressilt saad GET-päringuga küsida tabeli kirjeldust.",
+    "Tabeli kirjeldusest leiad oma näitaja, tegevusala ja perioodide koodid.",
+    "Kui valik on koos, saab rakendus küsida POST-päringuga vastavad arvud.",
+    "Kui vastus on käes, saad siduda iga arvu õige perioodiga ja väärtusi võrrelda."
   ];
 
   const quizDefinitions = {
-    rcode: {
-      completion: "Nüüd saad c()-ga perioodikoodid kokku panna ning str()-i ja nrow()-ga vaadata, millise tabeli vastusest said.",
+    jsonQuiz: {
+      completion: "Nüüd saad jälgida, kuidas perioodikoodid päringusse jõuavad ja kuidas vastuses iga arv õige perioodiga kokku viia.",
       rounds: [
         {
-          prompt: "Sul on kolm perioodikoodi. Millise R-i funktsiooniga paneksid need ühte vektorisse?",
-          options: ["list()", "c()", "View()", "nrow()"], correct: 1,
-          why: "Avaldis c(\"2024Q2\", \"2025Q2\", \"2026Q2\") paneb need kolm koodi ühte vektorisse."
+          prompt: "Sul on kolm perioodikoodi. Kuhu lähevad need koodid POST-päringu JSON-is?",
+          options: ["Tabeli aadressi", "Vaatlusperioodi valiku loendisse values", "Vastuse vormingu väljale", "Tegevusala valiku loendisse values"], correct: 1,
+          why: "Loendis query on igal muutujal oma valik. Vaatlusperioodi juures saad panna kõik kolm koodi loendisse selection.values."
         },
         {
-          prompt: "Ootad tabelisse palgad kolme rida. Millise käsuga saaksid ridade arvu kontrollida?",
-          options: ["names(palgad)", "str(palgad)", "nrow(palgad)", "View(url)"], correct: 2,
-          why: "nrow(palgad) annab sulle tabeli ridade arvu."
+          prompt: "Küsisid ühe näitaja ja ühe tegevusala kohta kolme kvartali andmeid. Kuidas näed, mitu väärtust tegelikult tagasi tuli?",
+          options: ["Loen näitaja nimetusi", "Vaatan ainult vastuse olekukoodi", "Loen JSON-vastuse loendi value kirjeid", "Loen aadressis olevaid osi"], correct: 2,
+          why: "Väli value sisaldab tagasi tulnud väärtusi. Selles näites vastab igale kvartalile üks koht väärtuste loendis."
         },
         {
-          prompt: "Tahad näha, millised veerud tabelis on, mis tüüpi need on ja milliseid väärtusi need sisaldavad. Milline käsk aitaks?",
-          options: ["str(palgad)", "round(palgad)", "paste0(palgad)", "order(url)"], correct: 0,
-          why: "str(palgad) näitab sulle tabeli ehitust, veergude tüüpe ja mõnda näidisväärtust."
+          prompt: "Vastuse perioodikoodid on järjekorras 2024Q2, 2025Q2, 2026Q2. Väärtused on 2007, 2126 ja 2243. Milline arv käib 2025Q2 kohta?",
+          options: ["2126", "2007", "2243", "Kõigi kolme arvu summa"], correct: 0,
+          why: "2025Q2 on selles vastuses teine perioodikood. Ühe näitaja ja tegevusala puhul vastab sellele välja value teine arv."
         },
         {
           prompt: "Valid kaks näitajat, ühe tegevusala ja kolm perioodi. Mitut väärtust vastuses ootad?",
@@ -181,7 +181,7 @@
         {
           prompt: "Sul on ühest veebitabelist vaja kolme arvu ja seda vaid korra. Kuidas need võtaksid?",
           options: ["Veebiliides / käsitsi", "Fail", "API", "Kraapimine"], correct: 0,
-          why: "Kolm arvu saad ühekordseks tööks otse veebitabelist võtta. Praktikumis kasutasid neid selleks, et näha, kuidas API-vastus R-i jõuab."
+          why: "Kolm arvu saad ühekordseks tööks otse veebitabelist võtta. API tuleb kasuks näiteks siis, kui tahad sama päringut hiljem korrata."
         },
         {
           prompt: "Vajad suurt andmestikku ja leiad selle valmis CSV-failina. Kuidas alustaksid?",
@@ -224,13 +224,13 @@
           why: "Server sai liiga palju päringuid. Paus ja harvem pärimine aitavad limiidist kinni pidada. Kui vastuses on ooteaeg, saad sellest lähtuda."
         },
         {
-          prompt: "Maailmapanga API näidisvastus koosneb kahest osast. Esimeses on metaandmed ja teises vaatlused. Millise osa saad R-is kätte avaldisega vastus_wb[[2]]?",
+          prompt: "Maailmapanga API näidisvastuse esimeses osas on metaandmed ja teises vaatlused. Millise osa võtaksid andmetabeli aluseks?",
           options: ["Vaatluste osa", "Kahekordse rahvaarvu", "Teise riigi", "GET-päringu"], correct: 0,
-          why: "Siin võtab [[2]] vastuse teise osa. Selles on vaatlused."
+          why: "Andmetabeli aluseks saad võtta teises osas olevad vaatlused. Metaandmed aitavad sul aru saada, kuidas vastus on üles ehitatud."
         },
         {
           prompt: "Kui proovid homme sama Open‑Meteo päringut, kas saad kindlasti sama prognoosi?",
-          options: ["Jah, API vastus ei muutu", "Ei, prognoos uueneb", "Jah, kui URL on sama", "Ainult RStudio otsustab"], correct: 1,
+          options: ["Jah, API vastus ei muutu", "Ei, prognoos uueneb", "Jah, kui URL on sama", "Jah, kui küsid sama arvu päevi"], correct: 1,
           why: "Prognoosi uuendatakse. Homme võib sama aadress anda sulle juba teise vastuse."
         },
         {
@@ -243,10 +243,10 @@
   };
 
   const quizHints = {
-    rcode: [
-      "Sul on vaja üht vektorit, milles kõik kolm koodi on kõrvuti.",
-      "Siin aitab funktsioon, mis loendab ridu.",
-      "Käsu nimi tuleb ingliskeelsest sõnast structure.",
+    jsonQuiz: [
+      "Kõik kolm koodi kuuluvad samasse muutujasse. Siin on selleks vaatlusperiood.",
+      "Siin aitab välja otsida koht, kus vastuses on arvud ise.",
+      "Igal perioodikoodil ja selle väärtusel on oma loendis sama järjekorranumber.",
       "Ühe väärtuse saad iga näitaja, tegevusala ja perioodi kombinatsiooni kohta."
     ],
     url: [
@@ -266,13 +266,13 @@
       "Olekukood ütleb, kuidas päring läks. Ühiku ja perioodid leiad vastuse sisust.",
       "Mis määrab, millist tabelit serverilt küsid?",
       "See kood annab vihje, et server sai lühikese aja jooksul liiga palju päringuid.",
-      "Avaldises [[2]] olev number näitab, mitmendat osa vaatad.",
+      "Vaatlus on siin üks andmekirje, näiteks ühe riigi väärtus kindlal aastal.",
       "Sama päringu ajal võivad ilmateenusel olla uuemad lähteandmed.",
       "Mida peaksid arvu juures teadma, et seda õige perioodi ja ühikuga esitada?"
     ]
   };
 
-  const testOrder = ["workflow", "rcode", "url", "method", "detective"];
+  const testOrder = ["workflow", "jsonQuiz", "url", "method", "detective"];
 
   function populateSelectionOptions() {
     const [indicator, activity, period] = metadataResponse.variables;
@@ -507,9 +507,9 @@
     els.dialogFlowStatus.textContent = "200 OK";
     els.flowDialogResult.textContent = method === "GET"
       ? "Nüüd saad tabeli kirjeldusest vaadata, milliseid koode oma andmevalikus kasutada."
-      : "Sinu valitud arvud on käes. Järgmisena näed neid JSON-is ja R-i tabelis.";
+      : "Sinu valitud arvud on käes. Järgmisena näed neid JSON-is ja tabelis.";
     els.flowDialogResult.className = "success";
-    els.flowDialogClose.querySelector("span").textContent = method === "GET" ? "Tabeli kirjelduse juurde" : "Vastuse ja R-i näite juurde";
+    els.flowDialogClose.querySelector("span").textContent = method === "GET" ? "Tabeli kirjelduse juurde" : "Vastuse ja tabeli juurde";
     els.flowDialogClose.disabled = false;
     dialogTarget = target;
     els.flowDialogClose.focus({ preventScroll: true });
@@ -519,9 +519,9 @@
     openFlowDialog(method);
     await window.playRequestFlow(els.dialogFlowStage, els.dialogFlowStatus, {
       method,
-      sending: `R saadab ${method}-päringu`,
+      sending: `Rakendus saadab ${method}-päringu`,
       processing: method === "GET" ? "API loeb tabeli PA111 metaandmeid" : "API valib tabelist PA111 küsitud andmed",
-      returning: "API saadab JSON-vastuse R-ile",
+      returning: "JSON-vastus liigub rakendusse tagasi",
       arrived: "Vastus on kohal"
     });
   }
@@ -621,14 +621,12 @@
     els.rComparison.textContent = values.length === 1
       ? "Praegu näed ühe perioodi arvu. Muutuse võrdlemiseks saad valida vähemalt kaks perioodi."
       : `Muutus esimesest valitud perioodist viimaseni on ${formatChange(values.at(-1) - values[0])}.`;
-    els.rExampleCode.textContent = [
-      "andmed <- data.frame(",
-      `  periood = c(${periods.map(period => JSON.stringify(period)).join(", ")}),`,
-      `  vaartus = c(${values.join(", ")})`,
-      ")",
-      "andmed$muutus <- c(NA_real_, round(diff(andmed$vaartus), 1))",
-      "print(andmed)"
-    ].join("\n");
+    const calculations = periods.slice(1).map((period, index) => {
+      const previous = values[index];
+      const current = values[index + 1];
+      return `${formatPeriod(period)}   ${formatValue(current)} − ${formatValue(previous)} = ${formatChange(current - previous)}`;
+    });
+    els.comparisonExample.textContent = calculations.join("\n") || "Siin on üks periood. Lahutamiseks on vaja teist väärtust.";
     els.rResult.hidden = false;
   }
 
@@ -805,7 +803,7 @@
     els.workflowRound.textContent = `0 / ${workflowSteps.length}`;
     els.workflowBar.style.width = "0%";
     els.workflowQuestionNumber.textContent = `1 / ${workflowSteps.length}`;
-    els.workflowPrompt.textContent = "Mis järjekorras kasutaksid neid pxweb-i samme, et jõuda API aadressist R-i andmetabelini?";
+    els.workflowPrompt.textContent = "Kust alustaksid, kui tahad oma küsimusele vastata API-andmete põhjal? Millises järjekorras need sammud sobiksid?";
     els.workflowFeedback.replaceChildren();
     els.workflowNext.hidden = true;
     $$("button[data-step]", els.workflowOptions).forEach(button => {
@@ -840,7 +838,7 @@
     if (done) {
       state.workflow.complete = true;
       els.workflowPrompt.textContent = "Said kõik kuus sammu paika.";
-      setTestFeedback(els.workflowFeedback, "good", "Töövoog on koos", "Nüüd näed, kuidas GET-vastusest leitud koodid aitavad arvud kätte saada ja R-is tabelisse panna.");
+      setTestFeedback(els.workflowFeedback, "good", "Töövoog on koos", "GET-vastusest said valikute koodid. POST-vastuses on nende järgi küsitud arvud, mis saad siduda õigete perioodidega.");
       els.workflowNext.hidden = false;
       markTestComplete("workflow");
     } else {
@@ -1054,7 +1052,7 @@
   });
   els.validationFields.addEventListener("change", updateChecks);
   els.workflowOptions.addEventListener("click", chooseWorkflowStep);
-  els.workflowNext.addEventListener("click", () => openTest("rcode"));
+  els.workflowNext.addEventListener("click", () => openTest("jsonQuiz"));
   els.testMap.addEventListener("click", event => {
     const button = event.target.closest("button[data-open-test]");
     if (button) openTest(button.dataset.openTest);
