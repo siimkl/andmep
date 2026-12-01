@@ -684,11 +684,11 @@ const dialogMessages = {
   1: {
     title: "Andmete ja juhise kokkuvõte",
     startLabel: "ANDMEVÄLJAD",
-    start: "Märgendaja näeb iga kirje juures viit välja.",
+    start: "Otsustasid, millist viit välja märgendaja iga kirje juures näeb.",
     middleLabel: "MÄRGENDID",
-    middle: "Valida saab viie märgendi vahel.",
+    middle: "Juhis aitab valida kirje andmete põhjal ühe viiest märgendist.",
     endLabel: "JÄRGMINE ETAPP",
-    end: "Kinnitatud juhise järgi märgendatakse viis kirjet.",
+    end: "Järgmisena saad juhise järgi viis treeningkirjet märgendada.",
     continueText: "Märgendamise juurde"
   },
   2: {
@@ -696,12 +696,12 @@ const dialogMessages = {
     startLabel: "TREENINGKIRJED",
     start: "Valisid viiele kirjele märgendi.",
     middleLabel: "TREENINGANDMED",
-    middle: "Valitud märgendid jäävad selles harjutuses treeningkirjete juurde.",
+    middle: "Iga valitud märgend jääb oma treeningkirje juurde.",
     endLabel: "KONTROLLKIRJED",
-    end: "Nende põhjal kuvatakse näidissoovitused.",
+    end: "Iga kontrollkirje näidissoovitus tuleb sellega seotud treeningkirje märgendist.",
     continueText: "Märgenduse kokkuvõtte juurde",
     sections: [
-      { title: "Märgendusvea mõju", text: "Kui treeningkirje sai juhisest erineva märgendi, ilmub see märgend ka seotud kontrollkirje soovitusena." }
+      { title: "Märgendusvea mõju", text: "Kui treeningkirje sai vale märgendi, kandub sama märgend näidissoovitusse. Järgmisel etapil saad vaadata, kas soovitus sobib kontrollkirje andmetega." }
     ]
   },
   4: {
@@ -716,7 +716,7 @@ const dialogMessages = {
     sections: [
       {
         title: "Kuidas kontrollida parandust?",
-        text: "Hindamisel leitud vea põhjal saab koostada kontrollkirje. Sama kirje abil saab järgmises versioonis kontrollida, kas viga kordub."
+        text: "Kui leidsid vea, saad selle juhtumi jätta kontrollkirjeks. Uues versioonis saad sama kirje abil vaadata, kas viga kordub."
       },
     ]
   }

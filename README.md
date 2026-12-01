@@ -9,7 +9,7 @@ Avalik rakendus: https://siimkl.github.io/andmep/
 - API 1: GET-päring Statistikaameti API-s
 - API 2: API-andmete pärimine ja võrdlemine
 - API 3: keelemudeli kasutamine API kaudu
-- Veebikraapimine R-is
+- Veebikraapimine
 - Treeningandmete märgendamine
 
 ## Kohalik käivitus

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Veebikraapimise näide R-is. HTML-ist leitakse tsitaadikirjed, kontrollitakse andmeid ja salvestatakse need CSV-failina.">
-  <title>Veebikraapimine R-is</title>
+  <meta name="description" content="Veebikraapimise näide. Rakendus küsib lehe HTML-i, leiab sealt tsitaadid ja koostab neist andmetabeli.">
+  <title>Veebikraapimine</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css?v=14">
   <link rel="stylesheet" href="../api-common.css?v=16">
@@ -16,11 +16,11 @@
     <header class="hero">
       <div class="hero-copy">
         <div class="eyebrow api-eyebrow"><span class="pulse-dot" aria-hidden="true"></span><a class="api-home-link" href="../" aria-label="Mine Andmepädevuse avalehele">ANDMEPÄDEVUS</a><span aria-hidden="true">·</span><label class="api-version-switch"><span class="sr-only">Vali praktikum</span><select class="api-version-select" aria-label="Vali praktikum"><option value="../api1/">API 1</option><option value="../api2/">API 2</option><option value="../api3/">API 3</option><option value="../kraapimine/" selected>Veebikraapimine</option><option value="../ai-andmetoo/">Märgendamine</option></select></label></div>
-        <h1 class="hero-title" aria-label="Veebikraapimine R-is">Veebikraapimine R-is</h1>
-        <p class="hero-description">Veebikraapimine tähendab veebilehel esitatud andmete kogumist programmiga. Praktikumis õpitakse leidma HTML-ist korduvaid kirjeid ja koostama neist paketi <code>rvest</code> abil R-i andmetabelit.</p>
+        <h1 class="hero-title" aria-label="Veebikraapimine">Veebikraapimine</h1>
+        <p class="hero-description">Kuidas saab veebilehel nähtavast tsitaadist tabelirida? Siin saad jälgida, kuidas rakendus küsib veebiserverilt lehe HTML-i, leiab sealt tsitaadid ning seob need autorite ja märksõnadega.</p>
       </div>
       <div class="hero-side">
-        <div class="mission-label">PÕHIÜLESANDE EDENEMINE</div>
+        <div class="mission-label">SINU EDENEMINE</div>
         <div class="progress-value"><strong id="progressValue">0%</strong><span id="progressText">1. Andmeallika hindamine</span></div>
         <div class="progress-track" aria-hidden="true"><span id="progressBar"></span></div>
         <div class="progress-meta"><span><b id="completedCount">0</b> / 5 sammu</span><span>≈ 30 min</span></div>
@@ -29,9 +29,8 @@
     </header>
 
     <section class="briefing-card" aria-labelledby="task-title">
-      <h2 id="task-title">Praktikumi ülesanne</h2>
-      <p><strong>Harjutuse tulemus on tabel, milles on 20 tsitaati, kümme kummaltki lehelt.</strong> Andmeallikas on <a href="https://quotes.toscrape.com/" target="_blank" rel="noopener noreferrer">harjutusveeb Quotes to Scrape</a>. Iga tsitaadi juurde kuuluvad autor, märksõnad, lehekülje number ja aadress ning kogumise kuupäev.</p>
-      <p>Brauser kuvab tööetappide näidistulemused. R-koodi käivitamisel loetakse andmed harjutusveebist ja kontrollitud tabel salvestatakse faili <code>tsitaadid.csv</code>.</p>
+      <h2 id="task-title">Harjutuse tulemus</h2>
+      <p>Näites jõuab tabelisse 20 tsitaati, kümme kummaltki <a href="https://quotes.toscrape.com/" target="_blank" rel="noopener noreferrer">harjutusveebi Quotes to Scrape</a> lehelt. Tabeli eelvaates saad mõne kirje allikalehega kõrvutada ning vaadata, kas tsitaat, autor ja märksõnad kuuluvad kokku.</p>
     </section>
 
     <nav class="stepper scrape-stepper" aria-label="Veebikraapimise töövoo sammud">
@@ -50,12 +49,12 @@
         </div>
 
         <section class="lesson-panel active" data-lesson="1">
-          <div class="control-title"><span>01</span><div><h3>Andmeallika hindamine</h3><p>Andmete hankimiseks sobivad sageli ametlik fail või API. Selles näites on tsitaadid harjutusveebi HTML-is. Kahe lehe näide aitab jälgida, kuidas leitakse korduvad kirjed ja ühendatakse eri lehtede andmed.</p></div></div>
+          <div class="control-title"><span>01</span><div><h3>Andmeallika hindamine</h3><p>Kui andmed on saadaval failina või API kaudu, on neid sageli lihtsam sealt võtta. Selles näites tulevad tsitaadid veebilehe HTML-ist. Enne päringut saad üle vaadata, milleks leht on mõeldud ja milliseid andmeid sealt vajad.</p></div></div>
           <fieldset class="scrape-checklist" id="permissionChecklist">
-            <legend>Märkeruutudega kinnitatakse, et järgmised asjaolud on läbi mõeldud.</legend>
+            <legend>Märkeruutudega saad järge pidada, millised asjaolud on üle vaadatud.</legend>
             <label><input type="checkbox"><span><b>Andmete vorming</b><small>Selles harjutuses loetakse tsitaadikirjed veebilehe HTML-ist.</small></span></label>
             <label><input type="checkbox"><span><b>Harjutusveebi otstarve</b><small>Quotes to Scrape on loodud veebikraapimise harjutamiseks.</small></span></label>
-            <label><input type="checkbox"><span><b>Veebilehe kasutamise juhised</b><small>Oma projekti puhul vaadatakse enne päringuid üle kasutustingimused ja veebirobotitele mõeldud juhised failis <code>robots.txt</code>.</small></span></label>
+            <label><input type="checkbox"><span><b>Veebilehe kasutamise juhised</b><small>Oma projektis saad kasutustingimustest ja failist <code>robots.txt</code> uurida, millised juhised automatiseeritud päringutele kehtivad.</small></span></label>
             <label><input type="checkbox"><span><b>Kogutavad väljad</b><small>Harjutus piirdub avaldatud tsitaatide, autorinimede, märksõnade ja allikaviidetega.</small></span></label>
           </fieldset>
           <p class="selection-feedback" id="permissionFeedback" aria-live="polite">0/4 asjaolu läbi vaadatud.</p>
@@ -63,9 +62,9 @@
         </section>
 
         <section class="lesson-panel" data-lesson="2" hidden>
-          <div class="control-title"><span>02</span><div><h3>HTML ja CSS-selektorid</h3><p>CSS-selektor ütleb, milliseid HTML-elemente otsida. Üks tsitaadiplokk vastab ühele tabelireale. Näites tuleb valida selektor plokile ning selle sees tsitaadile, autorile ja märksõnadele.</p></div></div>
+          <div class="control-title"><span>02</span><div><h3>HTML ja CSS-selektorid</h3><p>CSS-selektor aitab HTML-ist kindla elemendi üles leida. Üks tsitaadiplokk annab ühe tabelirea. Siin saad valida, milline selektor leiab terve ploki ja millised leiavad selle seest tsitaadi, autori ning märksõnad.</p></div></div>
           <button class="inspector-help-link" id="inspectorHelpOpen" type="button"><b>HTML-i uurimise juhend brauseris</b></button>
-          <p class="inspect-note">Kui märksõnu otsitakse iga tsitaadiploki seest, jäävad need õige tsitaadiga kokku. Kogu lehelt otsides satuksid andmetesse ka külgriba „Top Ten tags” märksõnad.</p>
+          <p class="inspect-note">Kui rakendus otsib märksõnu iga ploki seest, jäävad need õige tsitaadi juurde. Kogu lehelt otsides leiaks rakendus ka külgriba „Top Ten tags” märksõnad.</p>
           <pre class="code-block html-sample"><code>&lt;div class=<span class="str">"quote"</span> itemscope&gt;
   &lt;span class=<span class="str">"text"</span> itemprop=<span class="str">"text"</span>&gt;“The world …”&lt;/span&gt;
   &lt;small class=<span class="str">"author"</span> itemprop=<span class="str">"author"</span>&gt;Albert Einstein&lt;/small&gt;
@@ -75,73 +74,35 @@
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
           <div class="selector-grid" id="selectorFields">
-            <label><span>Kirje plokk</span><select id="recordSelector"><option value="">Vali selektor</option><option value=".text">.text</option><option value=".quote">.quote</option><option value="body">body</option></select></label>
-            <label><span>Tsitaadi tekst</span><select id="textSelector"><option value="">Vali selektor</option><option value=".quote">.quote</option><option value=".author">.author</option><option value=".text">.text</option></select></label>
-            <label><span>Autor</span><select id="authorSelector"><option value="">Vali selektor</option><option value=".tags">.tags</option><option value=".author">.author</option><option value="small.quote">small.quote</option></select></label>
-            <label><span>Märksõnad kirje sees</span><select id="tagSelector"><option value="">Vali selektor</option><option value=".tag">.tag kogu lehelt</option><option value=".tags .tag">.tags .tag ploki sees</option><option value="a">kõik a-elemendid</option></select></label>
+            <label><span>Kirje plokk</span><select id="recordSelector"><option value="">Selektor veel valimata</option><option value=".text">.text</option><option value=".quote">.quote</option><option value="body">body</option></select></label>
+            <label><span>Tsitaadi tekst</span><select id="textSelector"><option value="">Selektor veel valimata</option><option value=".quote">.quote</option><option value=".author">.author</option><option value=".text">.text</option></select></label>
+            <label><span>Autor</span><select id="authorSelector"><option value="">Selektor veel valimata</option><option value=".tags">.tags</option><option value=".author">.author</option><option value="small.quote">small.quote</option></select></label>
+            <label><span>Märksõnad kirje sees</span><select id="tagSelector"><option value="">Selektor veel valimata</option><option value=".tag">.tag kogu lehelt</option><option value=".tags .tag">.tags .tag ploki sees</option><option value="a">kõik a-elemendid</option></select></label>
           </div>
           <p class="selection-feedback" id="selectorFeedback" aria-live="polite">0/4 selektorit valitud.</p>
           <div class="next-action-guide"><button class="primary-button" type="button" data-run="2" disabled><span>Kinnita selektorid</span></button></div>
         </section>
 
         <section class="lesson-panel" data-lesson="3" hidden>
-          <div class="control-title"><span>03</span><div><h3>Esimese lehe andmed</h3><p>R loeb funktsiooniga <code>read_html()</code> esimese lehe HTML-i. <code>html_elements()</code> leiab kõik tsitaadiplokid ja <code>html_element()</code> iga ploki seest tsitaadi ning autori.</p></div></div>
-          <p>Vajaduse korral saab paketi paigaldada käsuga <code>install.packages("rvest")</code>.</p>
-          <pre class="code-block"><code id="rFirstExample"><span class="kw">library</span>(rvest)
-
-url &lt;- <span class="str">"https://quotes.toscrape.com/page/1/"</span>
-leht &lt;- read_html(url)
-kirjed &lt;- html_elements(leht, <span class="str">".quote"</span>)
-andmed &lt;- data.frame(
-  tsitaat = html_text2(html_element(kirjed, <span class="str">".text"</span>)),
-  autor = html_text2(html_element(kirjed, <span class="str">".author"</span>))
-)</code></pre>
+          <div class="control-title"><span>03</span><div><h3>Esimese lehe andmed</h3><p>Rakendus saadab esimese lehe aadressile GET-päringu ja veebiserver vastab lehe HTML-iga. Kui vastus jõuab tagasi, leiab rakendus sinu valitud selektoritega iga tsitaadiploki ja loeb sellest andmed ühele tabelireale.</p></div></div>
+          <pre class="code-block"><code id="firstRequestExample">GET https://quotes.toscrape.com/page/1/</code></pre>
           <div class="next-action-guide"><button class="primary-button" type="button" data-run="3"><span>Kuva esimese lehe näidis</span></button></div>
         </section>
 
         <section class="lesson-panel" data-lesson="4" hidden>
-          <div class="control-title"><span>04</span><div><h3>Kahe lehe ühendamine</h3><p>Sama funktsioon loeb <code>/page/1/</code> ja <code>/page/2/</code> andmed. R jätab kahe päringu vahele ühe sekundi ja ühendab read funktsiooniga <code>rbind()</code>. Iga rea juurde jäävad lehekülje number, aadress ja kogumise kuupäev.</p></div></div>
-          <pre class="code-block"><code id="rCollectExample"><span class="kw">library</span>(rvest)
-
-kraabi_leht &lt;- <span class="kw">function</span>(nr) {
-  aadress &lt;- paste0(<span class="str">"https://quotes.toscrape.com/page/"</span>, nr, <span class="str">"/"</span>)
-  leht &lt;- read_html(aadress)
-  kirjed &lt;- html_elements(leht, <span class="str">".quote"</span>)
-  marksonad &lt;- vapply(kirjed, <span class="kw">function</span>(kirje) {
-    paste(html_text2(html_elements(kirje, <span class="str">".tags .tag"</span>)), collapse = <span class="str">"; "</span>)
-  }, character(1))
-  data.frame(tsitaat = html_text2(html_element(kirjed, <span class="str">".text"</span>)),
-             autor = html_text2(html_element(kirjed, <span class="str">".author"</span>)),
-             marksonad, leht = nr, allikas = aadress, kogutud = Sys.Date())
-}
-
-tabelid &lt;- lapply(1:2, <span class="kw">function</span>(nr) {
-  <span class="kw">if</span> (nr &gt; 1) Sys.sleep(1)
-  kraabi_leht(nr)
-})
-andmed &lt;- do.call(rbind, tabelid)</code></pre>
+          <div class="control-title"><span>04</span><div><h3>Kahe lehe ühendamine</h3><p>Kummalgi lehel on oma aadress, nii et rakendus teeb kummalegi eraldi päringu. Lehtede HTML on sama ülesehitusega ja mõlemas vastuses töötavad samad selektorid. Teise lehe read saab panna samasse tabelisse, hoides iga kirje juures alles selle leheküljenumbri.</p></div></div>
+          <pre class="code-block"><code>GET https://quotes.toscrape.com/page/1/
+GET https://quotes.toscrape.com/page/2/</code></pre>
           <div class="next-action-guide"><button class="primary-button" type="button" data-run="4"><span>Kuva kahe lehe näidis</span></button></div>
         </section>
 
         <section class="lesson-panel" data-lesson="5" hidden>
-          <div class="control-title"><span>05</span><div><h3>Tulemuse kontroll ja salvestamine</h3><p>R-is kontrollitakse kirjete arvu lehekülgede kaupa, puuduvaid tsitaate ja autoreid, kordusi ning allikaandmeid. Õigsuse hindamiseks saab mõne tsitaadi autori ja märksõnad veebilehega kõrvutada.</p></div></div>
+          <div class="control-title"><span>05</span><div><h3>Tulemuse kontroll</h3><p>Tabelist saad vaadata, kas kummaltki lehelt tuli kümme rida, kas mõni tsitaat või autor on puudu ja kas mõni tsitaat kordub. Mõne rea võrdlus veebilehega aitab märgata ka seda, kui tsitaadi juurde on sattunud vale autor või märksõna.</p></div></div>
           <details class="export-example">
-            <summary>R-kood kontrolliks ja CSV-faili salvestamiseks</summary>
-            <p>Kood kasutab eelmises etapis koostatud andmetabelit. Kui mõni tingimus ebaõnnestub, peatub kood enne faili salvestamist. Fail salvestub R-i töökataloogi, mille asukohta näitab <code>getwd()</code>.</p>
-            <pre class="code-block"><code id="rExportExample">puudub &lt;- function(veerg) is.na(veerg) | trimws(veerg) == ""
-lehtede_arvud &lt;- table(factor(andmed$leht, levels = 1:2))
-oodatud_url &lt;- paste0("https://quotes.toscrape.com/page/", andmed$leht, "/")
-
-stopifnot(
-  nrow(andmed) == 20L,
-  all(lehtede_arvud == 10L),
-  !any(puudub(andmed$tsitaat) | puudub(andmed$autor)),
-  anyDuplicated(andmed$tsitaat) == 0L,
-  all(andmed$allikas == oodatud_url),
-  all(!is.na(andmed$kogutud))
-)
-
-write.csv(andmed, "tsitaadid.csv", row.names = FALSE, fileEncoding = "UTF-8")</code></pre>
+            <summary>Kuidas näeks tabel CSV-failis välja?</summary>
+            <p>CSV-faili esimesel real on veergude nimed. Järgmistel ridadel on iga tsitaadi andmed samas järjekorras nagu veerud.</p>
+            <pre class="code-block"><code id="csvExample">tsitaat,autor,märksõnad,leht
+“The world …”,Albert Einstein,change,1</code></pre>
           </details>
           <div class="next-action-guide"><button class="primary-button orange" type="button" data-run="5"><span>Kontrolli näidisandmeid</span></button></div>
         </section>
@@ -163,7 +124,7 @@ write.csv(andmed, "tsitaadid.csv", row.names = FALSE, fileEncoding = "UTF-8")</c
             <div><small>KORDUSEID</small><strong id="duplicateCount">—</strong><span>tsitaadi tekst</span></div>
           </div>
           <div class="data-table-shell">
-            <div class="table-head"><div><h3>Tsitaadikirjete eelvaade</h3><p>Siin on valik lühendatud näidiskirjeid. R-i CSV-fail sisaldab täistekste, lehekülgede aadresse ja kogumise kuupäeva.</p></div><b id="tableState">0 rida</b></div>
+            <div class="table-head"><div><h3>Tsitaadikirjete eelvaade</h3><p>Eelvaates näed valikut lühendatud tsitaate. Lehekülje number aitab leida, kust kirje pärineb.</p></div><b id="tableState">0 rida</b></div>
             <div class="table-scroll">
               <table role="table" aria-label="Tsitaadikirjete eelvaade">
                 <thead role="rowgroup"><tr role="row">
@@ -189,7 +150,7 @@ write.csv(andmed, "tsitaadid.csv", row.names = FALSE, fileEncoding = "UTF-8")</c
       <div class="decision-lab card">
         <div class="decision-inputs">
           <label><span>Olukord</span><select id="scenarioInput"><option value="">Vali olukord</option><option value="few">Vajan ühekordselt kolme avalikku väärtust</option><option value="file">Veebis on ametlik CSV-fail</option><option value="api">Teenusel on dokumenteeritud API</option><option value="static">Samal veebilehel olevaid kirjeid tuleb korduvalt koguda. Ametlik fail ja API puuduvad.</option><option value="restricted">Siseveebile puudub kogumiseks volitus</option></select></label>
-          <label><span>Andmete hankimise viis</span><select id="methodInput"><option value="">Vali meetod</option><option value="manual">Käsitsi kopeerimine</option><option value="file">Ametlik fail</option><option value="api">API</option><option value="rvest">Veebikraapimine R-is</option><option value="stop">Volituse küsimine</option></select></label>
+          <label><span>Andmete hankimise viis</span><select id="methodInput"><option value="">Vali meetod</option><option value="manual">Käsitsi kopeerimine</option><option value="file">Ametlik fail</option><option value="api">API</option><option value="scrape">Veebikraapimine</option><option value="stop">Volituse küsimine</option></select></label>
         </div>
         <div class="decision-preview pending" id="decisionPreview" aria-live="polite" hidden><span aria-hidden="true"></span><div><h3>Tagasiside</h3><p></p></div></div>
       </div>
@@ -221,7 +182,7 @@ write.csv(andmed, "tsitaadid.csv", row.names = FALSE, fileEncoding = "UTF-8")</c
           <span>Brauser kuvab väljavõtte harjutusveebi andmetest.</span>
         </div>
       </div>
-      <div class="footer-note"><small>Harjutuse andmed</small><span>Brauserisimulatsioon kasutab kohalikke näidisandmeid. R-kood loeb andmed harjutusveebist <code>quotes.toscrape.com</code>.</span></div>
+      <div class="footer-note"><small>Harjutuse andmed</small><span>Näidiskirjed pärinevad harjutusveebist <code>quotes.toscrape.com</code>.</span></div>
     </footer>
   </main>
 
@@ -232,12 +193,12 @@ write.csv(andmed, "tsitaadid.csv", row.names = FALSE, fileEncoding = "UTF-8")</c
       </div>
       <div class="inspector-help-body">
         <div class="inspect-guide" aria-label="HTML-struktuuri uurimise sammud">
-          <article><span>1</span><div><b>Veebileht</b><p>Ava <a href="https://quotes.toscrape.com/" target="_blank" rel="noopener noreferrer">quotes.toscrape.com</a> ja vali üks nähtav tsitaat.</p></div></article>
-          <article><span>2</span><div><b>Elemendi valimine</b><p>Tee tsitaadil paremklõps ja vali <b>Inspect</b>. Alternatiivina vajuta <kbd>F12</kbd> ning seejärel <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>C</kbd>.</p></div></article>
-          <article><span>3</span><div><b>Tsitaadiplokk</b><p>Liigu Elements-vaates üles lähima <code>&lt;div class="quote"&gt;</code>-plokini. See plokk vastab ühele tulevase tabeli reale.</p></div></article>
-          <article><span>4</span><div><b>Ploki väljad</b><p>Laienda plokk ning leia selle seest <code>.text</code>, <code>.author</code> ja <code>.tags .tag</code>.</p></div></article>
+          <article><span>1</span><div><b>Veebileht</b><p>HTML-i uurimisega saab alustada ükskõik millisest tsitaadist lehel <a href="https://quotes.toscrape.com/" target="_blank" rel="noopener noreferrer">quotes.toscrape.com</a>.</p></div></article>
+          <article><span>2</span><div><b>Elemendi valimine</b><p>Kui teed tsitaadil paremklõpsu ja valid <b>Inspect</b>, leiad arendajatööriistadest selle tsitaadi HTML-elemendi.</p></div></article>
+          <article><span>3</span><div><b>Tsitaadiplokk</b><p>Elements-vaates on tsitaadi ümber <code>&lt;div class="quote"&gt;</code>-plokk. Sellest plokist saab üks tabelirida.</p></div></article>
+          <article><span>4</span><div><b>Ploki väljad</b><p>Avatud plokis näed, millised elemendid vastavad selektoritele <code>.text</code>, <code>.author</code> ja <code>.tags .tag</code>.</p></div></article>
         </div>
-        <div class="inspector-check"><span>KÄSK BRAUSERI KONSOOLIS</span><b>Oodatud tulemus on 10</b><code>document.querySelectorAll(".quote").length</code></div>
+        <div class="inspector-check"><span>TSITAADIPLOKID</span><b>Esimesel lehel on 10 plokki</b><code>.quote</code></div>
       </div>
       <div class="flow-dialog-footer"><button class="primary-button" id="inspectorHelpClose" type="button"><span>Tagasi selektorite juurde</span></button></div>
     </div>
@@ -246,11 +207,11 @@ write.csv(andmed, "tsitaadid.csv", row.names = FALSE, fileEncoding = "UTF-8")</c
   <dialog class="flow-dialog" id="flowDialog" aria-labelledby="flowDialogTitle" aria-describedby="flowDialogDescription">
     <div class="flow-dialog-shell">
       <div class="flow-dialog-head">
-        <div><h2 id="flowDialogTitle">HTML-ist andmetabeliks</h2><p id="flowDialogDescription">R küsib veebiserverilt lehe HTML-i. Kui vastus saabub, leiab R selle seest selektorite abil tsitaadikirjed.</p></div>
+        <div><h2 id="flowDialogTitle">HTML-ist andmetabeliks</h2><p id="flowDialogDescription">GET-päring liigub rakendusest veebiserverisse. Kui lehe HTML jõuab tagasi rakendusse, leiab rakendus sinu valitud selektorite abil tsitaadid.</p></div>
         <div class="flow-status" role="status" aria-live="polite"><span>PÄRINGU OLEK</span><b id="dialogFlowStatus">Valmistab päringut ette</b></div>
       </div>
       <div class="request-flow" id="dialogFlowStage" data-processing-side="client" aria-hidden="true">
-        <div class="request-node request-client"><span class="request-icon">R</span><small>Klient</small><b>R</b></div>
+        <div class="request-node request-client"><span class="request-icon">↔</span><small>Klient</small><b>Rakendus</b></div>
         <div class="request-node request-server"><span class="request-icon">&lt;/&gt;</span><small>Harjutusveeb</small><b id="dialogApiName">/page/1/</b></div>
         <div class="request-wires">
           <div class="request-lane request-lane--outbound">
@@ -262,13 +223,13 @@ write.csv(andmed, "tsitaadid.csv", row.names = FALSE, fileEncoding = "UTF-8")</c
             <div class="request-track"><span class="request-trail"></span><span class="request-packet-track"><span class="request-packet" data-flow-format>HTML</span></span></div>
           </div>
         </div>
-        <div class="request-detail"><span class="request-icon">▦</span><div><small>Töötlus R-is</small><b>rvest</b><small id="dialogServiceAction">Leiab tabeli väljad</small></div></div>
+        <div class="request-detail"><span class="request-icon">▦</span><div><small>Töötlus rakenduses</small><b>Tsitaadikirjed</b><small id="dialogServiceAction">Leiab tabeli väljad</small></div></div>
       </div>
       <div class="flow-dialog-footer"><button class="primary-button" id="flowDialogClose" type="button" disabled><span>Koostatakse näidistabelit</span></button></div>
     </div>
   </dialog>
   <script src="../api-nav.js?v=2"></script>
   <script src="../request-flow.js?v=1"></script>
-  <script src="app.js?v=16"></script>
+  <script src="app.js?v=17"></script>
 </body>
 </html>

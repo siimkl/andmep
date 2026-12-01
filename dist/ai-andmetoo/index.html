@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Märgendusjuhise koostamine, treeningkirjete märgendamine ja soovituste hindamine väljamõeldud tööotsijate näitel.">
+  <meta name="description" content="Väljamõeldud tööotsijate näitel saab jälgida, kuidas inimese antud märgend jõuab näidissoovitusse ja kuidas soovitust hinnata.">
   <title>Treeningandmete märgendamine</title>
   <link rel="stylesheet" href="api1-base.css?v=2">
   <link rel="stylesheet" href="../api-common.css?v=16">
@@ -21,10 +21,10 @@
           <label class="api-version-switch"><span class="sr-only">Vali praktikum</span><select class="api-version-select" aria-label="Vali praktikum"><option value="../api1/">API 1</option><option value="../api2/">API 2</option><option value="../api3/">API 3</option><option value="../kraapimine/">Veebikraapimine</option><option value="../ai-andmetoo/" selected>Märgendamine</option></select></label>
         </div>
         <h1 class="hero-title" aria-label="Treeningandmete märgendamine">Treeningandmete märgendamine</h1>
-        <p class="hero-description">Praktikumi eesmärk on mõista, kuidas juhis aitab kirjeid järjepidevalt märgendada ning kuidas märgendusviga võib kanduda mudeli soovitusse.</p>
+        <p class="hero-description">Kuidas võib inimese valitud märgend mõjutada seda, millist tuge tööotsijale soovitatakse? Siin saad seda jälgida alates andmete valikust kuni soovituse hindamiseni.</p>
       </div>
       <div class="hero-side">
-        <div class="mission-label">HARJUTUSE EDENEMINE</div>
+        <div class="mission-label">SINU EDENEMINE</div>
         <div class="progress-value"><strong id="progressValue">0%</strong><span id="progressText">1. Andmed ja märgendusjuhis</span></div>
         <div class="progress-track" aria-hidden="true"><span id="progressBar"></span></div>
         <div class="progress-meta"><span><b id="completedCount">0</b> / 4 etappi</span><span>≈ 20–25 min</span></div>
@@ -33,9 +33,9 @@
     </header>
 
     <section class="briefing-card" aria-labelledby="task-title">
-      <h2 id="task-title">Praktikumi ülesanne</h2>
-      <p>Väljamõeldud tööhõiveamet katsetab süsteemi, mis soovitab tööotsijatele sobivat tuge. Lõpliku otsuse teeb ametnik. Valdkonnaspetsialisti rollis märgendad juhise järgi viis treeningkirjet, hindad nelja eraldi kontrollkirje soovitusi ja koostad paranduskava.</p>
-      <p>Kõik kirjed on väljamõeldud. Simulatsioon seob iga kontrollkirje ühe treeningkirjega ja kasutab selle märgendit näidissoovitusena. Väike andmestik teeb selle seose jälgitavaks. Päris mudeli kvaliteedi hindamiseks oleks vaja suuremat ja mitmekesisemat valimit.</p>
+      <h2 id="task-title">Harjutuse olukord</h2>
+      <p>Väljamõeldud tööhõiveamet katsetab süsteemi, mis soovitab, millist tuge võiks tööotsija vajada. Lõpliku otsuse teeb ametnik. Valdkonnaspetsialistina saad kõigepealt paika panna, millist teavet kirje kohta näed ja millise juhise järgi märgendi valid.</p>
+      <p>Siin on viis väljamõeldud treeningkirjet ja neli kontrollkirjet. Iga kontrollkirje on seotud ühe treeningkirjega. Simulatsioon kuvab sellele kontrollkirjele soovitusena märgendi, mille andsid seotud treeningkirjele. Nii saad jälgida, kust soovitus tuli, ja mõelda, mida tasuks parandada, kui soovitus kontrollkirjega ei sobi.</p>
     </section>
 
     <nav class="stepper" aria-label="Simulatsiooni etapid">
@@ -91,7 +91,7 @@
           </div>
           <fieldset class="choice-fieldset label-definition-fieldset" id="availableLabelChoices">
             <legend>Milliseid märgendeid ehk kategooriaid saab märgendaja valida?</legend>
-            <p class="choice-intro">Märgi kõik viis harjutuses kasutatavat märgendit.</p>
+            <p class="choice-intro">Siia kuuluvad kõik viis märgendit, mille vahel saad hiljem valida.</p>
             <label class="source-choice"><input type="checkbox" value="fast"><span><b>Kiire tugi</b><small>Konkreetne takistus peatab tööotsingu ja vajab ametniku sihitud abi.</small></span></label>
             <label class="source-choice"><input type="checkbox" value="standard"><span><b>Tavaplaan</b><small>Info on piisav ja kooskõlaline ning kiiret sekkumist pole vaja.</small></span></label>
             <label class="source-choice"><input type="checkbox" value="self"><span><b>Iseseisev jätkamine</b><small>Inimene saab järgmise sammu teha ilma ameti lisatoeta.</small></span></label>
@@ -100,7 +100,7 @@
           </fieldset>
           <fieldset class="choice-fieldset" id="sourceChoices">
             <legend>Millised väljad jõuavad märgendajale?</legend>
-            <p class="choice-intro">Märgi kõik viis välja, mida märgendaja kirje juures näeb.</p>
+            <p class="choice-intro">Kirje juures näed märgendajana viit välja.</p>
             <label class="source-choice"><input type="checkbox" value="profile"><span><b>Põhiandmed</b><small>Töösoov, oskused ja tööalane olukord</small><strong class="provenance">Annab tausta, mille põhjal saab mõista tööotsija olukorda.</strong></span></label>
             <label class="source-choice"><input type="checkbox" value="notes"><span><b>Nõustaja kokkuvõte</b><small>Struktureeritud kirjeldus inimese tänasest olukorrast</small><strong class="provenance">Lisab konteksti, kuid sisaldab ka nõustaja tõlgendust.</strong></span></label>
             <label class="source-choice"><input type="checkbox" value="barriers"><span><b>Dokumenteeritud takistused</b><small>Ligipääsu-, aja-, oskuse- ja hoolduspiirangud</small><strong class="provenance">Puuduv väärtus tähendab „teadmata”, mitte „takistust pole”.</strong></span></label>
@@ -108,19 +108,19 @@
             <label class="source-choice"><input type="checkbox" value="freshness"><span><b>Andmete kontrollimise aeg</b><small>Millal kirje olulised andmed viimati üle vaadati?</small><strong class="provenance">Aitab märgata, kui info võib olla aegunud.</strong></span></label>
           </fieldset>
           <label class="select-label" for="missingPolicy"><span>Kui soovituseks vajalik registriinfo puudub</span><select id="missingPolicy"><option value="">Vali üks tegevus</option><option value="average">Eelda, et takistust pole, ja kasuta märgendit „Tavaplaan”</option><option value="guess">Vali olemasoleva info põhjal kõige tõenäolisem toe märgend</option><option value="drop">Kasuta märgendit „Andmete täiendamine” ja saada kirje andmeomanikule täiendamiseks</option></select></label>
-          <p class="availability-note" id="missingPolicyFeedback">Puuduliku info põhjal ei tohi teha kindlat toevajaduse otsust.</p>
+          <p class="availability-note" id="missingPolicyFeedback">Kui otsustamiseks vajalik info puudub, saab kirje saata täiendamiseks.</p>
           <label class="select-label" for="labelRule"><span>Mille põhjal määratakse uus märgend?</span><select id="labelRule"><option value="">Vali üks reegel</option><option value="activity">Kasuta iseteeninduse aktiivsust inimese toevajaduse hinnanguna</option><option value="current">Lähtu märgendusjuhisest</option></select></label>
           <p class="availability-note" id="ruleAvailability">Ühine märgendusjuhis aitab sarnaseid kirjeid ühtmoodi märgendada.</p>
           <label class="select-label" for="disagreementPolicy"><span>Kui kaks märgendajat sama kirje puhul ei nõustu</span><select id="disagreementPolicy"><option value="">Vali üks tegevus</option><option value="first">Kasuta esimese märgendaja valikut</option><option value="both">Lisa sama registrikirje mõlema märgendiga treeningandmetesse</option><option value="expert">Valdkonnaspetsialist teeb põhjendatud lõppotsuse ja ebaselgus lisatakse juhisesse</option></select></label>
-          <p class="availability-note" id="disagreementFeedback">Treeningandmetesse peab jõudma üks põhjendatud märgend, mitte lahendamata vastuolu.</p>
+          <p class="availability-note" id="disagreementFeedback">Kui valikud erinevad, saab valdkonnaspetsialist aidata jõuda ühe põhjendatud märgendini.</p>
           <label class="select-label" for="representationAudit"><span>Mida kontrollitakse enne märgendamise algust?</span><select id="representationAudit"><option value="">Vali üks kontroll</option><option value="overall">Ainult seda, kas treeningkirjeid on kokku piisavalt</option><option value="technical">Ainult seda, kas kõik faili lahtrid on täidetud</option><option value="coverage">Kas registri piirkonnad, keeled ja teeninduskanalid on treeningvalimis esindatud ning kus andmed puuduvad</option></select></label>
-          <p class="availability-note" id="auditAvailability">Kontroll peab näitama nii valimi katvust kui ka kohti, kus otsustamiseks vajalik info puudub.</p>
+          <p class="availability-note" id="auditAvailability">Siin saad arvestada nii sellega, keda andmed esindavad, kui ka sellega, milline info on puudu.</p>
           <div class="decision-feedback" id="stage1Feedback" aria-live="polite" hidden></div>
           <div class="next-action-guide contextual"><button class="primary-button" type="button" data-complete="1" disabled><span>Kinnita andmed ja juhis</span></button></div>
         </section>
 
         <section class="decision-stage" data-stage="2" hidden>
-          <div class="control-title"><div><h3>Treeningkirjete märgendamine</h3><p>Iga kirje märgendi valimisel lähtu kuvatud andmetest ja kinnitatud juhisest. Tagasiside järel saab valikut muuta või jätkata järgmise kirjega.</p></div></div>
+          <div class="control-title"><div><h3>Treeningkirjete märgendamine</h3><p>Iga kirje juures saad vaadata, milline märgend sobib kuvatud andmete ja märgendusjuhisega. Tagasiside aitab otsustada, kas tahad valikut muuta või järgmise kirjega edasi minna.</p></div></div>
           <details class="label-guide" id="labelGuide" open><summary>Märgendusjuhis</summary><div><article data-guide-label="fast"><b>Kiire tugi</b><p>Dokumenteeritud takistus peatab tööotsingu ja vajab ametniku sihitud abi.</p></article><article data-guide-label="standard"><b>Tavaplaan</b><p>Kirje on kooskõlaline ja tööotsija vajab tavapärast tuge.</p></article><article data-guide-label="self"><b>Iseseisev jätkamine</b><p>Tööotsija saab järgmise sammu teha ilma ameti lisatoeta.</p></article><article data-guide-label="supplement"><b>Andmete täiendamine</b><p>Soovituse tegemiseks vajalik info on puudu. Kirje suunatakse andmeomanikule täiendamiseks.</p></article><article data-guide-label="review"><b>Inimese ülevaatus</b><p>Info on vastuoluline või juhis jätab põhjendatud valiku lahtiseks. Kirje vaatab üle ametnik.</p></article></div></details>
           <div class="case-progress"><span>TÖÖOTSIJATE KIRJED</span><b id="labelProgress">0 / 5 märgendatud</b></div>
           <div class="case-card" id="labelCase"></div>
@@ -133,8 +133,8 @@
         </section>
 
         <section class="decision-stage" data-stage="3" hidden>
-          <div class="control-title"><div><h3>Soovituste hindamine</h3><p>Võrdle iga kontrollkirje soovitust kirjel kuvatud info ja märgendusjuhisega. Märgi, kas soovitus sobib, vajab parandust või on hindamiseks liiga vähe infot.</p></div></div>
-          <div class="labeling-instruction-intro"><p>Kontrollkirjed on treeningkirjetest eraldi. Kindlusprotsendid on harjutuse näited. Soovituse sobivust hinnatakse kirje sisu põhjal.</p></div>
+          <div class="control-title"><div><h3>Soovituste hindamine</h3><p>Kui näidissoovitus on ekraanil, saad seda võrrelda kontrollkirje andmete ja märgendusjuhisega. Kas soovitus sobib, vajab parandamist või jääb hindamiseks infot puudu?</p></div></div>
+          <div class="labeling-instruction-intro"><p>Pärast hinnangu andmist näed, millise treeningkirje märgendist soovitus tuli. Kindlusprotsendid on näitlikud.</p></div>
           <label class="select-label" for="interventionRule"><span>Kuidas peaks amet mudeli kohta tagasisidet koguma?</span><select id="interventionRule"><option value="">Vali tagasiside kogumise viis</option><option value="every">Hinda iga kasutatud soovitust</option><option value="sample">Hinda regulaarselt esinduslikku valimit</option><option value="confidence">Hinda ainult madala kindlusega soovitusi</option><option value="complaint">Kogu tagasisidet ainult vaidlustest ja kaebustest</option></select></label>
           <div class="decision-feedback" id="stage3Feedback" aria-live="polite" hidden></div>
           <div class="case-progress"><span>KONTROLLKIRJED</span><b id="reviewProgress">0 / 4 hinnatud</b></div>
@@ -157,7 +157,7 @@
         </section>
 
         <section class="decision-stage" data-stage="4" hidden>
-          <div class="control-title"><div><h3 id="stage4Title" tabindex="-1">Paranduskava koostamine</h3><p>Kava määrab vastutajad, juhise ülevaatamise sageduse ning korra, mille järgi inimene saab soovituse vaidlustada. Säilitamiseks tuleb valida vähemalt kaks materjali, mille järgi saab hiljem parandusi kontrollida.</p></div></div>
+          <div class="control-title"><div><h3 id="stage4Title" tabindex="-1">Paranduskava koostamine</h3><p>Kui soovitustes kordub sama viga, aitab paranduskava kokku leppida, kes sellega tegeleb, millal juhis üle vaadatakse ja kuidas saab inimene vea vaidlustada. Siin saad valida vähemalt kaks materjali, mille abil hiljem kontrollida, kas muudatus aitas.</p></div></div>
           <div class="ownership-grid" id="ownershipGrid">
             <label><span>Märgendusjuhise mõisted ja näited</span><select data-owner="data"><option value="">Määra vastutaja</option><option value="internal">Ameti valdkonnaeksperdid</option><option value="shared">Amet ja arenduspartner ühiselt</option><option value="vendor">Ainult arenduspartner</option><option value="none">Vastutaja puudub</option></select></label>
             <label><span>Vaidlustatud märgendite lõplik lahendamine</span><select data-owner="rules"><option value="">Määra vastutaja</option><option value="internal">Ameti vanemekspert</option><option value="shared">Amet ja arenduspartner ühiselt</option><option value="vendor">Ainult arenduspartner</option><option value="none">Vastutaja puudub</option></select></label>
@@ -232,6 +232,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="../api-nav.js?v=2"></script>
-  <script src="app.js?v=65"></script>
+  <script src="app.js?v=66"></script>
 </body>
 </html>

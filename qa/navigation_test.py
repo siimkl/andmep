@@ -471,8 +471,8 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
                 intro = evaluate("document.querySelector('.labeling-instruction-intro').textContent.replace(/\\s+/g,' ').trim()")
                 assert "Märgendusjuhis kirjeldab, mida iga märgend tähendab" in intro, intro
                 label_requirement = json.loads(evaluate("JSON.stringify({cue:activeTaskCue.querySelector('b').textContent,intro:document.querySelector('#availableLabelChoices .choice-intro').textContent})"))
-                assert label_requirement == {"cue": "Märgendid 0/5 · andmeväljad 0/5", "intro": "Märgi kõik viis harjutuses kasutatavat märgendit."}, label_requirement
-                assert evaluate("document.querySelector('#sourceChoices .choice-intro').textContent") == "Märgi kõik viis välja, mida märgendaja kirje juures näeb."
+                assert label_requirement == {"cue": "Märgendid 0/5 · andmeväljad 0/5", "intro": "Siia kuuluvad kõik viis märgendit, mille vahel saad hiljem valida."}, label_requirement
+                assert evaluate("document.querySelector('#sourceChoices .choice-intro').textContent") == "Kirje juures näed märgendajana viit välja."
                 evaluate("document.querySelector('#availableLabelChoices input[value=\"fast\"]').click(); document.querySelector('#availableLabelChoices input[value=\"standard\"]').click()")
                 assert evaluate("document.querySelector('[data-complete=\"1\"]').disabled && stage1Feedback.hidden")
                 assert evaluate("activeTaskCue.querySelector('b').textContent") == "Märgendid 2/5 · andmeväljad 0/5"
@@ -576,8 +576,8 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
                 assert five_case_start["outputIds"] == ["T-201", "T-202", "T-203", "T-204"] and five_case_start["outputTitles"] == ["Tööotsija T-201", "Tööotsija T-202", "Tööotsija T-203", "Tööotsija T-204"], five_case_start
                 briefing = five_case_start["briefing"]
                 assert "Lõpliku otsuse teeb ametnik" in briefing, briefing
-                assert "viis treeningkirjet" in briefing and "nelja eraldi kontrollkirje" in briefing, briefing
-                assert "seob iga kontrollkirje ühe treeningkirjega" in briefing, briefing
+                assert "viis väljamõeldud treeningkirjet ja neli kontrollkirjet" in briefing, briefing
+                assert "Iga kontrollkirje on seotud ühe treeningkirjega" in briefing, briefing
                 assert not evaluate("Boolean(document.querySelector('.case-rule-hint'))"), "Kinnitatud reegli plokk on alles"
                 evaluate("document.querySelector('#labelActions button[data-label=\"supplement\"]').click()")
                 label_feedback = json.loads(evaluate("JSON.stringify({result:labelExplanation.dataset.result,status:labelExplanationStatus.textContent,title:labelExplanationTitle.textContent,text:labelExplanationText.textContent,summaryHidden:stage2Feedback.hidden})"))
@@ -658,8 +658,8 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
                   complete: document.querySelector('[data-complete="3"] span').textContent
                 })"""))
                 assert stage3["stepTitle"] == stage3["stageTitle"] == "Soovituste hindamine", stage3
-                assert "kuvatud info ja märgendusjuhisega" in stage3["stageLead"] and stage3["guideAvailable"], stage3
-                assert "Kindlusprotsendid on harjutuse näited" in stage3["transition"], stage3
+                assert "kontrollkirje andmete ja märgendusjuhisega" in stage3["stageLead"] and stage3["guideAvailable"], stage3
+                assert "Kindlusprotsendid on näitlikud" in stage3["transition"], stage3
                 assert stage3["impactHidden"] and stage3["pending"] and stage3["centerDelta"] <= 10, stage3
                 assert evaluate("stageCounter.textContent") == "ETAPP 3 / 4"
                 assert evaluate("!document.querySelector('.control-card').inert")
@@ -801,6 +801,9 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
         before_scrape = json.loads(evaluate("JSON.stringify({step:document.querySelector('.lesson-panel:not([hidden])').dataset.lesson,hidden:stageCard.hidden,pending:document.querySelector('.lab-grid').classList.contains('result-pending')})"))
         assert before_scrape == {"step": "3", "hidden": True, "pending": True}, before_scrape
         assert evaluate("currentStepLabel.textContent") == "SAMM 3 / 5"
+        assert evaluate("""firstRequestExample.textContent === 'GET https://quotes.toscrape.com/page/1/'
+          && flowDialog.querySelector('.request-client b').textContent === 'Rakendus'
+          && flowDialog.querySelector('[data-flow-format]').textContent === 'HTML'""")
         run_dialog_step(3)
         wait_for_counter("SAMM 4 / 5")
         after_scrape = json.loads(evaluate("JSON.stringify({hidden:stageCard.hidden,pending:document.querySelector('.lab-grid').classList.contains('result-pending'),rows:rowCount.textContent})"))
@@ -814,7 +817,7 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
         evaluate("document.querySelector('[data-run=\"5\"]').click()")
         assert evaluate("""progressValue.textContent === '100%' && missingCount.textContent === '0'
           && duplicateCount.textContent === '0' && !qualityResults.hidden && !practiceSuite.inert
-          && rExportExample.textContent.includes('write.csv(andmed, "tsitaadid.csv"')""")
+          && csvExample.textContent.startsWith('tsitaat,autor,märksõnad,leht')""")
         evaluate("scenarioInput.value='file'; methodInput.value='file'; methodInput.dispatchEvent(new Event('change',{bubbles:true}))")
         assert evaluate("!decisionPreview.hidden && decisionPreview.classList.contains('good')")
         evaluate("stageCard.scrollIntoView({block:'start', behavior:'instant'})")

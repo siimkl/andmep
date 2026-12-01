@@ -61,7 +61,7 @@
     few: { method: "manual", title: "Sobib käsitsi kopeerimine", text: "Kolme väärtuse ühekordseks kogumiseks piisab enamasti veebilehelt kopeerimisest." },
     file: { method: "file", title: "Sobib ametlik CSV-fail", text: "Valmis failist saab andmed tabelina otse sisse lugeda." },
     api: { method: "api", title: "Sobib dokumenteeritud API", text: "Dokumentatsioon kirjeldab, milliselt aadressilt ja milliste parameetritega andmeid küsida." },
-    static: { method: "rvest", title: "Sobib veebikraapimine R-is", text: "Skript võimaldab kogumist korrata samade reeglitega. Enne kraapimist tuleb veenduda, et veebilehte tohib selleks kasutada." },
+    static: { method: "scrape", title: "Sobib veebikraapimine", text: "Kui veebilehte tohib sel viisil kasutada, saab rakendus samade selektoritega iga kord tsitaadiplokid üles leida." },
     restricted: { method: "stop", title: "Esmalt on vaja volitust", text: "Siseveebi andmete kogumise, säilitamise ja edastamise tingimused tuleb volituse andjaga kokku leppida." }
   };
 
@@ -235,9 +235,9 @@
     await window.playRequestFlow(els.dialogFlowStage, els.dialogFlowStatus, {
       method: "GET",
       format: "HTML",
-      sending: "R küsib veebiserverilt HTML-i",
-      returning: "Veebiserver saadab HTML-i R-ile",
-      processing: "R eraldab HTML-ist tabeli väljad",
+      sending: "Rakendus saadab veebiserverisse GET-päringu",
+      returning: "Veebiserver saadab lehe HTML-i rakendusele",
+      processing: "Rakendus teeb igast tsitaadiplokist tabelirea",
       arrived: "Näidistabel on valmis",
       processAfterReturn: true
     });
