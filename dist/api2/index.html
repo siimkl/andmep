@@ -107,18 +107,14 @@ Accept: application/json</pre>
         </section>
 
         <section class="control-section locked" id="selectionSection">
-          <div class="control-title"><span>02</span><div><h3>Andmevalik</h3><p>Põhiülesande valik on siin juba ees. Kui proovid teist näitajat, tegevusala või kvartalit, näed kohe, kuidas koodid allolevas päringus muutuvad.</p></div></div>
+          <div class="control-title"><span>02</span><div><h3>Andmevalik</h3><p>Tabeli kirjeldusest leiad oma küsimuse jaoks sobiva näitaja, tegevusala ja kvartalid. Päringu saatmiseks on vaja üht näitajat, üht tegevusala ja vähemalt üht kvartalit. Sinu valikute koodid ilmuvad allpool päringu eelvaatesse.</p></div></div>
           <fieldset id="selectionFields" disabled>
             <p class="selection-source-note"><b>Mille vahel saad valida?</b> 12 näitajat · 20 tegevusala · 22 vaatlusperioodi</p>
-            <label class="select-label" for="indicatorSelect"><span>Näitaja</span><select id="indicatorSelect"><option value="GR_W_AVG">Keskmine brutokuupalk · GR_W_AVG</option><option value="NR_EMPL">Töötajate arv · NR_EMPL</option></select></label>
-            <label class="select-label" for="activitySelect"><span>Tegevusala</span><select id="activitySelect"><option value="TOTAL">Kõik tegevusalad · TOTAL</option><option value="P">Haridus · P</option><option value="F">Ehitus · F</option></select></label>
-            <div class="period-group"><span>Vaatlusperiood</span><div class="check-pills" id="periodOptions">
-              <label><input type="checkbox" value="2024Q2" checked><span>2024 II kv</span></label>
-              <label><input type="checkbox" value="2025Q2" checked><span>2025 II kv</span></label>
-              <label><input type="checkbox" value="2026Q2" checked><span>2026 II kv</span></label>
-            </div></div>
+            <label class="select-label" for="indicatorSelect"><span>Näitaja</span><select id="indicatorSelect"><option value="" selected disabled>Veel valimata</option></select></label>
+            <label class="select-label" for="activitySelect"><span>Tegevusala</span><select id="activitySelect"><option value="" selected disabled>Veel valimata</option></select></label>
+            <div class="period-group"><span>Vaatlusperiood</span><div class="check-pills" id="periodOptions"></div></div>
           </fieldset>
-          <div class="selection-math"><span id="selectionMath">1 × 1 × 3</span><b id="valueCount">= 3 väärtust</b></div>
+          <div class="selection-math" role="status"><span id="selectionMath">0 × 0 × 0</span><b id="valueCount">= 0 väärtust</b></div>
         </section>
 
         <section class="control-section locked" id="sendSection">
@@ -136,10 +132,9 @@ Accept: application/json</pre>
               </div>
             </details>
             <div class="next-action-guide contextual">
-              <button class="primary-button orange" id="sendRequest" type="button"><span>Saadan andmepäringu (POST)</span></button>
+              <button class="primary-button orange" id="sendRequest" type="button" disabled><span>Saadan andmepäringu (POST)</span></button>
             </div>
           </fieldset>
-          <div class="feedback" id="requestFeedback" role="status" hidden></div>
         </section>
       </aside>
     </section>
@@ -325,7 +320,7 @@ Accept: application/json</pre>
   </main>
   <script src="../api-nav.js"></script>
   <script src="../request-flow.js?v=1"></script>
-  <script src="app.js?v=10"></script>
+  <script src="app.js?v=11"></script>
   <script src="../response-layout.js?v=1"></script>
 </body>
 </html>

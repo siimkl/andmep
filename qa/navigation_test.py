@@ -129,6 +129,18 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
 
         def assert_api2_result():
             evaluate("flowDialogClose.click()")
+            blank_selection = r"""indicatorSelect.value === '' && activitySelect.value === ''
+              && !periodOptions.querySelector('input:checked') && sendRequest.disabled
+              && selectionMath.textContent === '0 × 0 × 0'
+              && JSON.parse(requestPreview.textContent.split('\n\n')[1]).query.every(item => !item.selection.values.length)"""
+            assert evaluate(blank_selection)
+            evaluate("""indicatorSelect.value = 'GR_W_AVG'; activitySelect.value = 'TOTAL';
+              activitySelect.dispatchEvent(new Event('change', {bubbles: true}))""")
+            assert evaluate("sendRequest.disabled && selectionMath.textContent === '1 × 1 × 0'")
+            evaluate("""['2024Q2', '2025Q2', '2026Q2'].forEach(period => {
+              periodOptions.querySelector('input[value="' + period + '"]').click();
+            })""")
+            assert evaluate("!sendRequest.disabled && selectionMath.textContent === '1 × 1 × 3'")
             submit_api2_request()
             assert evaluate("document.querySelector('.request-client b').textContent === 'Rakendus'")
             assert_response_fits("responseOutput")
@@ -201,6 +213,8 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
             assert evaluate(f"({complete_quiz})(['method', [0, 1, 2, 3, 2], true])")
             assert evaluate(f"({complete_quiz})(['detective', [1, 0, 1, 0, 1, 1], false])")
             assert evaluate("practiceCompleted.textContent === '5 / 5' && !restartTests.closest('[hidden]')")
+            evaluate("resetButton.click()")
+            assert evaluate(blank_selection)
             return result["example"]
 
         def run_dialog_step(step):

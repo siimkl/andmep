@@ -17,7 +17,7 @@
     selectionFields: $("#selectionFields"), indicatorSelect: $("#indicatorSelect"), activitySelect: $("#activitySelect"), periodOptions: $("#periodOptions"),
     selectionMath: $("#selectionMath"), valueCount: $("#valueCount"), sendSection: $("#sendSection"),
     sendFields: $("#sendFields"), requestPreview: $("#requestPreview"), sendRequest: $("#sendRequest"),
-    requestFeedback: $("#requestFeedback"), rResult: $("#rResult"), rDataSource: $("#rDataSource"),
+    rResult: $("#rResult"), rDataSource: $("#rDataSource"),
     rTableCaption: $("#rTableCaption"), rTableRows: $("#rTableRows"), rComparison: $("#rComparison"),
     comparisonExample: $("#comparisonExample"), validationSection: $("#validationSection"),
     validationFields: $("#validationFields"), checkScore: $("#checkScore"), takeaway: $("#takeaway"),
@@ -108,7 +108,6 @@
       }
     ]
   };
-  const defaultPeriods = new Set(["2024Q2", "2025Q2", "2026Q2"]);
   const officialPa111Wages = Object.freeze({
     "2024Q2": 2007,
     "2025Q2": 2126,
@@ -277,13 +276,8 @@
   function populateSelectionOptions() {
     const [indicator, activity, period] = metadataResponse.variables;
     const fillSelect = (select, variable) => {
-      const options = variable.values.map((value, index) => {
-        const option = document.createElement("option");
-        option.value = value;
-        option.textContent = `${variable.valueTexts[index]} · ${value}`;
-        return option;
-      });
-      select.replaceChildren(...options);
+      const options = variable.values.map((value, index) => new Option(`${variable.valueTexts[index]} · ${value}`, value));
+      select.replaceChildren(select.options[0], ...options);
     };
     fillSelect(els.indicatorSelect, indicator);
     fillSelect(els.activitySelect, activity);
@@ -306,7 +300,6 @@
         const input = document.createElement("input");
         input.type = "checkbox";
         input.value = periodItem.value;
-        input.checked = defaultPeriods.has(periodItem.value);
         const text = document.createElement("span");
         text.className = "period-label";
         text.textContent = periodItem.text.replace("kvartal", "kv");
@@ -326,8 +319,8 @@
   function requestBody() {
     return {
       query: [
-        { code: "Näitaja", selection: { filter: "item", values: [els.indicatorSelect.value] } },
-        { code: "Tegevusala", selection: { filter: "item", values: [els.activitySelect.value] } },
+        { code: "Näitaja", selection: { filter: "item", values: els.indicatorSelect.value ? [els.indicatorSelect.value] : [] } },
+        { code: "Tegevusala", selection: { filter: "item", values: els.activitySelect.value ? [els.activitySelect.value] : [] } },
         { code: "Vaatlusperiood", selection: { filter: "item", values: selectedPeriods() } }
       ],
       response: { format: "json-stat2" }
@@ -341,16 +334,19 @@
   }
 
   function updateRequestPreview() {
-    const count = selectedPeriods().length;
-    els.selectionMath.textContent = `1 × 1 × ${count}`;
+    const body = requestBody();
+    const [indicators, activities, periods] = body.query.map(({ selection }) => selection.values.length);
+    const count = indicators * activities * periods;
+    els.selectionMath.textContent = `${indicators} × ${activities} × ${periods}`;
     els.valueCount.textContent = `= ${count} ${count === 1 ? "väärtus" : "väärtust"}`;
+    els.sendRequest.disabled = count === 0;
     const address = "https://andmed.stat.ee/api/v1/et/stat/PA111";
     const headers = ["Content-Type: application/json", "Accept: application/json"];
     els.requestPreview.textContent = [
       `POST ${address}`,
       ...headers,
       "",
-      JSON.stringify(requestBody(), null, 2)
+      JSON.stringify(body, null, 2)
     ].join("\n");
   }
 
@@ -632,16 +628,8 @@
 
   async function sendPost() {
     if (els.sendRequest.disabled) return;
-    if (!selectedPeriods().length) {
-      els.requestFeedback.hidden = false;
-      els.requestFeedback.className = "feedback error";
-      els.requestFeedback.textContent = "Vaatlusperiood on veel valimata. Päringu jaoks piisab ka ühest kvartalist.";
-      return;
-    }
-
     els.sendRequest.disabled = true;
     els.sendRequest.querySelector("span").textContent = "POST-päring on töötlemisel";
-    els.requestFeedback.hidden = true;
     els.rResult.hidden = true;
     state.successfulPost = false;
     resetValidation();
@@ -987,13 +975,12 @@
     els.sendSection.classList.add("locked");
     els.sendFields.disabled = true;
     resetValidation();
-    $$("#selectionFields input[type='checkbox']").forEach(input => { input.checked = defaultPeriods.has(input.value); });
-    els.indicatorSelect.selectedIndex = 0;
-    els.activitySelect.selectedIndex = 0;
+    $$("#selectionFields input[type='checkbox']").forEach(input => { input.checked = false; });
+    els.indicatorSelect.value = "";
+    els.activitySelect.value = "";
     els.getMetadata.disabled = false;
     els.getMetadata.querySelector("span").textContent = "Saadan GET-päringu";
     els.sendRequest.querySelector("span").textContent = "Saadan andmepäringu (POST)";
-    els.requestFeedback.hidden = true;
     els.rResult.hidden = true;
     els.terminalTitle.textContent = "vastus.json";
     setStatus("—", "neutral");
@@ -1048,7 +1035,9 @@
   els.resetButton.addEventListener("click", resetLab);
   els.selectionFields.addEventListener("change", () => {
     updateRequestPreview();
-    if (state.metadata && !state.successfulPost) highlightNext(els.sendRequest);
+    if (state.metadata && !state.successfulPost) {
+      highlightNext(els.sendRequest.disabled ? els.selectionSection : els.sendRequest);
+    }
   });
   els.validationFields.addEventListener("change", updateChecks);
   els.workflowOptions.addEventListener("click", chooseWorkflowStep);
