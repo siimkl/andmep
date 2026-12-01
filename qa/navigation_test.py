@@ -180,6 +180,9 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
 
             evaluate("[...validationFields.querySelectorAll('input')].forEach(input => input.click())")
             assert evaluate("progressValue.textContent === '100%' && !document.querySelector('.practice-suite').classList.contains('locked')")
+            assert evaluate("""workflowPrompt.matches('.question-main h4') && workflowPrompt.textContent.endsWith('?')
+              && document.querySelector('[data-test="workflow"] .test-context p').textContent.includes('PA111')
+              && parseFloat(getComputedStyle(workflowOptions.querySelector('small')).fontSize) >= 16""")
             evaluate("[0, 1, 2, 3, 4, 5].forEach(step => workflowOptions.querySelector(`[data-step=\"${step}\"]`).click()); workflowNext.click()")
             assert evaluate("!document.querySelector('[data-test=jsonQuiz]').hidden && practiceCompleted.textContent === '1 / 5'")
             evaluate("[...selectionFields.querySelectorAll('input:checked')].slice(1).forEach(input => input.click())")
@@ -194,11 +197,20 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
             complete_quiz = """([id, answers, next]) => {
               const options = document.getElementById(id + 'Options');
               const button = document.getElementById(id + 'Next');
+              const context = document.getElementById(id + 'Context');
+              const question = document.getElementById(id + 'Prompt');
               for (const answer of answers) {
+                if (!context.textContent.trim() || context.closest('.test-context').hidden
+                    || !question.matches('.question-main h4') || !question.textContent.endsWith('?')
+                    || parseFloat(getComputedStyle(context).fontSize) < 16
+                    || parseFloat(getComputedStyle(question).fontSize) < 20
+                    || parseFloat(getComputedStyle(options.querySelector('button > span')).fontSize) < 16) return false;
                 options.querySelector('[data-answer="' + answer + '"]').click();
                 if (button.hidden) return false;
                 button.click();
+                if (!context.closest('.test-context').hidden && document.activeElement !== context) return false;
               }
+              if (!context.closest('.test-context').hidden) return false;
               if (next) button.click();
               return true;
             }"""
@@ -207,12 +219,20 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
               && jsonQuizHintPanel.textContent.includes('vaatlusperiood')
               && jsonQuizNext.hidden""")
             assert evaluate(f"({complete_quiz})(['jsonQuiz', [1, 2, 0, 2], true])")
+            command("Emulation.setDeviceMetricsOverride", {"width": 390, "height": 844, "deviceScaleFactor": 1, "mobile": True})
             assert evaluate("""!document.querySelector('[data-test=url]').hidden
-                && document.querySelector('.practice-example code').textContent.includes('forecast_days=7')""")
+                && document.querySelector('.practice-example code').textContent.includes('forecast_days=7')
+                && document.querySelector('.practice-example pre').getBoundingClientRect().right <= innerWidth
+                && document.querySelector('.practice-example pre').scrollWidth <= document.querySelector('.practice-example pre').clientWidth
+                && document.documentElement.scrollWidth <= innerWidth""")
+            time.sleep(0.35)
+            evaluate("urlContext.closest('.test-context').scrollIntoView({block:'start', behavior:'instant'})")
+            screenshot("api2-practice-url-mobile.png")
             assert evaluate(f"({complete_quiz})(['url', [0, 2, 1, 2], true])")
             assert evaluate(f"({complete_quiz})(['method', [0, 1, 2, 3, 2], true])")
             assert evaluate(f"({complete_quiz})(['detective', [1, 0, 1, 0, 1, 1], false])")
             assert evaluate("practiceCompleted.textContent === '5 / 5' && !restartTests.closest('[hidden]')")
+            command("Emulation.setDeviceMetricsOverride", {"width": 1440, "height": 1000, "deviceScaleFactor": 1, "mobile": False})
             evaluate("resetButton.click()")
             assert evaluate(blank_selection)
             return result["example"]

@@ -1719,6 +1719,8 @@ footer { padding-top: 24px; }
 
 /* Three consistent knowledge checks. */
 .practice-suite {
+  --reading-text: 1.0625rem;
+  --reading-label: 1rem;
   margin-top: 24px;
   padding: 22px;
   border: 1px solid #b9cfdd;
@@ -1743,7 +1745,7 @@ footer { padding-top: 24px; }
   max-width: 470px;
   margin: 0;
   color: #38546b;
-  font-size: 14px;
+  font-size: 1rem;
   line-height: 1.5;
   text-align: right;
 }
@@ -1919,17 +1921,16 @@ footer { padding-top: 24px; }
 }
 .test-options.next-target::before { content: none; }
 
-.test-head { align-items: flex-start; }
+.test-head { display: flex; justify-content: space-between; align-items: flex-start; gap: .75rem; }
 .test-score {
-  min-width: 94px;
-  padding: 10px 12px;
-  border-color: #adc4d3;
+  flex: 0 0 auto;
+  padding: .5rem .75rem;
+  border: 1px solid #adc4d3;
+  border-radius: .75rem;
   background: #f3f7f9;
 }
 .test-score span,
-.test-score b { display: block; }
-.test-score span { color: #3c576e; font-size: 12px; font-weight: 750; }
-.test-score b { margin-top: 3px; color: #087f82; font-size: 13px; }
+.test-score b { display: block; color: #234f69; font-size: .9375rem; font-weight: 750; }
 .test-progress { margin: 17px 0 20px; }
 
 .test-question {
@@ -1937,10 +1938,8 @@ footer { padding-top: 24px; }
   --question-border: #4b9bc2;
   --question-bg: #edf7fc;
   --question-shadow: rgba(22,107,156,.13);
-  border-color: var(--question-border);
-  background: var(--question-bg);
-  box-shadow: 0 10px 24px var(--question-shadow);
-  transition: border-color .25s ease, background-color .25s ease, box-shadow .25s ease;
+  display: grid;
+  gap: .75rem;
 }
 .test-question.question-tone-1 {
   --question-accent: #6847a8;
@@ -1971,29 +1970,69 @@ footer { padding-top: 24px; }
   from { opacity: .7; transform: translateY(5px); }
   to { opacity: 1; transform: translateY(0); }
 }
-.test-question > .question-label {
+.test-context,
+.question-main {
+  min-width: 0;
+  padding: clamp(.85rem, 2vw, 1.25rem);
+  border: 1px solid #c9d8e3;
+  border-radius: .875rem;
+}
+.test-context { background: #f4f8fb; }
+.context-label,
+.question-label {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 10px;
-  color: var(--question-accent);
-  font-size: 15px;
-  font-weight: 900;
-  letter-spacing: .11em;
+  gap: .625rem;
+  margin-bottom: .4rem;
+  color: #36556e;
+  font-size: .9375rem;
+  font-weight: 750;
 }
+.question-main {
+  border-color: var(--question-border);
+  border-inline-start-width: 4px;
+  background: var(--question-bg);
+  box-shadow: 0 8px 18px var(--question-shadow);
+}
+.question-label { color: var(--question-accent); }
 .question-label b {
-  padding: 4px 7px;
+  padding: .25rem .5rem;
   border: 1px solid color-mix(in srgb, var(--question-border) 68%, white);
   border-radius: 999px;
   color: var(--question-accent);
   background: rgba(255,255,255,.78);
-  font: 800 12px/1 "DM Mono", monospace;
-  letter-spacing: 0;
+  font: 700 .875rem/1 "DM Mono", monospace;
 }
-.test-question p {
+.test-context p,
+.question-main p {
+  margin: 0;
+  color: #29455e;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+.question-main p { margin-top: .5rem; }
+.question-main h4 {
+  margin: 0;
   color: #102f55;
-  font-size: clamp(19px, 1.9vw, 25px);
-  line-height: 1.34;
+  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+  line-height: 1.3;
+}
+.test-context .practice-example {
+  margin: .75rem 0 0;
+  padding: 0;
+  background: #fff;
+}
+.test-context .practice-example pre {
+  margin: 0;
+  padding: .75rem;
+  color: #183c5e;
+  font: 500 1rem/1.5 "DM Mono", monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.test-context .practice-example code span {
+  display: inline-block;
+  max-width: 100%;
 }
 
 .test-options button {
@@ -2032,7 +2071,7 @@ footer { padding-top: 24px; }
 .practice-summary strong,
 .practice-summary span { display: block; }
 .practice-summary strong { font: 800 17px "DM Mono", monospace; }
-.practice-summary span { margin-top: 2px; font-size: 10px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+.practice-summary span { margin-top: 2px; font-size: .875rem; font-weight: 700; }
 .practice-card { position: relative; overflow: hidden; }
 .practice-card::after {
   content: "";
@@ -2061,12 +2100,17 @@ footer { padding-top: 24px; }
 .test-options,
 .workflow-board {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   margin-top: 18px;
 }
 .test-options button {
-  min-height: 104px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  align-items: start;
+  gap: .75rem;
+  min-height: 3.75rem;
   padding: 14px;
   border: 1px solid #afc4d2;
   border-radius: 14px;
@@ -2076,16 +2120,14 @@ footer { padding-top: 24px; }
   text-align: left;
   transition: transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
 }
-.test-options button .answer-key,
-.test-options button span { display: block; }
-.test-options button .answer-key { color: #2f60a0; font: 750 19px "DM Mono", monospace; }
-.test-options button span { margin-top: 11px; color: #38546b; font-size: 13px; line-height: 1.38; }
+.test-options button .answer-key { color: #2f60a0; font: 750 1rem/1.5 "DM Mono", monospace; }
+.test-options button span { color: #29455e; font-size: 1.0625rem; line-height: 1.45; overflow-wrap: anywhere; }
 .test-options button.correct { border-color: #76c1be; background: #e6f6f4; }
 .test-options button.correct .answer-key { color: #087f82; }
 .test-options button.wrong { border-color: #e2a8b0; background: #fcebee; }
 .test-options button.wrong .answer-key { color: #b13a4a; }
 .test-options button:disabled { cursor: default; transform: none; }
-.code-options button span { font-family: "DM Mono", monospace; font-size: 12px; overflow-wrap: anywhere; }
+.code-options button span { font-family: "DM Mono", monospace; font-size: 1rem; }
 .workflow-board { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .workflow-board button {
   position: relative;
@@ -2113,10 +2155,10 @@ footer { padding-top: 24px; }
   background: #2f60a0;
   font: 800 13px "DM Mono", monospace;
 }
-.workflow-board code,
+.workflow-board strong,
 .workflow-board small { display: block; }
-.workflow-board code { color: #173d69; font: 700 12px/1.45 "DM Mono", monospace; overflow-wrap: anywhere; }
-.workflow-board small { margin-top: 9px; color: #526d82; font-size: 11px; line-height: 1.35; }
+.workflow-board strong { color: #173d69; font-size: 1.0625rem; font-weight: 750; line-height: 1.4; }
+.workflow-board small { margin-top: .35rem; color: #38546b; font-size: 1rem; line-height: 1.45; }
 .workflow-board button.placed { border-color: #76c1be; background: #e6f6f4; }
 .workflow-board button.placed > span { background: #087f82; }
 .workflow-board button.wrong { animation: wrong-step .42s ease; border-color: #d17c90; background: #fff0f3; }
@@ -2142,6 +2184,7 @@ footer { padding-top: 24px; }
   background: linear-gradient(135deg, #2f60a0, #087f82);
   box-shadow: 0 7px 16px rgba(25,86,130,.2);
   cursor: pointer;
+  font-size: 1rem;
   font-weight: 800;
 }
 .next-question:hover { transform: translateY(-1px); filter: brightness(1.04); }
@@ -2196,8 +2239,8 @@ footer { padding-top: 24px; }
   background: #71889a;
   font: 800 12px "DM Mono", monospace;
 }
-.test-map button b { color: #173d69; font-size: 12px; line-height: 1.2; }
-.test-map button small { color: #71879a; font-size: 9px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.test-map button b { color: #173d69; font-size: .9375rem; line-height: 1.3; overflow-wrap: anywhere; }
+.test-map button small { color: #49667e; font-size: .875rem; font-weight: 700; }
 .test-map button.active { border-color: #4d9fc5; background: #edf8fc; box-shadow: 0 0 0 3px rgba(10,167,216,.1); }
 .test-map button.active > span { background: linear-gradient(135deg, #2f60a0, #0aa7d8); }
 .test-map button.done { border-color: #8bc9c4; background: #eef9f7; }
@@ -2235,19 +2278,19 @@ footer { padding-top: 24px; }
   display: flex;
   align-items: center;
   gap: 10px;
-  min-height: 40px;
   margin-top: 12px;
 }
+.quiz-support:has(.hint-button[hidden]) { display: none; }
 .hint-button {
   flex: 0 0 auto;
-  min-height: 36px;
+  min-height: 44px;
   padding: 8px 11px;
   border: 1px solid #d0b26e;
   border-radius: 9px;
   color: #76500d;
   background: #fff8e8;
   cursor: pointer;
-  font-size: 11px;
+  font-size: 1rem;
   font-weight: 800;
 }
 .hint-button:hover:not(:disabled) { border-color: #b98b2d; background: #fff2d4; }
@@ -2259,8 +2302,8 @@ footer { padding-top: 24px; }
   border-left: 3px solid #d59a35;
   color: #6f510f;
   background: #fffaf0;
-  font-size: 12px;
-  line-height: 1.45;
+  font-size: 1rem;
+  line-height: 1.5;
 }
 .test-feedback {
   display: flex;
@@ -2281,8 +2324,8 @@ footer { padding-top: 24px; }
 .test-feedback.good > .feedback-icon { background: #087f82; }
 .test-feedback.bad > .feedback-icon { background: #b13a4a; }
 .test-feedback > span:last-child { display: grid; gap: 2px; }
-.test-feedback strong { color: #173d69; font-size: 12px; }
-.test-feedback > span:last-child > span { color: inherit; font-size: 12px; line-height: 1.45; }
+.test-feedback strong { color: #173d69; font-size: 1.0625rem; }
+.test-feedback > span:last-child > span { color: inherit; font-size: 1rem; line-height: 1.5; }
 .practice-celebration {
   display: grid;
   grid-template-columns: auto 1fr auto;
@@ -2319,6 +2362,7 @@ footer { padding-top: 24px; }
   color: #056f72;
   background: #fff;
   cursor: pointer;
+  font-size: 1rem;
   font-weight: 800;
 }
 .practice-celebration button:hover { background: #edf9f7; }
@@ -2405,8 +2449,8 @@ footer { padding-top: 24px; }
   .concept-question { padding: 16px; }
   .decoder-options,
   .compass-card .method-options,
-  .concept-options,
-  .test-options { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .concept-options { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .test-options { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .decoder-options button,
   .method-options button,
   .concept-options button { min-height: 94px; }
@@ -2420,7 +2464,7 @@ footer { padding-top: 24px; }
   .test-action-row { flex-direction: column; }
   .next-question { min-height: 44px; width: 100%; }
   .test-map {
-    grid-template-columns: repeat(5, 112px);
+    grid-template-columns: repeat(5, 9.5rem);
     overflow-x: auto;
     margin-inline: 0;
     padding: 2px 2px 8px;

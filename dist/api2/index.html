@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Statistikaameti API päringu koostamine, JSON-vastuse lugemine ja palgaandmete võrdlemine.">
   <title>API 2 · API-andmete pärimine ja võrdlemine</title>
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
   <link rel="stylesheet" href="../api-common.css?v=16">
   <link rel="stylesheet" href="../readability.css?v=3">
   <link rel="stylesheet" href="../request-flow.css?v=1">
@@ -205,10 +205,10 @@ Accept: application/json</pre>
       </header>
       <nav class="test-map" id="testMap" aria-label="Harjutuste järjekord">
         <button class="active" type="button" data-open-test="workflow" aria-current="step"><span>1</span><b>Töövoog</b><small>praegu</small></button>
-        <button type="button" data-open-test="jsonQuiz" disabled><span>2</span><b>JSON-vastus</b><small>lukus</small></button>
-        <button type="button" data-open-test="url" disabled><span>3</span><b>URL</b><small>lukus</small></button>
-        <button type="button" data-open-test="method" disabled><span>4</span><b>Meetod</b><small>lukus</small></button>
-        <button type="button" data-open-test="detective" disabled><span>5</span><b>Tõlgendus</b><small>lukus</small></button>
+        <button type="button" data-open-test="jsonQuiz" disabled><span>2</span><b>Andmevalik ja JSON</b><small>lukus</small></button>
+        <button type="button" data-open-test="url" disabled><span>3</span><b>Päringu aadress</b><small>lukus</small></button>
+        <button type="button" data-open-test="method" disabled><span>4</span><b>Andmete hankimine</b><small>lukus</small></button>
+        <button type="button" data-open-test="detective" disabled><span>5</span><b>Vastuse lugemine</b><small>lukus</small></button>
       </nav>
       <div class="practice-grid">
 
@@ -218,14 +218,24 @@ Accept: application/json</pre>
             <div class="test-score"><span id="workflowRound">0 / 6</span></div>
           </div>
           <div class="test-progress-line test-progress" aria-hidden="true"><i id="workflowBar"></i></div>
-          <div class="test-question question-tone-0"><span class="question-label">SAMM <b id="workflowQuestionNumber">1 / 6</b></span><p id="workflowPrompt">Kust alustaksid, kui tahad oma küsimusele vastata API-andmete põhjal? Millises järjekorras need sammud sobiksid?</p></div>
+          <div class="test-question">
+            <div class="test-context">
+              <span class="context-label">Olukord</span>
+              <p>Tahad teada, kuidas keskmine brutokuupalk kolme aasta jooksul muutus. Selleks saad kasutada Statistikaameti tabeli PA111 andmeid.</p>
+            </div>
+            <div class="question-main">
+              <div class="question-label">Tööjärjekord <b id="workflowQuestionNumber">1 / 6</b></div>
+              <h4 id="workflowPrompt">Mis järjekorras jõuad uurimisküsimusest API vastuse lugemiseni?</h4>
+              <p id="workflowInstruction">Kaartidele klõpsates saad kuus sammu järjekorda panna.</p>
+            </div>
+          </div>
           <div class="workflow-board" id="workflowOptions" aria-label="Andmepäringu sammud">
-            <button type="button" data-step="3"><span>?</span><code>Andmevalik</code><small>Näitaja, tegevusala ja perioodid</small></button>
-            <button type="button" data-step="5"><span>?</span><code>Vastuse lugemine</code><small>Iga väärtus oma perioodi juurde</small></button>
-            <button type="button" data-step="1"><span>?</span><code>API aadress</code><small>Statistikaameti tabel PA111</small></button>
-            <button type="button" data-step="0"><span>?</span><code>Uurimisküsimus</code><small>Mida tahad teada?</small></button>
-            <button type="button" data-step="4"><span>?</span><code>POST-päring</code><small>Rakendus küsib valitud väärtused</small></button>
-            <button type="button" data-step="2"><span>?</span><code>GET-päring</code><small>Rakendus küsib tabeli kirjeldust</small></button>
+            <button type="button" data-step="3"><span>?</span><strong>Andmevalik</strong><small>Valiku aluseks on näitaja, tegevusala ja perioodid</small></button>
+            <button type="button" data-step="5"><span>?</span><strong>Vastuse lugemine</strong><small>Seostad iga arvu õige perioodiga</small></button>
+            <button type="button" data-step="1"><span>?</span><strong>API aadress</strong><small>Leiad tabeli PA111 aadressi</small></button>
+            <button type="button" data-step="0"><span>?</span><strong>Uurimisküsimus</strong><small>Täpsustad, mida palkade kohta teada tahad</small></button>
+            <button type="button" data-step="4"><span>?</span><strong>POST-päring</strong><small>Rakendus küsib valitud väärtusi</small></button>
+            <button type="button" data-step="2"><span>?</span><strong>GET-päring</strong><small>Rakendus küsib tabeli kirjeldust</small></button>
           </div>
           <div class="test-action-row"><div class="test-feedback" id="workflowFeedback" aria-live="polite"></div><button class="next-question" id="workflowNext" type="button" hidden>Järgmine harjutus</button></div>
         </section>
@@ -233,51 +243,76 @@ Accept: application/json</pre>
         <section class="practice-card quiz-card card" data-test="jsonQuiz" hidden>
           <div class="test-head">
             <div><span class="section-kicker test-kicker" id="jsonQuizKicker">HARJUTUS 2 / 5</span><h3>Andmevalik ja JSON-vastus</h3></div>
-            <div class="test-score"><span id="jsonQuizRound">1 / 4</span><b id="jsonQuizScore">0 õiget</b></div>
+            <div class="test-score"><b id="jsonQuizScore">0 õiget</b></div>
           </div>
           <div class="test-progress-line test-progress" aria-hidden="true"><i id="jsonQuizBar"></i></div>
-          <div class="test-question question-tone-0"><span class="question-label">KÜSIMUS <b id="jsonQuizQuestionNumber">1 / 4</b></span><p id="jsonQuizPrompt"></p></div>
+          <div class="test-question">
+            <div class="test-context"><span class="context-label" id="jsonQuizContextLabel">Olukord</span><p id="jsonQuizContext" tabindex="-1" aria-describedby="jsonQuizContextLabel"></p></div>
+            <div class="question-main">
+              <div class="question-label"><span id="jsonQuizQuestionLabel">Küsimus</span> <b id="jsonQuizQuestionNumber">1 / 4</b></div>
+              <h4 id="jsonQuizPrompt"></h4>
+            </div>
+          </div>
+          <div class="test-options quiz-options" id="jsonQuizOptions" role="group" aria-labelledby="jsonQuizPrompt"></div>
           <div class="quiz-support"><button class="hint-button" id="jsonQuizHint" type="button">Vihje</button><p class="hint-panel" id="jsonQuizHintPanel" hidden></p></div>
-          <div class="test-options quiz-options" id="jsonQuizOptions"></div>
           <div class="test-action-row"><div class="test-feedback" id="jsonQuizFeedback" aria-live="polite"></div><button class="next-question" id="jsonQuizNext" type="button" hidden>Järgmine küsimus</button></div>
         </section>
 
         <section class="practice-card quiz-card card" data-test="url" hidden>
           <div class="test-head">
             <div><span class="section-kicker test-kicker" id="urlKicker">HARJUTUS 3 / 5</span><h3>Open-Meteo GET-päringu aadress</h3></div>
-            <div class="test-score"><span id="urlRound">1 / 4</span><b id="urlScore">0 õiget</b></div>
+            <div class="test-score"><b id="urlScore">0 õiget</b></div>
           </div>
           <div class="test-progress-line test-progress" aria-hidden="true"><i id="urlBar"></i></div>
-          <p>Otsid Tallinna järgmise seitsme päeva kõrgeimaid õhutemperatuure. Allolevas aadressis tunned Tallinna ära koordinaatidest 59,44° põhjalaiust ja 24,75° idapikkust. Aadressis on komade asemel punktid.</p>
-          <details class="practice-example"><summary>Open-Meteo näidispäring</summary><pre><code>https://api.open-meteo.com/v1/forecast?latitude=59.44&amp;longitude=24.75&amp;daily=temperature_2m_max&amp;forecast_days=7&amp;timezone=Europe%2FTallinn</code></pre></details>
-          <div class="test-question question-tone-0"><span class="question-label">KÜSIMUS <b id="urlQuestionNumber">1 / 4</b></span><p id="urlPrompt"></p></div>
+          <div class="test-question">
+            <div class="test-context">
+              <span class="context-label" id="urlContextLabel">Olukord</span>
+              <p id="urlContext" tabindex="-1" aria-describedby="urlContextLabel"></p>
+              <div class="practice-example"><pre><code>https://api.open-meteo.com/v1/forecast<span>?latitude=59.44</span><span>&amp;longitude=24.75</span><span>&amp;daily=temperature_2m_max</span><span>&amp;forecast_days=7</span><span>&amp;timezone=Europe%2FTallinn</span></code></pre></div>
+            </div>
+            <div class="question-main">
+              <div class="question-label"><span id="urlQuestionLabel">Küsimus</span> <b id="urlQuestionNumber">1 / 4</b></div>
+              <h4 id="urlPrompt"></h4>
+            </div>
+          </div>
+          <div class="test-options quiz-options code-options" id="urlOptions" role="group" aria-labelledby="urlPrompt"></div>
           <div class="quiz-support"><button class="hint-button" id="urlHint" type="button">Vihje</button><p class="hint-panel" id="urlHintPanel" hidden></p></div>
-          <div class="test-options quiz-options code-options" id="urlOptions"></div>
           <div class="test-action-row"><div class="test-feedback" id="urlFeedback" aria-live="polite"></div><button class="next-question" id="urlNext" type="button" hidden>Järgmine küsimus</button></div>
         </section>
 
         <section class="practice-card quiz-card card" data-test="method" hidden>
           <div class="test-head">
             <div><span class="section-kicker test-kicker" id="methodKicker">HARJUTUS 4 / 5</span><h3>Andmete hankimise meetod</h3></div>
-            <div class="test-score"><span id="methodRound">1 / 5</span><b id="methodScore">0 õiget</b></div>
+            <div class="test-score"><b id="methodScore">0 õiget</b></div>
           </div>
           <div class="test-progress-line test-progress" aria-hidden="true"><i id="methodBar"></i></div>
-          <p>Kuidas sina igas olukorras andmed kätte saaksid?</p>
-          <div class="test-question question-tone-0"><span class="question-label">OLUKORD <b id="methodQuestionNumber">1 / 5</b></span><p id="methodPrompt"></p></div>
+          <div class="test-question">
+            <div class="test-context"><span class="context-label" id="methodContextLabel">Olukord</span><p id="methodContext" tabindex="-1" aria-describedby="methodContextLabel"></p></div>
+            <div class="question-main">
+              <div class="question-label"><span id="methodQuestionLabel">Küsimus</span> <b id="methodQuestionNumber">1 / 5</b></div>
+              <h4 id="methodPrompt"></h4>
+            </div>
+          </div>
+          <div class="test-options quiz-options" id="methodOptions" role="group" aria-labelledby="methodPrompt"></div>
           <div class="quiz-support"><button class="hint-button" id="methodHint" type="button">Vihje</button><p class="hint-panel" id="methodHintPanel" hidden></p></div>
-          <div class="test-options quiz-options" id="methodOptions"></div>
           <div class="test-action-row"><div class="test-feedback" id="methodFeedback" aria-live="polite"></div><button class="next-question" id="methodNext" type="button" hidden>Järgmine küsimus</button></div>
         </section>
 
         <section class="practice-card quiz-card card" data-test="detective" hidden>
           <div class="test-head">
             <div><span class="section-kicker test-kicker" id="detectiveKicker">HARJUTUS 5 / 5</span><h3>API vastuse tõlgendamine</h3></div>
-            <div class="test-score"><span id="detectiveRound">1 / 6</span><b id="detectiveScore">0 õiget</b></div>
+            <div class="test-score"><b id="detectiveScore">0 õiget</b></div>
           </div>
           <div class="test-progress-line test-progress" aria-hidden="true"><i id="detectiveBar"></i></div>
-          <div class="test-question question-tone-0"><span class="question-label">KÜSIMUS <b id="detectiveQuestionNumber">1 / 6</b></span><p id="detectivePrompt"></p></div>
+          <div class="test-question">
+            <div class="test-context"><span class="context-label" id="detectiveContextLabel">Olukord</span><p id="detectiveContext" tabindex="-1" aria-describedby="detectiveContextLabel"></p></div>
+            <div class="question-main">
+              <div class="question-label"><span id="detectiveQuestionLabel">Küsimus</span> <b id="detectiveQuestionNumber">1 / 6</b></div>
+              <h4 id="detectivePrompt"></h4>
+            </div>
+          </div>
+          <div class="test-options quiz-options" id="detectiveOptions" role="group" aria-labelledby="detectivePrompt"></div>
           <div class="quiz-support"><button class="hint-button" id="detectiveHint" type="button">Vihje</button><p class="hint-panel" id="detectiveHintPanel" hidden></p></div>
-          <div class="test-options quiz-options" id="detectiveOptions"></div>
           <div class="test-action-row"><div class="test-feedback" id="detectiveFeedback" aria-live="polite"></div><button class="next-question" id="detectiveNext" type="button" hidden>Järgmine küsimus</button></div>
         </section>
 
@@ -320,7 +355,7 @@ Accept: application/json</pre>
   </main>
   <script src="../api-nav.js"></script>
   <script src="../request-flow.js?v=1"></script>
-  <script src="app.js?v=11"></script>
+  <script src="app.js?v=12"></script>
   <script src="../response-layout.js?v=1"></script>
 </body>
 </html>

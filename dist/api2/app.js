@@ -25,7 +25,8 @@
     practiceCelebration: $("#practiceCelebration"), restartTests: $("#restartTests"),
     workflowKicker: $("#workflowKicker"), workflowRound: $("#workflowRound"),
     workflowBar: $("#workflowBar"), workflowQuestionNumber: $("#workflowQuestionNumber"), workflowPrompt: $("#workflowPrompt"),
-    workflowOptions: $("#workflowOptions"), workflowFeedback: $("#workflowFeedback"), workflowNext: $("#workflowNext")
+    workflowInstruction: $("#workflowInstruction"), workflowOptions: $("#workflowOptions"),
+    workflowFeedback: $("#workflowFeedback"), workflowNext: $("#workflowNext")
   };
 
   const initialState = () => ({
@@ -128,22 +129,26 @@
       completion: "Nüüd saad jälgida, kuidas perioodikoodid päringusse jõuavad ja kuidas vastuses iga arv õige perioodiga kokku viia.",
       rounds: [
         {
-          prompt: "Sul on kolm perioodikoodi. Kuhu lähevad need koodid POST-päringu JSON-is?",
+          context: "Leidsid tabeli PA111 kirjeldusest kolm kvartalit tähistavat koodi. Nende kvartalite arvud saad küsida POST-päringuga.",
+          prompt: "Kuhu lähevad kvartalite koodid POST-päringu JSON-is?",
           options: ["Tabeli aadressi", "Vaatlusperioodi valiku loendisse values", "Vastuse vormingu väljale", "Tegevusala valiku loendisse values"], correct: 1,
-          why: "Loendis query on igal muutujal oma valik. Vaatlusperioodi juures saad panna kõik kolm koodi loendisse selection.values."
+          why: "Loendis query on igal muutujal oma valik. Kõik kolm kvartalikoodi lähevad vaatlusperioodi valiku loendisse selection.values."
         },
         {
-          prompt: "Küsisid ühe näitaja ja ühe tegevusala kohta kolme kvartali andmeid. Kuidas näed, mitu väärtust tegelikult tagasi tuli?",
-          options: ["Loen näitaja nimetusi", "Vaatan ainult vastuse olekukoodi", "Loen JSON-vastuse loendi value kirjeid", "Loen aadressis olevaid osi"], correct: 2,
-          why: "Väli value sisaldab tagasi tulnud väärtusi. Selles näites vastab igale kvartalile üks koht väärtuste loendis."
+          context: "Küsisid ühe näitaja ja ühe tegevusala andmeid kolme kvartali kohta. API vastas JSON-vormingus.",
+          prompt: "Kuidas saad vastusest teada, mitu arvulist väärtust API tagastas?",
+          options: ["Loen vastuses olevad näitajate nimetused kokku", "Vaatan vastuse olekukoodi", "Loen välja value kirjed kokku", "Vaatan, mitut kvartalit POST-päringus küsisin"], correct: 2,
+          why: "Väljal value on API tagastatud arvud. Selles näites vastab igale kvartalile üks kirje."
         },
         {
-          prompt: "Vastuse perioodikoodid on järjekorras 2024Q2, 2025Q2, 2026Q2. Väärtused on 2007, 2126 ja 2243. Milline arv käib 2025Q2 kohta?",
+          context: "Ühe näitaja ja ühe tegevusala vastuses on perioodikoodid 2024Q2, 2025Q2 ja 2026Q2. Välja value arvud on samas järjekorras 2007, 2126 ja 2243.",
+          prompt: "Milline väärtus käib 2025. aasta II kvartali (2025Q2) kohta?",
           options: ["2126", "2007", "2243", "Kõigi kolme arvu summa"], correct: 0,
           why: "2025Q2 on selles vastuses teine perioodikood. Ühe näitaja ja tegevusala puhul vastab sellele välja value teine arv."
         },
         {
-          prompt: "Valid kaks näitajat, ühe tegevusala ja kolm perioodi. Mitut väärtust vastuses ootad?",
+          context: "Andmepäringus on kaks näitajat, üks tegevusala ja kolm kvartalit. Vastuses on iga näitaja kohta üks väärtus kvartalis.",
+          prompt: "Mitu väärtust on vastuses kokku?",
           options: ["3", "5", "6", "9"], correct: 2,
           why: "Kummagi näitaja kohta saad kolm väärtust, ühe igast perioodist. Kokku on neid kuus."
         }
@@ -153,22 +158,26 @@
       completion: "Kui tahad sama päringut kohandada, saad asukohta muuta koordinaatidega ja prognoosi pikkust parameetriga forecast_days.",
       rounds: [
         {
-          prompt: "Kuidas tunned aadressis ära koha, kust päringuparameetrid algavad?",
+          context: "Open‑Meteo näidisaadressis järgneb API aadressile parameetrite loend. Selle esimene parameeter on latitude.",
+          prompt: "Milline märk tähistab parameetrite loendi algust?",
           options: ["?", "&", "#", "/"], correct: 0,
           why: "Enne küsimärki näed API aadressi, selle järel algavad päringuparameetrid."
         },
         {
-          prompt: "Kuidas saad aadressist aru, kus üks parameeter lõpeb ja järgmine algab?",
+          context: "Näidisaadressis annavad asukoha parameetrid latitude=59.44 ja longitude=24.75.",
+          prompt: "Milline märk eraldab aadressis need kaks parameetrit?",
           options: ["+", ":", "&", "="], correct: 2,
           why: "Parameetrite vahel näed märki &. Võrdusmärgi järel leiad iga parameetri väärtuse."
         },
         {
-          prompt: "Tahad ilma vaadata Tallinnas. Millised koordinaadid paneksid päringusse?",
+          context: "Näidisaadress küsib Tallinna ilmaprognoosi. Koordinaadipaari esimene arv on põhjalaius (latitude) ja teine idapikkus (longitude).",
+          prompt: "Millist koordinaadipaari kasutab näidispäring Tallinna jaoks?",
           options: ["58.38, 26.73", "59.44, 24.75", "57.78, 26.03", "60.17, 24.94"], correct: 1,
           why: "Tallinna näites saad panna latitude väärtuseks 59.44 ja longitude väärtuseks 24.75. Nii annad päringule Tallinna ligikaudse asukoha."
         },
         {
-          prompt: "Millise aadressiosa järgi näed, et päring käib seitsme päeva kohta?",
+          context: "Näidisaadress küsib Tallinna iga päeva kõrgeimat õhutemperatuuri. Päevade arv on kirjas ühe parameetri väärtusena.",
+          prompt: "Milline aadressiosa määrab prognoosi pikkuseks seitse päeva?",
           options: ["days=7", "forecast=week", "forecast_days=7", "daily=7"], correct: 2,
           why: "forecast_days=7 tähendab siin prognoosi seitsmeks päevaks."
         }
@@ -178,29 +187,34 @@
       completion: "Kui pead ise andmete hankimise viisi valima, aitab mõelda, kust andmed kätte saad, kui palju neid on ja kas vajad neid uuesti.",
       rounds: [
         {
-          prompt: "Sul on ühest veebitabelist vaja kolme arvu ja seda vaid korra. Kuidas need võtaksid?",
-          options: ["Veebiliides / käsitsi", "Fail", "API", "Kraapimine"], correct: 0,
-          why: "Kolm arvu saad ühekordseks tööks otse veebitabelist võtta. API tuleb kasuks näiteks siis, kui tahad sama päringut hiljem korrata."
+          context: "Veebitabelist on üheks tööks vaja kolme arvu. Kõik kolm on lehel juba näha.",
+          prompt: "Kuidas saad need kolm arvu kõige väiksema vaevaga kätte?",
+          options: ["Kopeerin arvud veebitabelist käsitsi", "Otsin ja laadin alla terve andmefaili", "Koostan API-päringu", "Kirjutan veebikraapimiseks skripti"], correct: 0,
+          why: "Kolm nähtavat arvu saad ühekordseks tööks otse veebitabelist kopeerida."
         },
         {
-          prompt: "Vajad suurt andmestikku ja leiad selle valmis CSV-failina. Kuidas alustaksid?",
-          options: ["Käsitsi", "Faili allalaadimine", "API", "Kraapimine"], correct: 1,
-          why: "Kui olemasolevas CSV-s on vajalikud andmed, saad faili otse alla laadida ja sellega tööle hakata."
+          context: "Vajad korraga suurt andmestikku. Andmeallikas pakub kõiki vajalikke andmeid ühes CSV-failis.",
+          prompt: "Kuidas saad kogu andmestikuga kõige otsemalt tööle hakata?",
+          options: ["Kopeerin veebitabeli ridu käsitsi", "Laadin CSV-faili alla", "Panen kokku eraldi API-päringu", "Loen veebilehe andmed kraapimisega"], correct: 1,
+          why: "CSV-failis on vajalik andmestik juba koos ja seda saab tabelina sisse lugeda."
         },
         {
-          prompt: "Tahad iga kuu sama skriptiga statistikat uuendada. Milline viis sobiks?",
-          options: ["Käsitsi", "Ekraanipilt", "API", "PDF"], correct: 2,
+          context: "Sinu aruanne vajab iga kuu värskeid arve. Andmeallikal on dokumenteeritud API ja värskendamine peaks käima automaatselt.",
+          prompt: "Kuidas saab sinu skript iga kuu värsked arvud kätte?",
+          options: ["Kopeerin arvud iga kuu skripti", "Salvestan veebitabelist ekraanipildi", "Skript teeb andmeallika API-le päringu", "Salvestan iga kuu PDF-väljavõtte"], correct: 2,
           why: "API-ga saad sama päringu skriptis uuesti käivitada ka siis, kui andmed vahepeal uuenevad."
         },
         {
-          prompt: "Vajalik avalik info on veebilehel ja selle jaoks pole API-t. Millist viisi võiksid kaaluda?",
-          options: ["Käsitsi alati", "CSV-faili allalaadimine", "API", "Võimalusel kraapimine"], correct: 3,
-          why: "Kraapimine võib sobida. Enne on hea uurida veebilehe tingimusi ja mõelda, kas selline kogumine on selles olukorras asjakohane."
+          context: "Kogud korrapäraselt kirjeid avalikult veebilehelt. Leht ei paku neid failina ega API kaudu.",
+          prompt: "Kuidas saaksid kirjeid otse veebilehelt automaatselt lugeda, kui lehe tingimused seda lubavad?",
+          options: ["Kopeerin kirjed ükshaaval", "Laadin alla valmis CSV-faili", "Saadan API-le päringu", "Loen lehelt kirjed veebikraapimisega"], correct: 3,
+          why: "Veebikraapimisega saab skript lugeda kirjed otse veebilehe HTML-ist."
         },
         {
-          prompt: "Kuidas paneksid kaks süsteemi andmeid korrapäraselt vahetama?",
-          options: ["Käsitsi", "CSV e-postiga", "API", "Ekraanipildid"], correct: 2,
-          why: "API abil saavad süsteemid sama andmevahetust korrapäraselt korrata."
+          context: "Üks infosüsteem vajab teiselt iga päev värskeid andmeid. Inimene ei peaks iga edastust käivitama.",
+          prompt: "Milline lahendus võimaldab süsteemidel otse ja automaatselt andmeid vahetada?",
+          options: ["Inimene sisestab andmed teise süsteemi", "Inimene saadab CSV-faili e-postiga", "Süsteemid vahetavad andmeid API kaudu", "Inimene jagab andmetest ekraanipilte"], correct: 2,
+          why: "API abil saab üks süsteem teiselt kokkulepitud vormingus andmeid küsida."
         }
       ]
     },
@@ -208,34 +222,40 @@
       completion: "Olekukood aitab sul aru saada, kuidas päring läks. Arvude tähenduse leiad vastuse sisust ja tabeli kirjeldusest.",
       rounds: [
         {
-          prompt: "Pärast päringut näed olekukoodi „200 OK“. Mida see sulle ütleb?",
+          context: "Statistikaameti API vastas sinu andmepäringule olekukoodiga 200 OK. Vastuse sisu on veel üle vaatamata.",
+          prompt: "Mida saad öelda ainult olekukoodi 200 OK põhjal?",
           options: ["Andmed on sisuliselt õiged", "Päring õnnestus tehniliselt", "Ühik on euro", "Kõik perioodid saabusid"], correct: 1,
           why: "Päring õnnestus. Kas said õige näitaja, ühiku ja perioodid, näed vastuse sisust."
         },
         {
-          prompt: "Saad vastuseks „404 Not Found“. Kust otsiksid kõigepealt põhjust?",
-          options: ["Tabeli aadressi ja koodi", "Arvude keskmist", "Joonise värvi", "CSV eraldajat"], correct: 0,
-          why: "Server ei leidnud küsitud ressurssi. Siin tasub üle vaadata API aadress ja tabeli tunnus."
+          context: "Küsisid API-st tabeli PA111 kirjeldust, aga said vastuseks 404 Not Found.",
+          prompt: "Millist päringu osa tasub esimesena kontrollida?",
+          options: ["API aadressi ja tabeli koodi", "JSON-vastuse soovitud vormingut", "Valitud kvartalite arvu", "Andmete ühikut"], correct: 0,
+          why: "Server ei leidnud küsitud tabelit sellelt aadressilt. Üle tasub vaadata nii aadress kui ka tabeli kood."
         },
         {
-          prompt: "Saad vastuseks „429 Too Many Requests“. Kuidas sellega edasi läheksid?",
-          options: ["Saadan kohe rohkem päringuid", "Ootan ja vähendan päringusagedust", "Asendan väärtused nullidega", "Proovin teist API aadressi"], correct: 1,
-          why: "Server sai liiga palju päringuid. Paus ja harvem pärimine aitavad limiidist kinni pidada. Kui vastuses on ooteaeg, saad sellest lähtuda."
+          context: "Skript tegi lühikese aja jooksul mitu päringut. Viimasele vastas API olekukoodiga 429 Too Many Requests.",
+          prompt: "Kuidas tasub järgmise päringuga edasi minna?",
+          options: ["Saadan kohe mitu uut päringut", "Ootan ja teen edaspidi päringuid harvem", "Tõlgendan saamata jäänud väärtused nullina", "Muudan päringu vastuse vormingut"], correct: 1,
+          why: "API piirab päringute sagedust. Kui vastus annab ette ooteaja, saad sellest lähtuda."
         },
         {
-          prompt: "Maailmapanga API näidisvastuse esimeses osas on metaandmed ja teises vaatlused. Millise osa võtaksid andmetabeli aluseks?",
-          options: ["Vaatluste osa", "Kahekordse rahvaarvu", "Teise riigi", "GET-päringu"], correct: 0,
-          why: "Andmetabeli aluseks saad võtta teises osas olevad vaatlused. Metaandmed aitavad sul aru saada, kuidas vastus on üles ehitatud."
+          context: "Maailmapanga API näidisvastuse esimeses osas on metaandmed, näiteks kirjete arv. Teises osas on vaatlused, kus on riigid, aastad ja rahvaarvud.",
+          prompt: "Millisest vastuse osast saad rahvaarvutabeli read?",
+          options: ["Vaatlustest, üks kirje iga vaadeldud riigi ja aasta kohta", "Metaandmetest, kus on kirjas kirjete koguarv", "HTTP olekukoodist", "Päringu aadressist"], correct: 0,
+          why: "Vaatlused sisaldavad riiki, aastat ja väärtust. Nendest saab koostada andmetabeli read."
         },
         {
-          prompt: "Kui proovid homme sama Open‑Meteo päringut, kas saad kindlasti sama prognoosi?",
-          options: ["Jah, API vastus ei muutu", "Ei, prognoos uueneb", "Jah, kui URL on sama", "Jah, kui küsid sama arvu päevi"], correct: 1,
-          why: "Prognoosi uuendatakse. Homme võib sama aadress anda sulle juba teise vastuse."
+          context: "Täna küsisid Open‑Meteolt Tallinna järgmise seitsme päeva prognoosi. Homme saadad päringu samale aadressile.",
+          prompt: "Kas sama aadress tagab, et saad homme samad andmed?",
+          options: ["Jah, sest asukoht on sama", "Ei, sest prognoos ja selle kuupäevad võivad muutuda", "Jah, sest päring käib sama arvu päevade kohta", "Ei, sest sama aadressi saab kasutada ainult ühe korra"], correct: 1,
+          why: "Prognoosi kuupäevad sõltuvad sellest, mis päeval päringu teed. Vahepeal võib ilmaennustus ka uueneda."
         },
         {
-          prompt: "Tahad PA111 palgaarve oma töös kasutada. Mille vaataksid enne üle?",
-          options: ["Ainult olekukoodi", "Näitajat, ühikut, perioodi ja ajakohasust", "Ainult failinime", "Ainult ridade värvi"], correct: 1,
-          why: "Nende andmete järgi saad hinnata, kas palgaarv sobib sinu küsimusega ja millise aja seisu see kirjeldab."
+          context: "Sul on tabelist PA111 palgaarvud ja tahad neid oma töös võrrelda.",
+          prompt: "Mida tasub kontrollida, et arvud sobiksid sinu küsimusele vastamiseks?",
+          options: ["Kas vastus tuli JSON-vormingus", "Milline on näitaja, ühik, tegevusala ja periood ning millal andmeid uuendati", "Kas API vastas olekukoodiga 200 OK", "Kas vastuses on sama palju ridu kui eelmises päringus"], correct: 1,
+          why: "Nende tunnuste järgi saad aru, mida iga arv mõõdab, kelle kohta see käib ja kui värske see on."
         }
       ]
     }
@@ -763,8 +783,9 @@
   function testElements(id) {
     return {
       card: $(`[data-test="${id}"]`),
-      kicker: $(`#${id}Kicker`), round: $(`#${id}Round`), score: $(`#${id}Score`),
+      kicker: $(`#${id}Kicker`), score: $(`#${id}Score`),
       bar: $(`#${id}Bar`), questionNumber: $(`#${id}QuestionNumber`), prompt: $(`#${id}Prompt`),
+      context: $(`#${id}Context`), questionLabel: $(`#${id}QuestionLabel`),
       options: $(`#${id}Options`), feedback: $(`#${id}Feedback`), next: $(`#${id}Next`),
       hint: $(`#${id}Hint`), hintPanel: $(`#${id}HintPanel`)
     };
@@ -791,7 +812,8 @@
     els.workflowRound.textContent = `0 / ${workflowSteps.length}`;
     els.workflowBar.style.width = "0%";
     els.workflowQuestionNumber.textContent = `1 / ${workflowSteps.length}`;
-    els.workflowPrompt.textContent = "Kust alustaksid, kui tahad oma küsimusele vastata API-andmete põhjal? Millises järjekorras need sammud sobiksid?";
+    els.workflowPrompt.textContent = "Mis järjekorras jõuad uurimisküsimusest API vastuse lugemiseni?";
+    els.workflowInstruction.hidden = false;
     els.workflowFeedback.replaceChildren();
     els.workflowNext.hidden = true;
     $$("button[data-step]", els.workflowOptions).forEach(button => {
@@ -825,8 +847,9 @@
 
     if (done) {
       state.workflow.complete = true;
-      els.workflowPrompt.textContent = "Said kõik kuus sammu paika.";
-      setTestFeedback(els.workflowFeedback, "good", "Töövoog on koos", "GET-vastusest said valikute koodid. POST-vastuses on nende järgi küsitud arvud, mis saad siduda õigete perioodidega.");
+      els.workflowPrompt.textContent = "Kõik kuus sammu on paigas";
+      els.workflowInstruction.hidden = true;
+      setTestFeedback(els.workflowFeedback, "good", "Päringust vastuseni", "GET-vastusest leiad valikute koodid. POST-vastuses on nende koodidega küsitud arvud, mille saad siduda õigete perioodidega.");
       els.workflowNext.hidden = false;
       markTestComplete("workflow");
     } else {
@@ -840,9 +863,12 @@
     const quiz = state.quizzes[id];
     const ui = testElements(id);
     const round = definition.rounds[quiz.index];
+    ui.context.textContent = round.context;
+    ui.context.closest(".test-context").hidden = false;
+    ui.questionLabel.textContent = "Küsimus";
+    ui.questionNumber.hidden = false;
     ui.prompt.textContent = round.prompt;
     updateQuestionVisual(ui.prompt.closest(".test-question"), ui.questionNumber, quiz.index, definition.rounds.length);
-    ui.round.textContent = `${quiz.index + 1} / ${definition.rounds.length}`;
     ui.score.textContent = `${quiz.score} ${quiz.score === 1 ? "õige" : "õiget"}`;
     ui.bar.style.width = `${(quiz.index / definition.rounds.length) * 100}%`;
     ui.feedback.replaceChildren();
@@ -921,15 +947,19 @@
     const quiz = state.quizzes[id];
     const definition = quizDefinitions[id];
     if (!quiz.locked || quiz.complete) return;
+    const ui = testElements(id);
     if (quiz.index < definition.rounds.length - 1) {
       quiz.index += 1;
       renderQuiz(id);
+      ui.context.focus();
       return;
     }
 
     quiz.complete = true;
-    const ui = testElements(id);
-    ui.prompt.textContent = `Õigeid vastuseid ${quiz.score}/${definition.rounds.length}.`;
+    ui.context.closest(".test-context").hidden = true;
+    ui.questionLabel.textContent = "Kokkuvõte";
+    ui.questionNumber.hidden = true;
+    ui.prompt.textContent = `Õigeid vastuseid ${quiz.score} / ${definition.rounds.length}`;
     setTestFeedback(ui.feedback, "good", "Said harjutuse läbi", definition.completion);
     ui.hint.hidden = true;
     ui.hintPanel.hidden = true;
