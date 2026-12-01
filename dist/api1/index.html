@@ -14,24 +14,24 @@
   <main class="shell" id="app">
     <header class="hero">
       <div class="hero-copy">
-        <div class="eyebrow api-eyebrow"><span class="pulse-dot" aria-hidden="true"></span><a class="api-home-link" href="../" aria-label="Mine Andmepädevuse avalehele">ANDMEPÄDEVUS</a> <span aria-hidden="true">·</span><label class="api-version-switch"><span class="sr-only">Vali praktikum</span><select class="api-version-select" aria-label="Vali praktikum"><option value="../api1/" selected>API 1</option><option value="../api2/">API 2</option><option value="../api3/">API 3</option><option value="../kraapimine/">Veebikraapimine</option><option value="../ai-andmetoo/">Märgendamine</option></select></label></div>
+        <div class="eyebrow api-eyebrow"><span class="pulse-dot" aria-hidden="true"></span><a class="api-home-link" href="../" aria-label="Andmepädevuse avaleht">ANDMEPÄDEVUS</a> <span aria-hidden="true">·</span><label class="api-version-switch"><span class="sr-only">Praktikum</span><select class="api-version-select" aria-label="Praktikum"><option value="../api1/" selected>API 1</option><option value="../api2/">API 2</option><option value="../api3/">API 3</option><option value="../kraapimine/">Veebikraapimine</option><option value="../ai-andmetoo/">Märgendamine</option></select></label></div>
         <h1 class="hero-title" aria-label="GET-päring Statistikaameti API-s">GET-päring Statistikaameti API-s</h1>
-        <p class="hero-description">Praktikumis õpitakse koostama GET-päringut, mõistma vastuse olekukoodi ja leidma JSON-vastusest tabeli valikute koode.</p>
+        <p class="hero-description">Kui tahad Statistikaametist palgaandmeid küsida, on hea kõigepealt teada, mille kohta tabelis andmeid on. Siin saad proovida, kuidas GET-päring aitab selle välja selgitada.</p>
       </div>
       <div class="hero-side">
         <div class="mission-label">HARJUTUSE EDENEMINE</div>
         <div class="progress-value"><strong id="progressValue">0%</strong><span id="progressText">1. GET-päring</span></div>
         <div class="progress-track" aria-hidden="true"><span id="progressBar"></span></div>
         <div class="progress-meta"><span><b id="completedCount">0</b> / 3 sammu</span><span>Umbes 10 min</span></div>
-        <button class="ghost-button" id="resetButton" type="button">Alusta uuesti</button>
+        <button class="ghost-button" id="resetButton" type="button">Alustan uuesti</button>
       </div>
     </header>
 
     <section class="briefing-card" aria-labelledby="task-title">
       <div>
-        <h2 id="task-title">Praktikumi ülesanne</h2>
-        <p>Statistikaameti tabeli PA111 metaandmete põhjal koostatakse kolm andmevalikut. Igas ülesandes tuleb leida sobiv näitaja, tegevusala ja vaatlusperioodid.</p>
-        <p class="briefing-context">Ühe tabeli näitel saab jälgida, kuidas päringu aadress ja vastuses olevad väljad omavahel seostuvad. Brauser kuvab varem salvestatud GET-vastuse.</p>
+        <h2 id="task-title">Mida siin harjutad?</h2>
+        <p>Alustad tabeli PA111 kirjelduse ehk metaandmete küsimisest. Seejärel saad nende põhjal kokku panna kolm andmevalikut. Lühitest aitab läbi mõelda, mida päring sulle andis ja kuidas saad vastust kasutada.</p>
+        <p class="briefing-context">Praktikumis töötad varem salvestatud näidisvastusega. Kui tahad näha, mida Statistikaamet praegu samale päringule vastab, leiad näidisvastuse juurest lingi.</p>
       </div>
     </section>
 
@@ -47,17 +47,17 @@
           <h2 id="requestTitle">GET-päring</h2>
           <span class="stage-counter" id="currentStepLabel">SAMM 1 / 3</span>
         </div>
-        <p>Aadressis tähendab <code>et</code> eestikeelset ja <code>en</code> ingliskeelset vastust. <code>PA111</code> on tabeli tunnus.</p>
+        <p>Vastuse keele saad siin ise valida. Kui valid inglise keele, ilmub aadressi <code>et</code> asemele <code>en</code>. Tabeli tunnus <code>PA111</code> jääb samaks.</p>
         <label class="select-label" for="requestLanguage"><span>Vastuse keel</span><select id="requestLanguage"><option value="et">Eesti keel</option><option value="en">Inglise keel</option></select></label>
         <div class="request-line"><b>GET</b><code id="requestPath">/api/v1/et/stat/PA111</code></div>
         <details class="full-request-preview">
           <summary>Päringu meetod, aadress ja päis</summary>
           <pre id="requestPreview">GET https://andmed.stat.ee/api/v1/et/stat/PA111
 Accept: application/json</pre>
-          <p>Päisega <code>Accept</code> küsib klient JSON-vastust. Sellel GET-päringul päringukeha puudub.</p>
+          <p>Esimesel real näed GET-meetodit ja tabeli aadressi. Teisel real olev päis <code>Accept: application/json</code> ütleb, et ootad vastust JSON-vormingus. Selles näites piisab neist kahest reast.</p>
         </details>
         <div class="get-request-actions">
-          <button class="primary-button get-action" id="getMetadata" type="button">Saada GET-päring</button>
+          <button class="primary-button get-action" id="getMetadata" type="button">Saadan GET-päringu</button>
           <a id="continueToSelection" href="#readingTitle" hidden>Andmevaliku juurde</a>
         </div>
         <p class="feedback error" id="requestError" role="status" hidden></p>
@@ -69,8 +69,8 @@ Accept: application/json</pre>
           <div class="flow-status"><span>HTTP OLEK</span><b id="statusBadge">200 OK</b></div>
         </div>
         <p class="get-response-address"><a id="liveResponse" href="https://andmed.stat.ee/api/v1/et/stat/PA111" target="_blank" rel="noopener noreferrer">Ajakohane JSON-vastus Statistikaametist</a><code id="responsePath" aria-label="Saadetud päringu aadress"></code></p>
-        <p><code>title</code> on tabeli pealkiri. Massiivis <code>variables</code> on tabeli muutujad. Iga muutuja puhul on koodid väljal <code>values</code> ja nende nimetused samas järjekorras väljal <code>valueTexts</code>.</p>
-        <label class="select-label" for="responsePart"><span>JSON-vaade</span><select id="responsePart"><option value="">Kogu vastus</option><option value="Näitaja">Näitaja</option><option value="Tegevusala">Tegevusala</option><option value="Vaatlusperiood">Vaatlusperiood</option></select></label>
+        <p>Tabeli pealkirja leiad väljalt <code>title</code>. Kui otsid valikuid, tasub vaadata <code>variables</code>-loendit. Iga muutuja juures käib esimene kood loendist <code>values</code> kokku esimese nimetusega loendist <code>valueTexts</code>, teine teisega ja nii edasi.</p>
+        <label class="select-label" for="responsePart"><span>Millist osa vastusest tahad vaadata?</span><select id="responsePart"><option value="">Kogu vastus</option><option value="Näitaja">Näitaja</option><option value="Tegevusala">Tegevusala</option><option value="Vaatlusperiood">Vaatlusperiood</option></select></label>
         <div class="terminal"><div class="terminal-bar"><b id="responseFile">metaandmed.json</b></div><pre id="responseOutput" tabindex="0" aria-labelledby="responseFile"></pre></div>
       </section>
     </section>
@@ -78,7 +78,7 @@ Accept: application/json</pre>
     <dialog class="flow-dialog get-flow" id="flowDialog" aria-labelledby="flowDialogTitle">
       <div class="flow-dialog-shell">
         <div class="flow-dialog-head">
-          <div><h2 id="flowDialogTitle">GET-päringu liikumine</h2><p>Klient saadab päringu Statistikaameti API-le. API saadab tabeli kirjelduse JSON-vormingus tagasi.</p></div>
+          <div><h2 id="flowDialogTitle">GET-päringu liikumine</h2><p>Siin näed, kuidas päring liigub brauserist Statistikaameti API-le. Teist rada pidi jõuab tabeli kirjeldus JSON-vastusena tagasi brauserisse.</p></div>
           <div class="flow-status" role="status"><span>PÄRINGU OLEK</span><b id="dialogFlowStatus">Päring on teel</b></div>
         </div>
         <div class="request-flow" id="dialogFlowStage" aria-hidden="true">
@@ -98,31 +98,30 @@ Accept: application/json</pre>
         </div>
         <div class="flow-dialog-footer">
           <p id="flowDialogResult" aria-live="polite"></p>
-          <button class="primary-button" id="flowDialogClose" type="button" disabled>Vaata JSON-vastust</button>
+          <button class="primary-button" id="flowDialogClose" type="button" disabled>JSON-vastuse juurde</button>
         </div>
       </div>
     </dialog>
 
     <section class="card get-exercise" id="readingSection" aria-labelledby="readingTitle" hidden>
       <h2 id="readingTitle" tabindex="-1">Andmevalik</h2>
-      <p>Näitaja, tegevusala ja vaatlusperioodide valikud pärinevad GET-vastuse metaandmetest. Valikute muutmisel uuenevad all kuvatud koodid ja kombinatsioonide arv.</p>
-      <p class="selection-source-note"><b>Metaandmetest leitud</b><span id="selectionCounts"></span></p>
+      <p>Siin saad kokku panna valiku selle järgi, mida tabelist teada tahad. Näitaja, tegevusala ja kvartalid on samad, mis GET-vastuses. Iga kord, kui midagi valid, näed all ka selle koodi.</p>
+      <p class="selection-source-note"><b>Mille vahel saad valida?</b><span id="selectionCounts"></span></p>
       <form id="readingForm">
         <div class="selection-task" id="selectionTask">
           <div class="selection-task-header">
             <p class="selection-task-count" id="selectionTaskCount"></p>
-            <p>Lahenda kolm ülesannet järjest.</p>
           </div>
           <h3 id="selectionTaskPrompt" aria-describedby="selectionTaskCount" tabindex="-1"></h3>
         </div>
-        <p id="selectionComplete" role="status" hidden>Kolm andmevaliku ülesannet on tehtud. Andmevalikuid saab edasi katsetada.</p>
+        <p id="selectionComplete" role="status" hidden>Oled kõik kolm andmevalikut läbi proovinud. Kui tahad veel mõnd näitajat või perioodi katsetada, saad seda siin teha ka pärast lühitesti.</p>
         <div class="get-code-fields">
           <label class="select-label" for="indicatorSelect"><span>Näitaja</span><select id="indicatorSelect"></select></label>
           <label class="select-label" for="activitySelect"><span>Tegevusala</span><select id="activitySelect"></select></label>
         </div>
         <fieldset class="period-group" id="periodField">
           <legend>Vaatlusperioodid</legend>
-          <button class="period-clear" id="clearPeriods" type="button">Tühjenda perioodide valik</button>
+          <button class="period-clear" id="clearPeriods" type="button">Tühjendan perioodide valiku</button>
           <div class="check-pills" id="periodOptions"></div>
         </fieldset>
         <dl class="get-selection-codes" aria-label="Valitud koodid">
@@ -131,9 +130,9 @@ Accept: application/json</pre>
           <div><dt>Perioodide koodid</dt><dd><code id="selectedPeriodCodes"></code></dd></div>
         </dl>
         <div class="selection-math" role="status"><span id="selectionMath"></span><b id="valueCount"></b></div>
-        <p class="get-selection-note">Arv näitab, mitmele tabeli lahtrile valik vastab.</p>
+        <p class="get-selection-note">Nii näed, mitut tabelilahtrit sinu valik hõlmaks. Ühe näitaja ja tegevusala puhul lisab iga kvartal ühe lahtri.</p>
         <div id="selectionActions">
-          <button class="primary-button get-action" id="checkSelection" type="submit">Kontrolli valikut</button>
+          <button class="primary-button get-action" id="checkSelection" type="submit">Kontrollin oma valikut</button>
           <p id="readingFeedback" class="feedback" role="status" hidden></p>
           <button class="quiz-next" id="nextSelectionTask" type="button" hidden>Järgmine ülesanne</button>
         </div>
@@ -143,7 +142,7 @@ Accept: application/json</pre>
     <section class="card get-exercise practice-suite" id="quizSection" aria-labelledby="practiceTitle" hidden>
       <h2 id="practiceTitle" tabindex="-1">GET-päringu lühitest</h2>
       <div id="quizQuestion">
-        <p>Vastamisel saad kasutada ülal kuvatud tabeli PA111 metaandmeid.</p>
+        <p>Kui mõne küsimuse juures tekib kahtlus, võid alati eespool oleva PA111 näidisvastuse juurde tagasi vaadata.</p>
         <p class="get-question-count" id="quizCount"></p>
         <h3 id="quizPrompt" tabindex="-1"></h3>
         <pre class="get-quiz-excerpt" id="quizExcerpt" aria-label="JSON-i väljavõte" hidden></pre>
@@ -153,7 +152,7 @@ Accept: application/json</pre>
       </div>
       <div id="quizSummary" hidden>
         <p id="quizScore" tabindex="-1"></p>
-        <p>API 2 praktikumis kasutatakse tabeli kirjeldust R-is andmetega töötamiseks.</p>
+        <p>Kui tahad samast tabelist ka arvud kätte saada ja nendega R-is töötada, saad jätkata API 2 praktikumiga.</p>
         <a href="../api2/">API 2 · API-andmete töötlemine R-is</a>
       </div>
     </section>
@@ -189,6 +188,6 @@ Accept: application/json</pre>
   </main>
   <script src="../api-nav.js"></script>
   <script src="../request-flow.js?v=1"></script>
-  <script src="app.js?v=12"></script>
+  <script src="app.js?v=13"></script>
 </body>
 </html>

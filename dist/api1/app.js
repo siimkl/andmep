@@ -28,19 +28,19 @@
 
   const selectionTasks = [
     {
-      prompt: "Vali kõigi tegevusalade keskmine brutokuupalk 2024., 2025. ja 2026. aasta II kvartalis.",
+      prompt: "Sind huvitab kõigi tegevusalade keskmine brutokuupalk 2024., 2025. ja 2026. aasta II kvartalis. Milline andmevalik aitaks need arvud kätte saada?",
       indicator: "GR_W_AVG",
       activity: "TOTAL",
       periods: ["2024Q2", "2025Q2", "2026Q2"]
     },
     {
-      prompt: "Vali hariduse tegevusala brutokuupalga mediaan 2025. ja 2026. aasta II kvartalis.",
+      prompt: "Kui sind huvitab brutokuupalga mediaan hariduses 2025. ja 2026. aasta II kvartalis, millise andmevaliku teeksid?",
       indicator: "GR_W_D5",
       activity: "P",
       periods: ["2025Q2", "2026Q2"]
     },
     {
-      prompt: "Vali ehituse tegevusala töötajate arv 2025. aasta kõigis kvartalites.",
+      prompt: "Kuidas paneksid kokku valiku, et näha töötajate arvu ehituses 2025. aasta kõigis neljas kvartalis?",
       indicator: "NR_EMPL",
       activity: "F",
       periods: ["2025Q1", "2025Q2", "2025Q3", "2025Q4"]
@@ -48,45 +48,45 @@
   ];
   const quiz = [
     {
-      prompt: "Mida sisaldab tabeli PA111 GET-vastus?",
+      prompt: "Mida saad tabeli PA111 kohta teada sellest GET-vastusest?",
       options: ["Tabeli muutujad ja lubatud valikud", "Kõigi tegevusalade kvartalipalgad", "Ainult tabeli pealkiri ja andmete uuendamise aeg"],
       correct: 0,
-      explanation: "See otspunkt tagastab metaandmed ehk tabeli kirjelduse, sealhulgas valikute koodid ja nimetused."
+      explanation: "Selle päringuga saad kätte tabeli kirjelduse. Koodid ja nimetused aitavad sul valida, milliseid andmeid tabelist hiljem küsida."
     },
     {
-      prompt: "Mida ütleb olekukood 200 OK?",
+      prompt: "Päringu järel näed olekukoodi 200 OK. Mida see sulle ütleb?",
       options: ["Kõik tabeli arvud on ajakohased", "Server töötles päringu edukalt", "Tabelis on 200 kirjet"],
       correct: 1,
-      explanation: "Olekukood kirjeldab päringu tulemust. Vastuse sisu tuleb vaadata JSON-ist."
+      explanation: "Päring õnnestus. Et teada saada, mis päringuga tagasi tuli, saad vaadata JSON-vastust."
     },
     {
-      prompt: "Päring GET /api/v1/et/stat/PA11 tagastas 404 Not Found. Mida tasub kõigepealt kontrollida?",
+      prompt: "Proovid aadressiga /api/v1/et/stat/PA11 ja saad vastuseks 404 Not Found. Kust otsiksid kõigepealt põhjust?",
       options: ["Kas valitud kvartalis on palgaandmeid", "Kas vastuse keele tähis peaks olema en", "Kas aadressis on õige tabeli tunnus"],
       correct: 2,
-      explanation: "404 tähendab, et aadressilt ei leitud soovitud ressurssi. Selle tabeli tunnus on PA111."
+      explanation: "404 annab vihje, et server ei leidnud sellelt aadressilt küsitud tabelit. Siin jäi aadressis tabeli tunnusest PA111 viimane number puudu."
     },
     {
-      prompt: "Soovid sama tabeli metaandmeid inglise keeles ja JSON-vormingus. Mis peaks muutuma?",
+      prompt: "Tahad saada sama tabeli kirjeldust inglise keeles ja ikka JSON-vormingus. Mida muudaksid päringus?",
       options: [
         "Aadressis asendan et tähisega en. Päis Accept: application/json jääb samaks.",
         "Aadress jääb samaks ja päiseks saab Accept: en.",
         "Aadress ja päis jäävad samaks. Päringukehasse lisatakse language: en."
       ],
       correct: 0,
-      explanation: "Selles otspunktis määrab vastuse keele aadressi osa et või en. Päis Accept: application/json ütleb, millises vormingus klient vastust ootab."
+      explanation: "Siin saad keelt muuta aadressis. Tähis et annab eestikeelse ja en ingliskeelse vastuse. Päis Accept: application/json küsib mõlemal juhul sama vormingut."
     },
     {
-      prompt: "Kust leiad GET-vastuses tabeli tegevusalade lubatud valikud?",
+      prompt: "Sul on JSON-vastus ees ja tahad näha, milliseid tegevusalasid saad valida. Kust neid otsiksid?",
       options: [
         "Väljalt title, mis sisaldab tabeli pealkirja ja tegevusalade koode.",
         "Muutuja Näitaja väljadelt values ja valueTexts.",
         "Massiivi variables objektist, mille välja code väärtus on Tegevusala."
       ],
       correct: 2,
-      explanation: "Massiiv variables koondab tabeli muutujad. Igal muutujal on oma valikukoodid ja nimetused."
+      explanation: "Loendis variables on iga muutuja eraldi. Kui jõuad muutujani Tegevusala, leiad sealt nii tegevusalade koodid kui ka nimetused."
     },
     {
-      prompt: "Milline kood vastab selles väljavõttes ehitusele?",
+      prompt: "Otsid ehituse koodi. Milline kood käib selles väljavõttes ehituse kohta?",
       excerpt: `{
   "code": "Tegevusala",
   "values": ["C", "F", "P"],
@@ -94,10 +94,10 @@
 }`,
       options: ["C", "F", "P"],
       correct: 1,
-      explanation: "Kood ja nimetus paiknevad oma massiivides samal kohal. Teisele nimetusele „Ehitus“ vastab teine kood F."
+      explanation: "„Ehitus“ on nimetuste loendis teisel kohal. Koodide loendis on samal kohal F."
     },
     {
-      prompt: "Mida näitab koodiga GR_W_AVG_SM valitud näitaja 2025. aasta II kvartali puhul?",
+      prompt: "Valisid näitaja GR_W_AVG_SM ja perioodiks 2025. aasta II kvartali. Mida saad selle näitaja nimetuse põhjal tulemuse kohta öelda?",
       excerpt: `{
   "code": "Näitaja",
   "values": ["GR_W_AVG", "GR_W_AVG_SM"],
@@ -112,33 +112,33 @@
         "Keskmise brutokuupalga muutust protsentides võrreldes 2025. aasta I kvartaliga."
       ],
       correct: 0,
-      explanation: "Nimetus annab nii ühiku kui ka võrdlusperioodi. Eelmise aasta sama periood on siin 2024. aasta II kvartal."
+      explanation: "Nimetuse lõpus olev protsendimärk annab sulle ühiku. „Eelmise aasta sama periood“ viib aga 2024. aasta II kvartalini."
     },
     {
-      prompt: "Näidisvastuses on vaatlusperioodide seas 2026Q1 ja 2026Q2, kuid puudub 2026Q3. Mida saab selle põhjal järeldada?",
+      prompt: "Näidisvastusest leiad perioodikoodid 2026Q1 ja 2026Q2. 2026Q3 seal ei ole. Mida saad sellest järeldada?",
       options: [
         "Tabeli värskeimates metaandmetes puudub 2026Q3 kindlasti ka praegu.",
         "Tabelis on 2026. aasta III kvartali palgaväärtus 0 eurot.",
-        "Selle näidisvastuse põhjal saab valida 2026Q1 ja 2026Q2. Värskeimaid perioode tuleb kontrollida ajakohasest vastusest."
+        "Siin saan valida 2026Q1 ja 2026Q2. Kui mind huvitavad uuemad perioodid, saan vaadata Statistikaameti praegust vastust."
       ],
       correct: 2,
-      explanation: "Väli values loetleb vastuses pakutavad perioodikoodid. Salvestatud näidisvastus võib olla vanem kui Statistikaameti praegune vastus."
+      explanation: "Loend values näitab, millised perioodid olid näidisvastuse salvestamise ajal valikus. Vahepeal võis Statistikaamet uusi perioode lisada."
     },
     {
-      prompt: "Millised näitaja, tegevusala ja perioodi koodid vastavad töötleva tööstuse keskmisele brutokuupalgale 2025. aasta IV kvartalis?",
+      prompt: "Tahad teada töötleva tööstuse keskmist brutokuupalka 2025. aasta IV kvartalis. Milliseid koode kasutaksid?",
       options: ["GR_W_D5 · C · 2025Q4", "GR_W_AVG · C · 2025Q4", "GR_W_AVG · F · 2025Q4", "GR_W_AVG · C · 2025Q3"],
       correct: 1,
-      explanation: "GR_W_AVG tähistab keskmist brutokuupalka, C töötlevat tööstust ja 2025Q4 2025. aasta IV kvartalit."
+      explanation: "Näitaja juurest leiad keskmise brutokuupalga koodi GR_W_AVG. Tegevusala on C ehk töötlev tööstus. 2025. aasta IV kvartali kood on 2025Q4."
     },
     {
-      prompt: "Valid töötajate arvu hariduses ja ehituses 2025. aasta I ja II kvartalis. Mitmele tabelilahtrile see valik vastab?",
+      prompt: "Oletame, et tahad võrrelda hariduse ja ehituse töötajate arvu 2025. aasta I ja II kvartalis. Mitmest tabelilahtrist need arvud tuleksid?",
       options: [
         "Neljale lahtrile. Kummalgi tegevusalal on üks lahter kummagi kvartali kohta.",
         "Kahele lahtrile. Kummalgi tegevusalal on üks lahter mõlema kvartali peale kokku.",
         "Ühele lahtrile. Töötajate arv liidetakse mõlema tegevusala ja kvartali peale kokku."
       ],
       correct: 0,
-      explanation: "Üks näitaja, kaks tegevusala ja kaks perioodi annavad 1 × 2 × 2 = 4 kombinatsiooni. Iga kombinatsioon määrab ühe tabelilahtri."
+      explanation: "Kummagi tegevusala kohta saad ühe arvu kummastki kvartalist. Nii tuleb ühe näitaja, kahe tegevusala ja kahe kvartali peale kokku neli lahtrit."
     }
   ];
 
@@ -171,7 +171,7 @@
     const progress = Math.round(completedSteps / stepTitles.length * 100) + "%";
     $("#progressValue").textContent = progress;
     $("#progressBar").style.width = progress;
-    $("#progressText").textContent = done ? "Harjutus lõpetatud" : stepTitles[completedSteps];
+    $("#progressText").textContent = done ? "Kõik sammud tehtud" : stepTitles[completedSteps];
     $("#completedCount").textContent = completedSteps;
     $("#continueToSelection").hidden = completedSteps !== 1;
     $$(".get-steps .step").forEach((step, index) => {
@@ -197,7 +197,7 @@
     const disabled = running || sent;
     requestButton.disabled = disabled;
     requestLanguage.disabled = disabled;
-    requestButton.textContent = sent ? "GET-päring tehtud" : "Saada GET-päring";
+    requestButton.textContent = sent ? "GET-vastus käes" : "Saadan GET-päringu";
   }
 
   async function sendGet() {
@@ -206,7 +206,7 @@
     running = true;
     updateRequestAvailability();
     flowClose.disabled = true;
-    flowClose.textContent = "Päring on töötlemisel";
+    flowClose.textContent = "Vastus on veel teel";
     requestError.hidden = true;
     $("#flowDialogResult").textContent = "";
     const animation = new AbortController();
@@ -217,24 +217,24 @@
         loadSnapshots(),
         window.playRequestFlow(flowStage, flowStatus, {
           method: "GET",
-          sending: "Brauser saadab GET-päringu",
-          processing: "API loeb tabeli PA111 metaandmeid",
-          returning: "API saadab JSON-vastuse brauserile",
-          arrived: "Brauser sai vastuse",
+          sending: "Päring läheb brauserist teele",
+          processing: "API otsib tabeli PA111 kirjeldust",
+          returning: "JSON-vastus liigub brauserisse tagasi",
+          arrived: "Vastus on kohal",
           signal: animation.signal
         })
       ]);
       pendingResponse = { address: endpoint(language), body: metadata[language] };
       flowStatus.textContent = "200 OK";
-      $("#flowDialogResult").textContent = "Näidisvastus sisaldab tabeli PA111 pealkirja ja muutujaid.";
-      flowClose.textContent = "Vaata JSON-vastust";
+      $("#flowDialogResult").textContent = "Nüüd saad JSON-ist vaadata, millised valikud tabelis olemas on.";
+      flowClose.textContent = "JSON-vastuse juurde";
       flowClose.disabled = false;
       flowClose.focus();
     } catch {
       animation.abort();
       delete flowStage.dataset.flowPhase;
       flowDialog.close();
-      requestError.textContent = "Salvestatud näidisvastust ei õnnestunud laadida. Proovi päringut uuesti.";
+      requestError.textContent = "Näidisvastus jäi seekord laadimata. Sama päringut saad uuesti proovida.";
       requestError.hidden = false;
     } finally {
       running = false;
@@ -286,8 +286,8 @@
     const [indicator, activity, period] = ["Näitaja", "Tegevusala", "Vaatlusperiood"].map(code =>
       response.body.variables.find(variable => variable.code === code)
     );
-    fillSelect(indicatorSelect, indicator, "Vali näitaja");
-    fillSelect(activitySelect, activity, "Vali tegevusala");
+    fillSelect(indicatorSelect, indicator, "Veel valimata");
+    fillSelect(activitySelect, activity, "Veel valimata");
 
     const years = new Map();
     period.values.forEach((code, index) => {
@@ -385,10 +385,10 @@
     const hints = [];
     const missingFields = checks.filter(check => !check.field.value).map(check => check.name);
     const fields = checks.filter(check => check.field.value && !check.correct).map(check => check.label);
-    if (missingFields.length) hints.push("Vali " + listFormat.format(missingFields) + ".");
-    if (fields.length) hints.push("Kontrolli uuesti " + listFormat.format(fields) + ".");
-    if (missingPeriods.length) hints.push("Lisa " + describePeriods(missingPeriods) + ".");
-    if (extraPeriods.length) hints.push("Eemalda " + describePeriods(extraPeriods) + ".");
+    if (missingFields.length) hints.push("Veel on valimata " + listFormat.format(missingFields) + ".");
+    if (fields.length) hints.push("Ülesandes on mõeldud teist " + listFormat.format(fields) + ".");
+    if (missingPeriods.length) hints.push(describePeriods(missingPeriods) + " on veel valikust puudu.");
+    if (extraPeriods.length) hints.push("Valikusse on sattunud ka " + describePeriods(extraPeriods) + ", mida siin ei küsita.");
     readingFeedback.hidden = false;
     if (hints.length) {
       readingFeedback.className = "feedback error";
@@ -398,7 +398,7 @@
     }
     if (selectionTaskIndex + 1 < selectionTasks.length) {
       readingFeedback.className = "feedback success";
-      readingFeedback.textContent = "Valitud näitaja, tegevusala ja perioodid vastavad ülesandele.";
+      readingFeedback.textContent = "Sinu näitaja, tegevusala ja perioodid klapivad ülesandega.";
       nextSelectionTask.hidden = false;
       return;
     }
@@ -443,9 +443,10 @@
     });
     if (!correct) button.classList.add("wrong");
     quizFeedback.className = correct ? "feedback success" : "feedback error";
-    quizFeedback.textContent = (correct ? "Õige vastus. " : "Õige vastus on „" + question.options[question.correct] + "”. ") + question.explanation;
+    const expected = question.options[question.correct].replace(/\.$/, "");
+    quizFeedback.textContent = (correct ? "Jah. " : "Siin sobib vastus „" + expected + "“. ") + question.explanation;
     quizFeedback.hidden = false;
-    quizNext.textContent = quizIndex + 1 === quiz.length ? "Lõpeta lühitest" : "Järgmine küsimus";
+    quizNext.textContent = quizIndex + 1 === quiz.length ? "Minu tulemus" : "Järgmine küsimus";
     quizNext.hidden = false;
     quizNext.focus({ preventScroll: true });
   }
@@ -462,7 +463,7 @@
     updateProgress();
     $("#quizQuestion").hidden = true;
     $("#quizSummary").hidden = false;
-    $("#quizScore").textContent = "Lühitest on lõpetatud. Õigeid vastuseid " + quizScore + " / " + quiz.length + ".";
+    $("#quizScore").textContent = "Vastasid õigesti " + quizScore + " küsimusele " + quiz.length + "-st.";
     $("#quizScore").focus();
   }
 

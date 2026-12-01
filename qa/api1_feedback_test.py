@@ -146,7 +146,7 @@ with tempfile.TemporaryDirectory(prefix="andmep-api1-chrome-") as profile:
         })()""")
         assert evaluate("progressValue.textContent") == "33%"
         assert evaluate("""getMetadata.disabled && requestLanguage.disabled
-          && getMetadata.textContent === 'GET-päring tehtud'
+          && getMetadata.textContent === 'GET-vastus käes'
           && currentStepLabel.textContent === 'SAMM 1 / 3'
           && !continueToSelection.hidden""")
         evaluate("getMetadata.dispatchEvent(new MouseEvent('click', {bubbles:true}))")
@@ -159,13 +159,13 @@ with tempfile.TemporaryDirectory(prefix="andmep-api1-chrome-") as profile:
         assert evaluate("JSON.parse(responseOutput.textContent)") == snapshots["et"]
         assert evaluate("liveResponse.href") == "https://andmed.stat.ee/api/v1/et/stat/PA111"
         assert evaluate("""indicatorSelect.options.length === 13 && activitySelect.options.length === 21
-          && indicatorSelect.selectedOptions[0].textContent === 'Vali näitaja'
-          && activitySelect.selectedOptions[0].textContent === 'Vali tegevusala'
+          && indicatorSelect.selectedOptions[0].textContent === 'Veel valimata'
+          && activitySelect.selectedOptions[0].textContent === 'Veel valimata'
           && periodOptions.querySelectorAll('input').length === 22 && periodOptions.children.length === 6""")
         assert evaluate("selectionCounts.textContent") == "12 näitajat · 20 tegevusala · 22 vaatlusperioodi"
         assert_empty_selection()
         click_visible("#checkSelection")
-        assert evaluate("nextSelectionTask.hidden && readingFeedback.textContent.startsWith('Vali näitaja ja tegevusala.')")
+        assert evaluate("nextSelectionTask.hidden && readingFeedback.textContent.startsWith('Veel on valimata näitaja ja tegevusala.')")
         set_selection("GR_W_AVG", "TOTAL", ["2024Q2", "2025Q2", "2026Q2"])
         assert evaluate("selectionMath.textContent + ' ' + valueCount.textContent") == "1 × 1 × 3 = 3 väärtust"
         assert evaluate("selectedPeriodCodes.textContent") == "2024Q2, 2025Q2, 2026Q2"
@@ -221,7 +221,7 @@ with tempfile.TemporaryDirectory(prefix="andmep-api1-chrome-") as profile:
           && indicatorSelect.getAttribute('aria-invalid') === 'true'
           && periodField.getAttribute('aria-invalid') === 'true'""")
         assert "näitajat" in evaluate("readingFeedback.textContent")
-        assert "Lisa 2024. aasta II kvartal, 2025. aasta II kvartal ja 2026. aasta II kvartal." in evaluate(
+        assert "2024. aasta II kvartal, 2025. aasta II kvartal ja 2026. aasta II kvartal on veel valikust puudu." in evaluate(
             "readingFeedback.textContent"
         )
 
@@ -235,7 +235,7 @@ with tempfile.TemporaryDirectory(prefix="andmep-api1-chrome-") as profile:
         evaluate("checkSelection.click()")
         assert evaluate("nextSelectionTask.hidden && periodField.getAttribute('aria-invalid') === 'true'")
         assert evaluate("readingFeedback.textContent") == (
-            "Lisa 2025. aasta II kvartal. Eemalda 2024. aasta II kvartal."
+            "2025. aasta II kvartal on veel valikust puudu. Valikusse on sattunud ka 2024. aasta II kvartal, mida siin ei küsita."
         )
         for code, periods_after_click in [
             ("2024Q2", "2026Q2"),
@@ -278,13 +278,13 @@ with tempfile.TemporaryDirectory(prefix="andmep-api1-chrome-") as profile:
             assert evaluate("!quizFeedback.hidden && !quizNext.hidden")
             feedback_class = "error" if number == 1 else "success"
             assert evaluate(f"quizFeedback.classList.contains('{feedback_class}')")
-            assert evaluate("quizNext.textContent") == ("Lõpeta lühitest" if number == 10 else "Järgmine küsimus")
+            assert evaluate("quizNext.textContent") == ("Minu tulemus" if number == 10 else "Järgmine küsimus")
             if number == 1:
                 time.sleep(1.9)
                 assert evaluate("quizCount.textContent") == "Küsimus 1 / 10"
             evaluate("quizNext.click()")
         assert evaluate("!quizSummary.hidden && progressValue.textContent === '100%'")
-        assert "9 / 10" in evaluate("quizScore.textContent")
+        assert evaluate("quizScore.textContent") == "Vastasid õigesti 9 küsimusele 10-st."
 
         command("Emulation.setDeviceMetricsOverride", {"width": 390, "height": 844, "deviceScaleFactor": 1, "mobile": True})
         assert evaluate("document.documentElement.scrollWidth <= innerWidth")
