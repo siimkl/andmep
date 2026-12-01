@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Andmete küsimine Statistikaameti API-st, nende saatmine Gemini API-le ja mudeli vastuse võrdlemine lähteandmetega.">
   <title>API 3 · Keelemudeli kasutamine API kaudu</title>
-  <link rel="stylesheet" href="styles.css?v=69">
+  <link rel="stylesheet" href="styles.css?v=70">
   <link rel="stylesheet" href="../api-common.css?v=16">
   <link rel="stylesheet" href="../readability.css?v=3">
   <link rel="stylesheet" href="../request-flow.css?v=1">
@@ -301,11 +301,6 @@ Accept: application/json</pre></div>
             <li class="control-step"><span>✓</span><div><b>Inimkontroll ja varuplaan</b><small id="previewControl">Kontroll ja varuplaan veel valimata</small></div></li>
           </ol>
         </article>
-        <section class="stress-lab" aria-labelledby="stressTitle">
-          <div><h4 id="stressTitle">Tõrkeolukorra läbimäng</h4><p>Mis saaks sinu töövoost, kui midagi läheks viltu? Siin saad vaadata, kuidas valitud kontroll ja varuplaan sellises olukorras toimiksid.</p></div>
-          <label><span>Testolukord</span><select id="stressInput"><option value="">Olukord veel valimata</option><option value="rate-limit">Mudeli API vastab „429 Too Many Requests”</option><option value="invalid-output">Mudeli vastus ei vasta oodatud vormingule</option><option value="personal-data">Sisend sisaldab ootamatult isikuandmeid</option><option value="model-outage">Mudeliteenus ei ole ajutiselt saadaval</option><option value="low-confidence">Vastuses on väide, mida allikas ei kinnita</option></select></label>
-          <div class="stress-result" id="stressResult" aria-live="polite" hidden><span aria-hidden="true"></span><div><b></b><p></p></div></div>
-        </section>
       </div>
     </section>
 
@@ -376,7 +371,7 @@ Accept: application/json</pre></div>
   </dialog>
   <script src="../api-nav.js"></script>
   <script src="../request-flow.js?v=1"></script>
-  <script src="app.js?v=76"></script>
+  <script src="app.js?v=77"></script>
   <script src="../response-layout.js?v=1"></script>
 </body>
 </html>

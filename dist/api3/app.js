@@ -907,53 +907,8 @@
     };
     $("#controlFeedback").textContent = controlNotes[controlInput] || "Millal oleks inimese pilgust sinu töövoos kõige rohkem abi?";
     $("#fallbackFeedback").textContent = fallbackInput
-      ? "Saad oma varuplaani proovile panna mõne alloleva tõrkeolukorraga."
+      ? "Millal sinu valitud varuplaan käivitub ja kuidas pooleli jäänud tööga edasi lähed?"
       : "Mis saaks sinu kavandis tööst, mis tõrke tõttu pooleli jääb?";
-  }
-
-  function renderStressTest(values) {
-    const scenario = $("#stressInput").value;
-    const result = $("#stressResult");
-    result.hidden = !scenario;
-    if (!scenario) return;
-    let state;
-    let title;
-    let text;
-
-    if (scenario === "rate-limit") {
-      const ready = ["retry", "queue", "cache"].includes(values.fallbackInput);
-      state = ready ? "good" : "warn";
-      title = ready ? "Sinu plaan arvestab päringulimiidiga" : "Mis saab päringust pärast vastust 429?";
-      text = ready ? "Sinu varuplaan annab võimaluse päringuga hiljem jätkata või kasutada vahepeal kontrollitud tulemust." : "Siin võiks aidata piiratud arv korduskatseid, ootejärjekord või viimase kontrollitud tulemuse näitamine.";
-    } else if (scenario === "invalid-output") {
-      const structured = values.formatInput === "schema";
-      const reviewed = ["approve", "facts", "owner", "exceptions"].includes(values.controlInput);
-      state = structured && reviewed ? "good" : "warn";
-      title = state === "good" ? "Sinu kavandis on kaks kontrollikohta" : "Kus vormiviga nähtavale tuleks?";
-      text = state === "good" ? "JSON-skeem aitab vormivea üles leida. Sinu valitud kontroll annab ka inimesele võimaluse sisu hinnata." : "JSON-skeem aitaks vormiviga märgata. Kes saaks sinu töövoos vigase või puuduliku vastuse üle vaadata?";
-    } else if (scenario === "personal-data") {
-      const declared = ["personal", "sensitive"].includes(values.sensitivityInput);
-      state = "warn";
-      title = "Siin on enne saatmist vaja pausi";
-      text = declared
-        ? "Oled isikuandmete võimalusega arvestanud. Enne saatmist on veel vaja vaadata, mis alusel neid töötled, milliseid andmeid päriselt vajad ning kuidas on paigas leping ja turvameetmed."
-        : "Sinu töövoos oleks siin abi sammust, mis tunneb isikuandmed ära ja peatab päringu. Siis saad rahulikult hinnata, kas neid andmeid on vaja ja mis alusel neid võiks töödelda.";
-    } else if (scenario === "model-outage") {
-      const ready = ["manual", "queue", "cache"].includes(values.fallbackInput);
-      state = ready ? "good" : "warn";
-      title = ready ? "Sul on võimalus tööga edasi minna" : "Mis saab pooleli jäänud tööst?";
-      text = ready ? "Sinu varuplaan jätab võimaluse oodata teenuse taastumist või ajutiselt teist viisi kasutada." : "Kui teenus jääb kauemaks kättesaamatuks, võiks abi olla käsitsi lahendamisest, ootejärjekorrast või viimasest kontrollitud tulemusest.";
-    } else if (scenario === "low-confidence") {
-      const reviewed = ["approve", "facts", "exceptions", "owner"].includes(values.controlInput);
-      state = reviewed ? "good" : "warn";
-      title = reviewed ? "Väide saab minna inimesele kontrolliks" : "Kuidas saaks kahtlane väide kontrolli?";
-      text = reviewed ? "Sinu valitud kontroll aitab sellise vastuse kinni püüda või üle vaadata enne kasutamist." : "Millise tunnuse järgi saaks sinu töövoog allikata väite ära tunda ja inimesele ülevaatamiseks saata?";
-    }
-
-    result.className = `stress-result ${state}`;
-    result.querySelector("span").textContent = state === "good" ? "✓" : state === "warn" ? "!" : "○";
-    result.querySelector("b").textContent = title;
-    result.querySelector("p").textContent = text;
   }
 
   function updatePlannerPreview() {
@@ -967,13 +922,11 @@
     $("#previewControl").textContent = [plannerLabel("controlInput", "Kontroll valimata"), plannerLabel("fallbackInput", "varuplaan valimata")].join(" · ");
 
     renderPlannerFeedback(values);
-    renderStressTest(values);
     syncHeight();
   }
 
   function resetPlanner() {
     $("#workflowPlanner").reset();
-    $("#stressInput").value = "";
     updatePlannerAvailability();
     updatePlannerPreview();
   }
@@ -1085,11 +1038,6 @@
     updatePlannerAvailability();
     updatePlannerPreview();
   }));
-  $("#stressInput").addEventListener("change", () => {
-    const values = Object.fromEntries(plannerFields.map((id) => [id, plannerValue(id)]));
-    renderStressTest(values);
-    syncHeight();
-  });
   $("#clearWorkflow").addEventListener("click", resetPlanner);
   els.modelGuide.addEventListener("click", () => {
     const target = $("#model-request-title");

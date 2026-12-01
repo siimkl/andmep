@@ -297,16 +297,16 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
               });
             })()""")
             assert evaluate("sequenceFeedback.classList.contains('complete')")
-            assert evaluate("plannerFeedback.hidden && stressResult.hidden && !document.querySelector('.quality-score')")
+            assert evaluate("plannerFeedback.hidden && !document.querySelector('.quality-score, .stress-lab')")
             evaluate("""sensitivityInput.value='personal';
               sensitivityInput.dispatchEvent(new Event('change', {bubbles: true}));
-              stressInput.value='personal-data';
-              stressInput.dispatchEvent(new Event('change', {bubbles: true}));""")
+              fallbackInput.value='queue';
+              fallbackInput.dispatchEvent(new Event('change', {bubbles: true}));""")
             assert evaluate("""!plannerFeedback.hidden && privacyFeedback.textContent.includes('isikuandmeid')
-              && !stressResult.hidden && stressResult.classList.contains('warn')
-              && stressResult.textContent.includes('mis alusel neid töötled')""")
+              && previewControl.textContent.includes('Juhtum kontrolljärjekorda')
+              && fallbackFeedback.textContent.includes('valitud varuplaan')""")
             evaluate("clearWorkflow.click()")
-            assert evaluate("plannerFeedback.hidden && stressResult.hidden")
+            assert evaluate("plannerFeedback.hidden && fallbackInput.value === ''")
             evaluate("resetButton.click()")
             assert evaluate("!selectionFields.disabled && progressValue.textContent === '0%' && dataSummary.hidden && modelResult.hidden")
             run_dialog_step(1)
