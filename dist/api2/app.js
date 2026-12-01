@@ -116,127 +116,127 @@
   });
 
   const workflowSteps = [
-    "Laadi pxweb-pakett.",
-    "Salvesta tabeli PA111 API aadress.",
-    "Küsi GET-päringuga metaandmed.",
-    "Koosta list()-iga soovitud andmete valik.",
-    "Saada valik ja küsi POST-päringuga statistilised andmed.",
-    "Muuda API vastus R-i andmetabeliks."
+    "Alguses läheb sul vaja paketti pxweb.",
+    "Järgmiseks saad panna tabeli PA111 aadressi muutujasse url.",
+    "Kui aadress on olemas, saad küsida tabeli kirjeldust, et näha lubatud valikuid.",
+    "Metaandmete põhjal saad list()-iga oma andmevaliku kokku panna.",
+    "Nüüd saad oma valiku päringusse panna ja küsida vajalikke arve.",
+    "Kui vastus on käes, saad sellest teha R-i andmetabeli."
   ];
 
   const quizDefinitions = {
     rcode: {
-      completion: "Päringu valikud koondatakse vektorisse. Vastuse tabeli ehitust näitab str() ja ridade arvu nrow().",
+      completion: "Nüüd saad c()-ga perioodikoodid kokku panna ning str()-i ja nrow()-ga vaadata, millise tabeli vastusest said.",
       rounds: [
         {
-          prompt: "Milline R-i funktsioon koondab kolm perioodikoodi üheks valikuks?",
+          prompt: "Sul on kolm perioodikoodi. Millise R-i funktsiooniga paneksid need ühte vektorisse?",
           options: ["list()", "c()", "View()", "nrow()"], correct: 1,
-          why: "c() ühendab väärtused vektoriks: c(\"2024Q2\", \"2025Q2\", \"2026Q2\")."
+          why: "Avaldis c(\"2024Q2\", \"2025Q2\", \"2026Q2\") paneb need kolm koodi ühte vektorisse."
         },
         {
-          prompt: "Milline käsk ütleb, kas andmetabelis palgad on oodatud kolm rida?",
+          prompt: "Ootad tabelisse palgad kolme rida. Millise käsuga saaksid ridade arvu kontrollida?",
           options: ["names(palgad)", "str(palgad)", "nrow(palgad)", "View(url)"], correct: 2,
-          why: "nrow(palgad) tagastab andmetabeli ridade arvu."
+          why: "nrow(palgad) annab sulle tabeli ridade arvu."
         },
         {
-          prompt: "Milline käsk näitab korraga veerge, väärtuste näiteid ja andmetüüpe?",
+          prompt: "Tahad näha, millised veerud tabelis on, mis tüüpi need on ja milliseid väärtusi need sisaldavad. Milline käsk aitaks?",
           options: ["str(palgad)", "round(palgad)", "paste0(palgad)", "order(url)"], correct: 0,
-          why: "str() annab kompaktse ülevaate objekti ülesehitusest ja veergude tüüpidest."
+          why: "str(palgad) näitab sulle tabeli ehitust, veergude tüüpe ja mõnda näidisväärtust."
         },
         {
-          prompt: "Päringus on 2 näitajat × 1 tegevusala × 3 perioodi. Mitu statistilist väärtust peab vastus sisaldama?",
+          prompt: "Valid kaks näitajat, ühe tegevusala ja kolm perioodi. Mitut väärtust vastuses ootad?",
           options: ["3", "5", "6", "9"], correct: 2,
-          why: "Mõõtmete kombinatsioonid korrutatakse: 2 × 1 × 3 = 6 väärtust."
+          why: "Kummagi näitaja kohta saad kolm väärtust, ühe igast perioodist. Kokku on neid kuus."
         }
       ]
     },
     url: {
-      completion: "Päringu aadressis määravad koordinaadid asukoha ja forecast_days prognoosi pikkuse.",
+      completion: "Kui tahad sama päringut kohandada, saad asukohta muuta koordinaatidega ja prognoosi pikkust parameetriga forecast_days.",
       rounds: [
         {
-          prompt: "Mis märk alustab URL-is päringuparameetrite osa?",
+          prompt: "Kuidas tunned aadressis ära koha, kust päringuparameetrid algavad?",
           options: ["?", "&", "#", "/"], correct: 0,
-          why: "Küsimärk eraldab API otspunkti päringuparameetritest."
+          why: "Enne küsimärki näed API aadressi, selle järel algavad päringuparameetrid."
         },
         {
-          prompt: "Mis märk eraldab URL-is latitude-, longitude- ja daily-parameetrid?",
+          prompt: "Kuidas saad aadressist aru, kus üks parameeter lõpeb ja järgmine algab?",
           options: ["+", ":", "&", "="], correct: 2,
-          why: "Märk & eraldab järjestikused parameetrid. Võrdusmärk seob parameetri selle väärtusega."
+          why: "Parameetrite vahel näed märki &. Võrdusmärgi järel leiad iga parameetri väärtuse."
         },
         {
-          prompt: "Milline koordinaadipaar viib Open‑Meteo päringu Tallinnasse?",
+          prompt: "Tahad ilma vaadata Tallinnas. Millised koordinaadid paneksid päringusse?",
           options: ["58.38, 26.73", "59.44, 24.75", "57.78, 26.03", "60.17, 24.94"], correct: 1,
-          why: "Latitude tähistab laiuskraadi ja longitude pikkuskraadi. Tallinna näites on need vastavalt 59.44 ja 24.75."
+          why: "Tallinna näites saad panna latitude väärtuseks 59.44 ja longitude väärtuseks 24.75. Nii annad päringule Tallinna ligikaudse asukoha."
         },
         {
-          prompt: "Milline URL-i osa küsib seitsme päeva prognoosi?",
+          prompt: "Millise aadressiosa järgi näed, et päring käib seitsme päeva kohta?",
           options: ["days=7", "forecast=week", "forecast_days=7", "daily=7"], correct: 2,
-          why: "Open‑Meteo näites määrab päevade arvu parameeter forecast_days=7."
+          why: "forecast_days=7 tähendab siin prognoosi seitsmeks päevaks."
         }
       ]
     },
     method: {
-      completion: "Meetodi valik sõltub andmemahust, ülesande korduvusest ja andmete kättesaadavusest.",
+      completion: "Kui pead ise andmete hankimise viisi valima, aitab mõelda, kust andmed kätte saad, kui palju neid on ja kas vajad neid uuesti.",
       rounds: [
         {
-          prompt: "Vaja on kolme väärtust ühest veebitabelist ainult ühe korra.",
+          prompt: "Sul on ühest veebitabelist vaja kolme arvu ja seda vaid korra. Kuidas need võtaksid?",
           options: ["Veebiliides / käsitsi", "Fail", "API", "Kraapimine"], correct: 0,
-          why: "Kolme arvu leiab ühekordseks tööks hõlpsasti veebitabelist. Praktikumis illustreerivad samad arvud API-päringu ja R-i töötluse seost."
+          why: "Kolm arvu saad ühekordseks tööks otse veebitabelist võtta. Praktikumis kasutasid neid selleks, et näha, kuidas API-vastus R-i jõuab."
         },
         {
-          prompt: "Suur andmestik on juba valmis CSV-failina saadaval.",
+          prompt: "Vajad suurt andmestikku ja leiad selle valmis CSV-failina. Kuidas alustaksid?",
           options: ["Käsitsi", "Faili allalaadimine", "API", "Kraapimine"], correct: 1,
-          why: "Kui sobiv fail on olemas, väldib allalaadimine tarbetut API-tööd."
+          why: "Kui olemasolevas CSV-s on vajalikud andmed, saad faili otse alla laadida ja sellega tööle hakata."
         },
         {
-          prompt: "Statistikat tuleb igal kuul sama skriptiga uuendada.",
+          prompt: "Tahad iga kuu sama skriptiga statistikat uuendada. Milline viis sobiks?",
           options: ["Käsitsi", "Ekraanipilt", "API", "PDF"], correct: 2,
-          why: "API tugevus on sama päringu korratav ja automatiseeritav käivitamine."
+          why: "API-ga saad sama päringu skriptis uuesti käivitada ka siis, kui andmed vahepeal uuenevad."
         },
         {
-          prompt: "API puudub, kuid vajalik avalik info on veebilehel nähtav.",
+          prompt: "Vajalik avalik info on veebilehel ja selle jaoks pole API-t. Millist viisi võiksid kaaluda?",
           options: ["Käsitsi alati", "CSV-faili allalaadimine", "API", "Võimalusel kraapimine"], correct: 3,
-          why: "Kraapimist võib kaaluda pärast kasutustingimuste ja eetiliste piiride kontrolli."
+          why: "Kraapimine võib sobida. Enne on hea uurida veebilehe tingimusi ja mõelda, kas selline kogumine on selles olukorras asjakohane."
         },
         {
-          prompt: "Kaks süsteemi peavad andmeid regulaarselt vahetama.",
+          prompt: "Kuidas paneksid kaks süsteemi andmeid korrapäraselt vahetama?",
           options: ["Käsitsi", "CSV e-postiga", "API", "Ekraanipildid"], correct: 2,
-          why: "API abil saab sama andmevahetust regulaarselt korrata."
+          why: "API abil saavad süsteemid sama andmevahetust korrapäraselt korrata."
         }
       ]
     },
     detective: {
-      completion: "Olekukood kirjeldab päringu tehnilist tulemust. Vastuses olevate arvude tähendus selgub andmete struktuurist ja kirjeldusest.",
+      completion: "Olekukood aitab sul aru saada, kuidas päring läks. Arvude tähenduse leiad vastuse sisust ja tabeli kirjeldusest.",
       rounds: [
         {
-          prompt: "API vastab „200 OK”. Mida saad kindlalt järeldada?",
+          prompt: "Pärast päringut näed olekukoodi „200 OK“. Mida see sulle ütleb?",
           options: ["Andmed on sisuliselt õiged", "Päring õnnestus tehniliselt", "Ühik on euro", "Kõik perioodid saabusid"], correct: 1,
-          why: "200 OK kinnitab tehnilist õnnestumist. Sisu, ühik ja perioodid vajavad eraldi kontrolli."
+          why: "Päring õnnestus. Kas said õige näitaja, ühiku ja perioodid, näed vastuse sisust."
         },
         {
-          prompt: "API vastab „404 Not Found”. Mida kontrollid esimesena?",
+          prompt: "Saad vastuseks „404 Not Found“. Kust otsiksid kõigepealt põhjust?",
           options: ["Tabeli aadressi ja koodi", "Arvude keskmist", "Joonise värvi", "CSV eraldajat"], correct: 0,
-          why: "404 tähendab, et küsitud ressurssi ei leitud. Esmalt tasub kontrollida otspunkti aadressi ja tabeli koodi."
+          why: "Server ei leidnud küsitud ressurssi. Siin tasub üle vaadata API aadress ja tabeli tunnus."
         },
         {
-          prompt: "API vastab „429 Too Many Requests”. Mis on mõistlik tegevus?",
-          options: ["Saada kohe rohkem päringuid", "Oota ja vähenda päringusagedust", "Muuda kõik väärtused nulliks", "Kasuta 404 aadressi"], correct: 1,
-          why: "429 tähendab päringulimiidi ületamist. Oota, järgi juhiseid ja aeglusta päringuid."
+          prompt: "Saad vastuseks „429 Too Many Requests“. Kuidas sellega edasi läheksid?",
+          options: ["Saadan kohe rohkem päringuid", "Ootan ja vähendan päringusagedust", "Asendan väärtused nullidega", "Proovin teist API aadressi"], correct: 1,
+          why: "Server sai liiga palju päringuid. Paus ja harvem pärimine aitavad limiidist kinni pidada. Kui vastuses on ooteaeg, saad sellest lähtuda."
         },
         {
-          prompt: "Maailmapanga API näidisvastus koosneb kahest osast. Esimeses on metaandmed ja teises vaatlused. Mida valib R-is vastus_wb[[2]]?",
-          options: ["Et valida vaatluste osa", "Et korrutada rahvaarv kahega", "Et valida teine riik", "Et muuta POST GET-iks"], correct: 0,
-          why: "Maailmapanga JSON-vastuse esimene osa sisaldab metaandmeid ja teine vaatlusi."
+          prompt: "Maailmapanga API näidisvastus koosneb kahest osast. Esimeses on metaandmed ja teises vaatlused. Millise osa saad R-is kätte avaldisega vastus_wb[[2]]?",
+          options: ["Vaatluste osa", "Kahekordse rahvaarvu", "Teise riigi", "GET-päringu"], correct: 0,
+          why: "Siin võtab [[2]] vastuse teise osa. Selles on vaatlused."
         },
         {
-          prompt: "Kas sama Open‑Meteo päring annab homme tingimata täpselt sama prognoosi?",
+          prompt: "Kui proovid homme sama Open‑Meteo päringut, kas saad kindlasti sama prognoosi?",
           options: ["Jah, API vastus ei muutu", "Ei, prognoos uueneb", "Jah, kui URL on sama", "Ainult RStudio otsustab"], correct: 1,
-          why: "Ilmaprognoos uueneb. Sama päringu tulemus võib järgmisel päeval muutuda."
+          why: "Prognoosi uuendatakse. Homme võib sama aadress anda sulle juba teise vastuse."
         },
         {
-          prompt: "Mida kontrollid enne PA111 palgaväärtuste kasutamist?",
+          prompt: "Tahad PA111 palgaarve oma töös kasutada. Mille vaataksid enne üle?",
           options: ["Ainult olekukoodi", "Näitajat, ühikut, perioodi ja ajakohasust", "Ainult failinime", "Ainult ridade värvi"], correct: 1,
-          why: "Sisuline kontroll seob väärtuse õige näitaja, ühiku, perioodi, allika ja uuendusajaga."
+          why: "Nende andmete järgi saad hinnata, kas palgaarv sobib sinu küsimusega ja millise aja seisu see kirjeldab."
         }
       ]
     }
@@ -244,31 +244,31 @@
 
   const quizHints = {
     rcode: [
-      "Otsi funktsiooni, mis ühendab mitu väärtust üheks vektoriks.",
-      "Küsimus on ridade arvus, mitte veergude nimedes ega tüüpides.",
-      "Selle käsu nimi on lühend ingliskeelsest sõnast structure.",
-      "Korruta iga mõõtme valikute arv: näitajad × tegevusalad × perioodid."
+      "Sul on vaja üht vektorit, milles kõik kolm koodi on kõrvuti.",
+      "Siin aitab funktsioon, mis loendab ridu.",
+      "Käsu nimi tuleb ingliskeelsest sõnast structure.",
+      "Ühe väärtuse saad iga näitaja, tegevusala ja perioodi kombinatsiooni kohta."
     ],
     url: [
-      "See märk paikneb otspunkti ja esimese parameetri vahel.",
-      "Võrdusmärk seob parameetri nime väärtusega. Parameetrite vahele käib teine märk.",
-      "Esimene arv on põhjalaius. Teine arv on idapikkus.",
-      "Parameetri nimi koosneb sõnadest forecast ja days."
+      "Näidisaadressis asub see märk vahetult enne latitude-parameetrit.",
+      "Siin aitab vaadata, milline märk on pärast arvu 59.44 ja enne järgmise parameetri nime.",
+      "Koordinaadipaaris tuleb enne põhjalaius ja siis idapikkus.",
+      "Aadressis on päevade arv kirjas parameetri juures, mille nimes on forecast ja days."
     ],
     method: [
-      "Mõtle, kas kolme arvu jaoks tasub enne automatiseerimist programmeerida.",
-      "Kasuta esmalt juba olemasolevat sobivat andmeallikat.",
-      "Korduvus ja automatiseerimine on ühe meetodi suurim tugevus.",
-      "Kui ametlikku masinliidest pole, jääb üle veebilehe lubatud viisil lugemine.",
-      "Regulaarne süsteemidevaheline andmevahetus vajab masinliidest."
+      "Mis võtaks vähem aega, kas kolme arvu otsimine või skripti kirjutamine?",
+      "Failis on vajalik andmestik juba koos.",
+      "Siin on tähtis, et skript saaks sama päringut iga kuu korrata.",
+      "Milline viis loeks andmeid otse veebilehelt, kui tingimused seda lubavad?",
+      "Siin aitab liides, mille kaudu süsteemid saavad ise andmeid vahetada."
     ],
     detective: [
-      "Olekukood kirjeldab päringu tehnilist tulemust, mitte arvude tähendust.",
-      "404 tähendab, et soovitud ressurssi ei leitud.",
-      "429 viitab päringusageduse piirangule.",
-      "Maailmapanga vastuse esimene osa on metaandmed, teine osa sisaldab vaatlusi.",
-      "Ilmaprognoos on ajas uuenev hinnang.",
-      "Hea kontroll seob arvu näitaja, ühiku, perioodi ja uuendusajaga."
+      "Olekukood ütleb, kuidas päring läks. Ühiku ja perioodid leiad vastuse sisust.",
+      "Mis määrab, millist tabelit serverilt küsid?",
+      "See kood annab vihje, et server sai lühikese aja jooksul liiga palju päringuid.",
+      "Avaldises [[2]] olev number näitab, mitmendat osa vaatad.",
+      "Sama päringu ajal võivad ilmateenusel olla uuemad lähteandmed.",
+      "Mida peaksid arvu juures teadma, et seda õige perioodi ja ühikuga esitada?"
     ]
   };
 
@@ -362,7 +362,7 @@
       1: "1. Tabeli kirjeldus",
       2: "2. Andmevalik",
       3: "3. Andmepäring",
-      4: completed ? "Põhiülesanne lõpetatud" : "4. Vastuse kontroll ja töötlus"
+      4: completed ? "Kõik sammud tehtud" : "4. Vastuse kontroll ja töötlus"
     };
     els.progressValue.textContent = `${percent}%`;
     els.progressText.textContent = labels[step];
@@ -497,19 +497,19 @@
     els.flowDialogResult.textContent = "";
     els.flowDialogResult.className = "";
     els.flowDialogClose.disabled = true;
-    els.flowDialogClose.querySelector("span").textContent = "Päring on töötlemisel";
+    els.flowDialogClose.querySelector("span").textContent = "Vastus on veel teel";
     dialogTarget = null;
     if (!els.flowDialog.open) els.flowDialog.showModal();
   }
 
   function completeFlowDialog(method, target) {
-    els.flowStatus.textContent = "Vastus saabus";
+    els.flowStatus.textContent = "Vastus on kohal";
     els.dialogFlowStatus.textContent = "200 OK";
     els.flowDialogResult.textContent = method === "GET"
-      ? "GET-vastus sisaldab tabeli kirjeldust ja valikuid."
-      : "POST-vastus sisaldab valitud andmeid.";
+      ? "Nüüd saad tabeli kirjeldusest vaadata, milliseid koode oma andmevalikus kasutada."
+      : "Sinu valitud arvud on käes. Järgmisena näed neid JSON-is ja R-i tabelis.";
     els.flowDialogResult.className = "success";
-    els.flowDialogClose.querySelector("span").textContent = method === "GET" ? "Vaata tabeli kirjeldust" : "Vaata vastust ja R-i näidet";
+    els.flowDialogClose.querySelector("span").textContent = method === "GET" ? "Tabeli kirjelduse juurde" : "Vastuse ja R-i näite juurde";
     els.flowDialogClose.disabled = false;
     dialogTarget = target;
     els.flowDialogClose.focus({ preventScroll: true });
@@ -522,7 +522,7 @@
       sending: `R saadab ${method}-päringu`,
       processing: method === "GET" ? "API loeb tabeli PA111 metaandmeid" : "API valib tabelist PA111 küsitud andmed",
       returning: "API saadab JSON-vastuse R-ile",
-      arrived: "R sai vastuse"
+      arrived: "Vastus on kohal"
     });
   }
 
@@ -538,7 +538,7 @@
     showResponse(metadataResponse);
     els.terminalTitle.textContent = "metaandmed.json";
     setStatus("200 OK", "success");
-    setResponseContext("GET-PÄRINGU VASTUS", "Väli values sisaldab valikute koode ja valueTexts nende nimetusi. POST-päringusse lähevad koodid.", "metadata");
+    setResponseContext("GET-PÄRINGU VASTUS", "Kui näed loendis valueTexts sobivat nimetust, leiad selle koodi loendi values samalt kohalt. Seda koodi kasutad järgmises päringus.", "metadata");
     state.metadata = true;
     els.selectionSection.classList.remove("locked");
     els.selectionFields.disabled = false;
@@ -605,8 +605,8 @@
     const activityName = els.activitySelect.selectedOptions[0].textContent.split(" · ")[0];
     els.rTableCaption.textContent = `${indicatorName}. ${activityName}.`;
     els.rDataSource.textContent = officialValues
-      ? "Need palgaväärtused pärinevad Statistikaameti tabelist PA111."
-      : "Vastus sisaldab õppimiseks loodud näidisväärtusi.";
+      ? "Siin näed Statistikaameti tabeli PA111 palgaväärtusi."
+      : "Selle valiku puhul saad arvutust proovida harjutuse jaoks loodud näidisväärtustega.";
     const rows = periods.map((period, index) => {
       const row = document.createElement("tr");
       const periodCell = document.createElement("th");
@@ -619,7 +619,7 @@
     });
     els.rTableRows.replaceChildren(...rows);
     els.rComparison.textContent = values.length === 1
-      ? "Muutuse arvutamiseks on vaja vähemalt kaht perioodi."
+      ? "Praegu näed ühe perioodi arvu. Muutuse võrdlemiseks saad valida vähemalt kaks perioodi."
       : `Muutus esimesest valitud perioodist viimaseni on ${formatChange(values.at(-1) - values[0])}.`;
     els.rExampleCode.textContent = [
       "andmed <- data.frame(",
@@ -637,7 +637,7 @@
     if (!selectedPeriods().length) {
       els.requestFeedback.hidden = false;
       els.requestFeedback.className = "feedback error";
-      els.requestFeedback.textContent = "Vali vähemalt üks vaatlusperiood.";
+      els.requestFeedback.textContent = "Vaatlusperiood on veel valimata. Päringu jaoks piisab ka ühest kvartalist.";
       return;
     }
 
@@ -674,8 +674,8 @@
     state.successfulPost = true;
     award("post", 25);
     els.sendRequest.disabled = false;
-    els.sendRequest.querySelector("span").textContent = "Saada andmepäring uuesti";
-    setResponseContext("POST-PÄRINGU VASTUS", "Välja value arvud on perioodikoodidega samas järjekorras. Arvule liikudes tõstetakse esile sellega seotud koodid.", "data");
+    els.sendRequest.querySelector("span").textContent = "Saadan andmepäringu uuesti";
+    setResponseContext("POST-PÄRINGU VASTUS", "Välja value esimene arv käib esimese perioodikoodi kohta ja teine teise kohta. Kui liigud arvule, näed esile tõstetud perioodi ja teisi selle arvuga seotud koode.", "data");
     completeFlowDialog("POST", els.responseContext);
     syncHeight();
   }
@@ -770,7 +770,7 @@
     const ui = testElements(id);
     ui.hintPanel.textContent = quizHints[id][quiz.index];
     ui.hintPanel.hidden = false;
-    ui.hint.textContent = "Vihje on kuvatud";
+    ui.hint.textContent = "Vihje on avatud";
     ui.hint.disabled = true;
   }
 
@@ -805,7 +805,7 @@
     els.workflowRound.textContent = `0 / ${workflowSteps.length}`;
     els.workflowBar.style.width = "0%";
     els.workflowQuestionNumber.textContent = `1 / ${workflowSteps.length}`;
-    els.workflowPrompt.textContent = "Millises järjekorras saab pxweb-iga koostada API-päringu ja teisendada vastuse tabeliks?";
+    els.workflowPrompt.textContent = "Mis järjekorras kasutaksid neid pxweb-i samme, et jõuda API aadressist R-i andmetabelini?";
     els.workflowFeedback.replaceChildren();
     els.workflowNext.hidden = true;
     $$("button[data-step]", els.workflowOptions).forEach(button => {
@@ -824,7 +824,7 @@
       void button.offsetWidth;
       button.classList.add("wrong");
       window.setTimeout(() => button.classList.remove("wrong"), 520);
-      setTestFeedback(els.workflowFeedback, "bad", "See samm tuleb hiljem", workflowSteps[state.workflow.next]);
+      setTestFeedback(els.workflowFeedback, "bad", "Selle sammu juurde jõuad veidi hiljem", workflowSteps[state.workflow.next]);
       return;
     }
 
@@ -839,8 +839,8 @@
 
     if (done) {
       state.workflow.complete = true;
-      els.workflowPrompt.textContent = "Kõik kuus tööetappi on järjestatud.";
-      setTestFeedback(els.workflowFeedback, "good", "Töövoog on valmis", "GET-vastus annab valikute koodid. POST-vastusest saab koostada R-i andmetabeli.");
+      els.workflowPrompt.textContent = "Said kõik kuus sammu paika.";
+      setTestFeedback(els.workflowFeedback, "good", "Töövoog on koos", "Nüüd näed, kuidas GET-vastusest leitud koodid aitavad arvud kätte saada ja R-is tabelisse panna.");
       els.workflowNext.hidden = false;
       markTestComplete("workflow");
     } else {
@@ -862,11 +862,11 @@
     ui.feedback.replaceChildren();
     ui.next.hidden = true;
     delete ui.next.dataset.advanceTo;
-    ui.next.textContent = quiz.index === definition.rounds.length - 1 ? "Lõpeta harjutus" : "Järgmine küsimus";
+    ui.next.textContent = quiz.index === definition.rounds.length - 1 ? "Harjutuse kokkuvõte" : "Järgmine küsimus";
     quiz.locked = false;
     ui.hint.hidden = false;
     ui.hint.disabled = false;
-    ui.hint.textContent = "Kuva vihje";
+    ui.hint.textContent = "Vihje";
     ui.hintPanel.hidden = true;
     ui.hintPanel.textContent = "";
     const letters = ["A", "B", "C", "D"];
@@ -901,7 +901,7 @@
       button.disabled = true;
       button.classList.add("wrong");
       revealHint(id);
-      setTestFeedback(ui.feedback, "bad", "See vastus ei sobi");
+      setTestFeedback(ui.feedback, "bad", "Võid vihje abil uuesti proovida");
       syncHeight();
       return;
     }
@@ -915,7 +915,7 @@
     });
     ui.score.textContent = `${quiz.score} ${quiz.score === 1 ? "õige" : "õiget"}`;
     ui.bar.style.width = `${((quiz.index + 1) / definition.rounds.length) * 100}%`;
-    setTestFeedback(ui.feedback, "good", "Õige vastus", round.why);
+    setTestFeedback(ui.feedback, "good", "Jah", round.why);
     ui.hint.hidden = true;
     ui.hintPanel.hidden = true;
     ui.next.hidden = false;
@@ -944,7 +944,7 @@
     quiz.complete = true;
     const ui = testElements(id);
     ui.prompt.textContent = `Õigeid vastuseid ${quiz.score}/${definition.rounds.length}.`;
-    setTestFeedback(ui.feedback, "good", "Harjutus tehtud", definition.completion);
+    setTestFeedback(ui.feedback, "good", "Said harjutuse läbi", definition.completion);
     ui.hint.hidden = true;
     ui.hintPanel.hidden = true;
     markTestComplete(id);
@@ -993,13 +993,13 @@
     els.indicatorSelect.selectedIndex = 0;
     els.activitySelect.selectedIndex = 0;
     els.getMetadata.disabled = false;
-    els.getMetadata.querySelector("span").textContent = "Saada GET-päring";
-    els.sendRequest.querySelector("span").textContent = "Saada andmepäring (POST)";
+    els.getMetadata.querySelector("span").textContent = "Saadan GET-päringu";
+    els.sendRequest.querySelector("span").textContent = "Saadan andmepäringu (POST)";
     els.requestFeedback.hidden = true;
     els.rResult.hidden = true;
     els.terminalTitle.textContent = "vastus.json";
     setStatus("—", "neutral");
-    setResponseContext("API VASTUS", "Vastus kuvatakse JSON-vormingus.");
+    setResponseContext("API VASTUS", "Siia ilmub päringu vastus JSON-vormingus.");
     showResponse({ status: "Päringut pole veel saadetud" });
     els.flowStatus.textContent = "Päringut pole veel saadetud";
     updateRequestPreview();

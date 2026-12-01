@@ -14,23 +14,23 @@
   <main class="shell" id="app">
     <header class="hero">
       <div class="hero-copy">
-        <div class="eyebrow api-eyebrow"><span class="pulse-dot" aria-hidden="true"></span><a class="api-home-link" href="../" aria-label="Mine Andmepädevuse avalehele">ANDMEPÄDEVUS</a> <span aria-hidden="true">·</span><label class="api-version-switch"><span class="sr-only">Vali praktikum</span><select class="api-version-select" aria-label="Vali praktikum"><option value="../api1/">API 1</option><option value="../api2/">API 2</option><option value="../api3/" selected>API 3</option><option value="../kraapimine/">Veebikraapimine</option><option value="../ai-andmetoo/">Märgendamine</option></select></label></div>
+        <div class="eyebrow api-eyebrow"><span class="pulse-dot" aria-hidden="true"></span><a class="api-home-link" href="../" aria-label="Andmepädevuse avaleht">ANDMEPÄDEVUS</a> <span aria-hidden="true">·</span><label class="api-version-switch"><span class="sr-only">Praktikum</span><select class="api-version-select" aria-label="Praktikum"><option value="../api1/">API 1</option><option value="../api2/">API 2</option><option value="../api3/" selected>API 3</option><option value="../kraapimine/">Veebikraapimine</option><option value="../ai-andmetoo/">Märgendamine</option></select></label></div>
         <h1 class="hero-title" aria-label="Keelemudeli kasutamine API kaudu">Keelemudeli kasutamine API kaudu</h1>
-        <p class="hero-description">Praktikumi eesmärk on mõista, kuidas koostada andmete põhjal keelemudelile päring ja võrrelda saadud selgitust lähteandmetega. Brauser kuvab mõlema API näidisvastused. API-võtit harjutuse läbimiseks vaja ei ole.</p>
+        <p class="hero-description">Kui oled R-is palgamuutuse välja arvutanud, saad paluda keelemudelil tulemust selgitada. Siin saad proovida, mida talle päringus kaasa anda ja kuidas tema selgitust algsete arvudega võrrelda.</p>
       </div>
       <div class="hero-side">
         <div class="mission-label">PÕHIÜLESANDE EDENEMINE</div>
         <div class="progress-value"><strong id="progressValue">0%</strong><span id="progressText">1. Tabeli kirjeldus</span></div>
         <div class="progress-track" aria-hidden="true"><span id="progressBar"></span></div>
         <div class="progress-meta"><span><b id="completedCount">0</b> / 4 sammu</span><span>≈ 20 min</span></div>
-        <button class="ghost-button" id="resetButton" type="button">Alusta uuesti</button>
+        <button class="ghost-button" id="resetButton" type="button">Alustan uuesti</button>
       </div>
     </header>
 
     <section class="briefing-card" aria-labelledby="task-title">
-      <h2 id="task-title">Praktikumi ülesanne</h2>
-      <p><strong>Kui suur oli kõigi tegevusalade keskmine brutokuupalk 2024., 2025. ja 2026. aasta II kvartalis ning kui palju see esimesest aastast viimaseni muutus?</strong> Statistikaameti API annab tabeli PA111 väärtused, R arvutab muutuse ja Gemini keelemudel sõnastab arvude põhjal lühikese selgituse. Ülesande lõpus saab kõrvutada selgitust arvutuse ja lähteandmetega.</p>
-      <p class="briefing-context">Ühekordseks tööks leiaks kolm palgaväärtust hõlpsasti Statistikaameti veebitabelist. Väike näide aitab jälgida, millised andmed liiguvad Statistikaametist R-i ja sealt edasi mudelile.</p>
+      <h2 id="task-title">Mida siin harjutad?</h2>
+      <p><strong>Kui suur oli kõigi tegevusalade keskmine brutokuupalk 2024., 2025. ja 2026. aasta II kvartalis ning kui palju see esimesest aastast viimaseni muutus?</strong> Selle küsimusega jõuad Statistikaameti tabelist PA111 R-i arvutuseni ja sealt Gemini päringuni. Lõpus näed selgitust ja arve ühes vaates, et saaksid hinnata, kas need lähevad kokku.</p>
+      <p class="briefing-context">Kolme arvuga on lihtne järge pidada. Saad igas sammus vaadata, kust arv pärineb ja mida järgmine tööriist sellega teeb.</p>
     </section>
 
     <nav class="stepper" aria-label="Kahe API töövoo sammud">
@@ -48,49 +48,49 @@
         </div>
 
         <section class="lesson-panel active" data-lesson="1">
-          <div class="control-title"><span>01</span><div><h3>Tabeli kirjeldus</h3><p>GET-päringuga saadakse metaandmed ehk tabeli PA111 muutujad ja nende lubatud valikud.</p></div></div>
+          <div class="control-title"><span>01</span><div><h3>Tabeli kirjeldus</h3><p>Enne arvude küsimist saad GET-päringuga vaadata, millised näitajad, tegevusalad ja perioodid tabelis PA111 olemas on.</p></div></div>
           <div class="request-line"><b>GET</b><code>/api/v1/et/stat/PA111</code></div>
           <details class="json-preview full-request-preview" open>
             <summary>GET-päringu täielik kuju</summary>
             <div class="request-part request-part-code"><span class="request-part-label">PÄRING</span><pre id="code1">GET https://andmed.stat.ee/api/v1/et/stat/PA111
 Accept: application/json</pre></div>
-            <div class="request-part request-part-explanation"><span class="request-part-label">SELGITUS</span><p class="full-request-note">Esimesel real on meetod <b>GET</b> ja tabeli aadress. Päis <b>Accept</b> küsib vastust JSON-vormingus.</p></div>
+            <div class="request-part request-part-explanation"><span class="request-part-label">SELGITUS</span><p class="full-request-note">Esimesel real näed <b>GET</b>-meetodit ja tabeli aadressi. Päisega <b>Accept</b> annad teada, et ootad JSON-vastust.</p></div>
           </details>
           <div class="next-action-guide">
-            <button class="primary-button" type="button" data-run="1"><span>Ava tabeli kirjeldus (GET)</span></button>
+            <button class="primary-button" type="button" data-run="1"><span>Saadan GET-päringu</span></button>
           </div>
         </section>
 
         <section class="lesson-panel" data-lesson="2" hidden>
-          <div class="control-title"><span>02</span><div><h3>Andmevalik ja Statistikaameti päring</h3><p>Näitaja, tegevusala ja vaatlusperioodide koodid määravad POST-päringu sisu. Päringukeha uueneb valikute muutmisel.</p></div></div>
+          <div class="control-title"><span>02</span><div><h3>Andmevalik ja Statistikaameti päring</h3><p>Põhiülesande valik on siin juba ees. Kui proovid teist näitajat, tegevusala või kvartalit, näed all, kuidas selle kood POST-päringusse jõuab.</p></div></div>
           <fieldset class="selection-fields" id="selectionFields">
-            <p class="selection-source-note"><b>Metaandmetest leitud:</b> 12 näitajat · 20 tegevusala · 22 vaatlusperioodi</p>
-            <label class="select-label" for="indicatorSelect"><span>Näitaja</span><select id="indicatorSelect" aria-label="Vali näitaja"></select></label>
-            <label class="select-label" for="activitySelect"><span>Tegevusala</span><select id="activitySelect" aria-label="Vali tegevusala"></select></label>
+            <p class="selection-source-note"><b>Mille vahel saad valida?</b> 12 näitajat · 20 tegevusala · 22 vaatlusperioodi</p>
+            <label class="select-label" for="indicatorSelect"><span>Näitaja</span><select id="indicatorSelect" aria-label="Näitaja"></select></label>
+            <label class="select-label" for="activitySelect"><span>Tegevusala</span><select id="activitySelect" aria-label="Tegevusala"></select></label>
             <div class="period-group"><span>Vaatlusperiood</span><div class="check-pills" id="periodOptions"></div></div>
           </fieldset>
           <div class="selection-math"><span id="selectionMath">1 × 1 × 3</span><b id="valueCount">= 3 väärtust</b></div>
           <details class="json-preview full-request-preview" open>
             <summary>POST-päringu täielik kuju</summary>
             <div class="request-part request-part-code"><span class="request-part-label">PÄRING</span><pre id="code2"></pre></div>
-            <div class="request-part request-part-explanation"><span class="request-part-label">SELGITUS</span><p class="full-request-note">Esimesel real on meetod ja aadress, seejärel päised. Tühja rea järel algab JSON-vormingus päringu keha.</p></div>
+            <div class="request-part request-part-explanation"><span class="request-part-label">SELGITUS</span><p class="full-request-note">Sinu andmevaliku koodid leiad tühja rea järel olevast JSON-ist. Selle kohal näed meetodit, aadressi ja päiseid.</p></div>
           </details>
           <p class="selection-feedback" id="selectionFeedback" aria-live="polite"></p>
           <div class="next-action-guide">
-            <button class="primary-button" id="selectionAction" type="button" data-run="2"><span>Kinnita andmevalik</span></button>
+            <button class="primary-button" id="selectionAction" type="button" data-run="2"><span>Kinnitan andmevaliku</span></button>
           </div>
         </section>
 
         <section class="lesson-panel" data-lesson="4" hidden>
-          <div class="control-title"><span>04</span><div><h3 id="model-request-title" tabindex="-1">Gemini päringu sisend</h3><p>POST-päringu väli <code>input</code> sisaldab lähteandmeid, arvutatud muutust ja mudeli ülesannet.</p></div></div>
+          <div class="control-title"><span>04</span><div><h3 id="model-request-title" tabindex="-1">Gemini päringu sisend</h3><p>Enne päringut saad üle vaadata, mis Gemini mudelile jõuab. Väljal <code>input</code> näed, millised arvud ja arvutuse tulemus tal kasutada on ning mida sa temalt küsid.</p></div></div>
           <pre class="code-block model-input" tabindex="0" aria-label="Gemini päringu mudelisisend"><code id="modelInputPreview"></code></pre>
           <details class="json-preview r-example">
             <summary>R-kood arvutuseks ja Gemini päringuks</summary>
-            <p>Näite arvutus kasutab valitud väärtusi. Väliseks päringuks on R-is vaja pakette <code>jsonlite</code> ja <code>httr2</code> ning keskkonnamuutujasse salvestatud Gemini API-võtit. <a href="https://ai.google.dev/gemini-api/docs/interactions">Gemini Interactions API dokumentatsioon</a></p>
+            <p>Brauseris saad päringu läbi proovida näidisvastusega. Siin näed ka, kuidas arvudest saab R-is mudeli sisend. Kui tahad saata sama päringu otse R-ist Geminile, läheb sul vaja pakette <code>jsonlite</code> ja <code>httr2</code> ning keskkonnamuutujasse salvestatud Gemini API-võtit. <a href="https://ai.google.dev/gemini-api/docs/interactions">Gemini Interactions API dokumentatsioon</a></p>
             <pre class="code-block" tabindex="0" aria-label="R-koodi näide"><code id="code4"></code></pre>
           </details>
           <div class="next-action-guide">
-            <button class="primary-button orange" type="button" data-run="4"><span>Käivita Gemini näidispäring</span></button>
+            <button class="primary-button orange" type="button" data-run="4"><span>Proovin Gemini näidispäringut</span></button>
           </div>
         </section>
 
@@ -117,13 +117,13 @@ Accept: application/json</pre></div>
 
         <div class="response-context neutral" id="responseContext" aria-live="polite">
           <span id="responseContextLabel">API VASTUS</span>
-          <p id="responseContextText">Vastus kuvatakse JSON-vormingus.</p>
+          <p id="responseContextText">Siia ilmub päringu vastus JSON-vormingus.</p>
         </div>
 
         <section class="model-result" id="modelResult" aria-labelledby="model-result-title" hidden>
           <h3 id="model-result-title">Keelemudeli näidisvastus</h3>
           <p id="modelAnswer"></p>
-          <p class="comparison-note">Kas selgituse näitaja, perioodid ja muutuse suurus ühtivad allolevate arvudega? Muutuse põhjuste hindamiseks on vaja lisateavet.</p>
+          <p class="comparison-note">Kas mudel räägib samast näitajast ja samadest perioodidest? Muutuse suurust saad võrrelda alloleva arvutusega. Kui tahad teada, miks muutus toimus, läheb vaja lisateavet.</p>
         </section>
 
         <section class="data-summary" id="dataSummary" aria-labelledby="data-summary-title" hidden>
@@ -165,14 +165,14 @@ Accept: application/json</pre></div>
     <section class="sequence-exercise locked" id="sequenceExercise" aria-labelledby="sequenceTitle" aria-disabled="true" inert>
       <header class="practice-suite-head sequence-exercise-head">
         <h2 id="sequenceTitle">API-töövoo järjestamine</h2>
-        <p>Järjesta viis plokki ja vali iga sammu juurde sellele vastav tegevus.</p>
+        <p>Kuidas sa selle töövoo ise kokku paneksid? Saad viis plokki paika sättida ja iga sammu juures otsustada, mis seal toimub.</p>
       </header>
 
       <div class="sequence-layout">
         <aside class="sequence-brief card">
           <h3>Plokkide liigutamine</h3>
-          <p>Plokke saab lohistada või liigutada nuppudega „Üles” ja „Alla”.</p>
-          <button class="secondary-button" id="resetSequence" type="button">Alusta uuesti</button>
+          <p>Kui tahad mõnd plokki nihutada, saad seda lohistada või kasutada nuppe „Üles“ ja „Alla“.</p>
+          <button class="secondary-button" id="resetSequence" type="button">Alustan järjestust uuesti</button>
         </aside>
 
         <article class="sequence-board card" aria-live="polite">
@@ -187,7 +187,7 @@ Accept: application/json</pre></div>
               <span class="sequence-grip" aria-hidden="true">⠿</span>
               <div class="sequence-block-body">
                 <div class="sequence-block-title"><span class="block-order">1</span><div><small>ANDMED</small><b>Andmete küsimine</b></div></div>
-                <label><span>Mis selles sammus toimub?</span><select data-answer="statistics-post"><option value="">Vali tegevus</option><option value="statistics-post">Statistikaameti API tagastab päringuga valitud väärtused</option><option value="show-result">Kasutajale kuvatakse mudeli vastus ja lähteandmed</option><option value="ask-ai">Gemini API-le saadetakse arvud ja selge ülesanne</option></select></label>
+                <label><span>Mis selles sammus toimub?</span><select data-answer="statistics-post"><option value="">Tegevus veel valimata</option><option value="statistics-post">Statistikaameti API tagastab päringuga valitud väärtused</option><option value="show-result">Näed mudeli vastust ja lähteandmeid</option><option value="ask-ai">Gemini saab päringuga arvud ja selge ülesande</option></select></label>
               </div>
               <div class="sequence-move"><button type="button" data-sequence-move="up">Üles</button><button type="button" data-sequence-move="down">Alla</button></div>
             </article>
@@ -196,7 +196,7 @@ Accept: application/json</pre></div>
               <span class="sequence-grip" aria-hidden="true">⠿</span>
               <div class="sequence-block-body">
                 <div class="sequence-block-title"><span class="block-order">2</span><div><small>TULEMUS</small><b>Vastuse kuvamine</b></div></div>
-                <label><span>Mis selles sammus toimub?</span><select data-answer="show-result"><option value="">Vali tegevus</option><option value="calculate-change">R arvutab muutuse ja koostab mudeli sisendi</option><option value="show-result">Kasutajale kuvatakse mudeli vastus, lähteandmed ja arvutus</option><option value="start-button">Kasutaja käivitab töövoo nupuga</option></select></label>
+                <label><span>Mis selles sammus toimub?</span><select data-answer="show-result"><option value="">Tegevus veel valimata</option><option value="calculate-change">R arvutab muutuse ja koostab mudeli sisendi</option><option value="show-result">Näed mudeli vastust koos lähteandmete ja arvutusega</option><option value="start-button">Käivitan töövoo nupuga</option></select></label>
               </div>
               <div class="sequence-move"><button type="button" data-sequence-move="up">Üles</button><button type="button" data-sequence-move="down">Alla</button></div>
             </article>
@@ -205,7 +205,7 @@ Accept: application/json</pre></div>
               <span class="sequence-grip" aria-hidden="true">⠿</span>
               <div class="sequence-block-body">
                 <div class="sequence-block-title"><span class="block-order">3</span><div><small>ALGUS</small><b>Töövoo käivitamine</b></div></div>
-                <label><span>Mis selles sammus toimub?</span><select data-answer="start-button"><option value="">Vali tegevus</option><option value="ask-ai">Gemini API-le saadetakse tõlgendusülesanne</option><option value="start-button">Kasutaja käivitab töövoo nupuga</option><option value="statistics-post">Statistikaameti API tagastab valitud väärtused</option></select></label>
+                <label><span>Mis selles sammus toimub?</span><select data-answer="start-button"><option value="">Tegevus veel valimata</option><option value="ask-ai">Gemini saab andmete tõlgendamise ülesande</option><option value="start-button">Käivitan töövoo nupuga</option><option value="statistics-post">Statistikaameti API tagastab valitud väärtused</option></select></label>
               </div>
               <div class="sequence-move"><button type="button" data-sequence-move="up">Üles</button><button type="button" data-sequence-move="down">Alla</button></div>
             </article>
@@ -214,7 +214,7 @@ Accept: application/json</pre></div>
               <span class="sequence-grip" aria-hidden="true">⠿</span>
               <div class="sequence-block-body">
                 <div class="sequence-block-title"><span class="block-order">4</span><div><small>KEELEMUDELI API</small><b>Tõlgenduse küsimine</b></div></div>
-                <label><span>Mis selles sammus toimub?</span><select data-answer="ask-ai"><option value="">Vali tegevus</option><option value="show-result">Kasutajale kuvatakse mudeli vastus</option><option value="ask-ai">Gemini API-le saadetakse arvutatud muutus ja selge ülesanne</option><option value="calculate-change">R arvutab muutuse ja koostab mudeli sisendi</option></select></label>
+                <label><span>Mis selles sammus toimub?</span><select data-answer="ask-ai"><option value="">Tegevus veel valimata</option><option value="show-result">Näed mudeli vastust</option><option value="ask-ai">Gemini saab arvutatud muutuse ja selge ülesande</option><option value="calculate-change">R arvutab muutuse ja koostab mudeli sisendi</option></select></label>
               </div>
               <div class="sequence-move"><button type="button" data-sequence-move="up">Üles</button><button type="button" data-sequence-move="down">Alla</button></div>
             </article>
@@ -223,14 +223,14 @@ Accept: application/json</pre></div>
               <span class="sequence-grip" aria-hidden="true">⠿</span>
               <div class="sequence-block-body">
                 <div class="sequence-block-title"><span class="block-order">5</span><div><small>R-TÖÖTLUS</small><b>Arvutamine ja ettevalmistus</b></div></div>
-                <label><span>Mis selles sammus toimub?</span><select data-answer="calculate-change"><option value="">Vali tegevus</option><option value="start-button">Kasutaja käivitab töövoo nupuga</option><option value="calculate-change">R arvutab muutuse ja koostab mudeli sisendi</option><option value="show-result">Kasutajale kuvatakse mudeli vastus koos lähteandmetega</option></select></label>
+                <label><span>Mis selles sammus toimub?</span><select data-answer="calculate-change"><option value="">Tegevus veel valimata</option><option value="start-button">Käivitan töövoo nupuga</option><option value="calculate-change">R arvutab muutuse ja koostab mudeli sisendi</option><option value="show-result">Näed mudeli vastust koos lähteandmetega</option></select></label>
               </div>
               <div class="sequence-move"><button type="button" data-sequence-move="up">Üles</button><button type="button" data-sequence-move="down">Alla</button></div>
             </article>
           </div>
 
           <div class="sequence-feedback choices" id="sequenceFeedback" hidden>
-            <span aria-hidden="true">2</span><div><b>Järjestus on paigas</b><p>Nüüd vali igas plokis tegevus, mis vastab selle sammu ülesandele.</p></div>
+            <span aria-hidden="true">2</span><div><b>Järjestus on paigas</b><p>Nüüd saad iga sammu juures läbi mõelda, mis seal toimub.</p></div>
           </div>
         </article>
       </div>
@@ -239,7 +239,7 @@ Accept: application/json</pre></div>
     <section class="practice-suite locked" id="practiceSuite" aria-labelledby="practiceTitle" aria-disabled="true" inert>
       <header class="practice-suite-head">
         <h2 id="practiceTitle">Keelemudeli töövoo kavand</h2>
-        <p>Valikute põhjal koostatakse töövoo skeem. Mõni valik piirab järgmisi valikuid. Näiteks andmeallikas määrab, millised käivitusviisid sobivad.</p>
+        <p>Kui sul oleks oma töövoog, millise osa jätaksid keelemudelile? Sinu valikutest kujuneb kõrval visand. Mõni valik mõjutab järgmisi. Näiteks andmeallikast sõltub, kuidas töövoogu saab käivitada.</p>
       </header>
 
       <div class="planner-grid">
@@ -248,9 +248,9 @@ Accept: application/json</pre></div>
             <div class="planner-number">1</div>
             <div><span class="section-kicker">KASUTUSJUHT JA KÄIVITUS</span><h3>Millise API-töövoo kavandad ja kust see algab?</h3></div>
             <div class="planner-fields-grid">
-              <label class="planner-field planner-wide"><span>Kasutusjuht</span><select id="useCaseInput"><option value="">Vali kasutusjuht</option><option value="statistics">Statistikaandmete muutuse selgitamine</option><option value="survey">Küsitluse vastuste teemastamine</option><option value="documents">Dokumentidest info eraldamine</option><option value="support">Kliendipäringute liigitamine</option><option value="meetings">Koosolekumärkmete kokkuvõte</option><option value="content">Tootekirjelduste mustandid</option><option value="other">Muu kasutusjuht</option></select></label>
-              <label class="planner-field"><span>Töövoo käituskeskkond</span><select id="environmentInput"><option value="">Vali keskkond</option><option value="r">R / RStudio</option><option value="python">Pythoni skript või analüüsitööriist</option><option value="web">Veebirakendus koos serveripoolega</option><option value="workflow">Töövootööriist (n8n / Make / Zapier)</option><option value="sheets">Google Sheets + Apps Script</option><option value="backend">Taustateenus või serverirakendus</option></select></label>
-              <label class="planner-field"><span>Käivitaja</span><select id="triggerInput"><option value="">Vali käivitus</option><option value="button">Kasutaja käivitab töövoo nupuga</option><option value="schedule">Töövoog käivitub määratud ajal</option><option value="new-data">Töövoog käivitub uue andmekirje saabumisel</option><option value="form">Töövoog käivitub vormi esitamisel</option><option value="batch">Kasutaja lisab töötlemiseks failide kogumi</option></select></label>
+              <label class="planner-field planner-wide"><span>Kasutusjuht</span><select id="useCaseInput"><option value="">Kasutusjuht veel valimata</option><option value="statistics">Statistikaandmete muutuse selgitamine</option><option value="survey">Küsitluse vastuste teemastamine</option><option value="documents">Dokumentidest info eraldamine</option><option value="support">Kliendipäringute liigitamine</option><option value="meetings">Koosolekumärkmete kokkuvõte</option><option value="content">Tootekirjelduste mustandid</option><option value="other">Muu kasutusjuht</option></select></label>
+              <label class="planner-field"><span>Töövoo käituskeskkond</span><select id="environmentInput"><option value="">Keskkond veel valimata</option><option value="r">R / RStudio</option><option value="python">Pythoni skript või analüüsitööriist</option><option value="web">Veebirakendus koos serveripoolega</option><option value="workflow">Töövootööriist (n8n / Make / Zapier)</option><option value="sheets">Google Sheets + Apps Script</option><option value="backend">Taustateenus või serverirakendus</option></select></label>
+              <label class="planner-field"><span>Käivitaja</span><select id="triggerInput"><option value="">Käivitus veel valimata</option><option value="button">Käivitan töövoo nupuga</option><option value="schedule">Töövoog käivitub määratud ajal</option><option value="new-data">Töövoog käivitub uue andmekirje saabumisel</option><option value="form">Töövoog käivitub vormi esitamisel</option><option value="batch">Kasutaja lisab töötlemiseks failide kogumi</option></select></label>
             </div>
           </section>
 
@@ -258,28 +258,28 @@ Accept: application/json</pre></div>
             <div class="planner-number">2</div>
             <div><span class="section-kicker">ANDMED JA MUDELI ÜLESANNE</span><h3>Mida saadad ja mida mudel täpselt teeb?</h3></div>
             <div class="planner-fields-grid">
-              <label class="planner-field"><span>Andmeallikas</span><select id="sourceInput"><option value="">Vali andmeallikas</option><option value="statistics-api">Statistikaameti API</option><option value="database-api">Andmebaasi või infosüsteemi API</option><option value="csv">CSV- või Exceli fail</option><option value="form">Veebivormi vastused</option><option value="email">E-kirjad meiliteenuse API-st</option><option value="documents">Dokumendid faililaost</option><option value="crm">CRM-i või kasutajatoe API</option></select></label>
-              <label class="planner-field"><span>Andmete tundlikkus</span><select id="sensitivityInput"><option value="">Vali tundlikkus</option><option value="public">Avalikud andmed</option><option value="internal">Asutusesisesed andmed</option><option value="personal">Isikuandmed</option><option value="sensitive">Eriliiki või väga tundlikud isikuandmed</option></select></label>
-              <label class="planner-field"><span>Keelemudeli ülesanne</span><select id="aiRoleInput"><option value="">Vali üks selge ülesanne</option><option value="explain">Selgitab muutust etteantud andmete põhjal</option><option value="classify">Liigitab etteantud kategooriatesse</option><option value="extract">Eraldab kokkulepitud väljad</option><option value="summarize">Võtab sisu kokku</option><option value="draft">Koostab inimesele mustandi</option><option value="translate">Tõlgib teksti</option><option value="detect">Tuvastab reeglite järgi erandid</option></select></label>
-              <label class="planner-field"><span>Keelemudeli teenus</span><select id="modelInput"><option value="">Vali teenus</option><option value="gemini">Gemini API (pilvteenus)</option><option value="openai">OpenAI API (pilvteenus)</option><option value="anthropic">Anthropic API (pilvteenus)</option><option value="azure">Azure OpenAI (organisatsiooni pilv)</option><option value="local">Asutuse hallatav lokaalne mudeli-API</option></select></label>
+              <label class="planner-field"><span>Andmeallikas</span><select id="sourceInput"><option value="">Andmeallikas veel valimata</option><option value="statistics-api">Statistikaameti API</option><option value="database-api">Andmebaasi või infosüsteemi API</option><option value="csv">CSV- või Exceli fail</option><option value="form">Veebivormi vastused</option><option value="email">E-kirjad meiliteenuse API-st</option><option value="documents">Dokumendid faililaost</option><option value="crm">CRM-i või kasutajatoe API</option></select></label>
+              <label class="planner-field"><span>Andmete tundlikkus</span><select id="sensitivityInput"><option value="">Tundlikkus veel valimata</option><option value="public">Avalikud andmed</option><option value="internal">Asutusesisesed andmed</option><option value="personal">Isikuandmed</option><option value="sensitive">Eriliiki või väga tundlikud isikuandmed</option></select></label>
+              <label class="planner-field"><span>Keelemudeli ülesanne</span><select id="aiRoleInput"><option value="">Ülesanne veel valimata</option><option value="explain">Selgitab muutust etteantud andmete põhjal</option><option value="classify">Liigitab etteantud kategooriatesse</option><option value="extract">Eraldab kokkulepitud väljad</option><option value="summarize">Võtab sisu kokku</option><option value="draft">Koostab inimesele mustandi</option><option value="translate">Tõlgib teksti</option><option value="detect">Tuvastab reeglite järgi erandid</option></select></label>
+              <label class="planner-field"><span>Keelemudeli teenus</span><select id="modelInput"><option value="">Teenus veel valimata</option><option value="gemini">Gemini API (pilvteenus)</option><option value="openai">OpenAI API (pilvteenus)</option><option value="anthropic">Anthropic API (pilvteenus)</option><option value="azure">Azure OpenAI (organisatsiooni pilv)</option><option value="local">Asutuse hallatav lokaalne mudeli-API</option></select></label>
             </div>
           </section>
 
           <section class="planner-section">
             <div class="planner-number">3</div>
-            <div><span class="section-kicker">VÄLJUND JA KONTROLL</span><h3>Kuidas tulemus kuvatakse ja kes vastutab?</h3></div>
+            <div><span class="section-kicker">VÄLJUND JA KONTROLL</span><h3>Kuidas näitaksid tulemust ja kes seda kontrolliks?</h3></div>
             <div class="planner-fields-grid">
-              <label class="planner-field"><span>Mudeli vastuse vorming</span><select id="formatInput"><option value="">Vali vorming</option><option value="json">JSON</option><option value="schema">JSON etteantud skeemi järgi</option><option value="text">Lihttekst</option><option value="markdown">Markdown-tekst</option><option value="table">Markdown-tabel</option></select></label>
-              <label class="planner-field"><span>Tulemuse kasutajavaade</span><select id="visualInput"><option value="">Vali kasutajavaade</option><option value="kpi">Üks põhinäitaja (KPI-kaart)</option><option value="chart">Tulpdiagramm</option><option value="table">Tulemuste tabel</option><option value="notification">Teavituskaart</option><option value="summary">Tekstiline kokkuvõte</option><option value="json">Struktureeritud JSON-vaade</option></select></label>
-              <label class="planner-field"><span>Inimkontroll</span><select id="controlInput"><option value="">Vali kontroll</option><option value="approve">Inimene kinnitab tulemuse enne kasutamist</option><option value="facts">Inimene kontrollib väiteid algallika järgi</option><option value="exceptions">Inimene lahendab ainult erandjuhtumid</option><option value="sample">Inimene kontrollib juhuvalimit</option><option value="owner">Valdkonna omanik kontrollib tulemust</option></select></label>
-              <label class="planner-field"><span>Tõrke- ja varuplaan</span><select id="fallbackInput"><option value="">Vali varuplaan</option><option value="manual">Juhtum suunatakse käsitsi lahendamiseks</option><option value="retry">Ajutise tõrke korral tehakse piiratud korduskatsed</option><option value="queue">Juhtum suunatakse kontrolljärjekorda</option><option value="cache">Kuvatakse ajatempliga viimane kontrollitud tulemus</option><option value="notify">Töö peatatakse ja vastutajat teavitatakse</option></select></label>
+              <label class="planner-field"><span>Mudeli vastuse vorming</span><select id="formatInput"><option value="">Vorming veel valimata</option><option value="json">JSON</option><option value="schema">JSON etteantud skeemi järgi</option><option value="text">Lihttekst</option><option value="markdown">Markdown-tekst</option><option value="table">Markdown-tabel</option></select></label>
+              <label class="planner-field"><span>Tulemuse kasutajavaade</span><select id="visualInput"><option value="">Kasutajavaade veel valimata</option><option value="kpi">Üks põhinäitaja (KPI-kaart)</option><option value="chart">Tulpdiagramm</option><option value="table">Tulemuste tabel</option><option value="notification">Teavituskaart</option><option value="summary">Tekstiline kokkuvõte</option><option value="json">Struktureeritud JSON-vaade</option></select></label>
+              <label class="planner-field"><span>Inimkontroll</span><select id="controlInput"><option value="">Kontroll veel valimata</option><option value="approve">Inimene kinnitab tulemuse enne kasutamist</option><option value="facts">Inimene kontrollib väiteid algallika järgi</option><option value="exceptions">Inimene lahendab ainult erandjuhtumid</option><option value="sample">Inimene kontrollib juhuvalimit</option><option value="owner">Valdkonna omanik kontrollib tulemust</option></select></label>
+              <label class="planner-field"><span>Tõrke- ja varuplaan</span><select id="fallbackInput"><option value="">Varuplaan veel valimata</option><option value="manual">Käsitsi lahendamine</option><option value="retry">Piiratud arv korduskatseid</option><option value="queue">Juhtum kontrolljärjekorda</option><option value="cache">Viimane kontrollitud tulemus koos ajatempliga</option><option value="notify">Töö pausile ja vastutajale teavitus</option></select></label>
             </div>
           </section>
 
           <div class="planner-actions">
-            <button class="secondary-button" id="clearWorkflow" type="button">Tühjenda</button>
+            <button class="secondary-button" id="clearWorkflow" type="button">Alustan kavandit uuesti</button>
           </div>
-          <p class="planner-privacy">Kavandi valikud jäävad sellesse brauserivaatesse.</p>
+          <p class="planner-privacy">Saad siin variante rahulikult proovida. Sinu kavand jääb sellesse brauserivaatesse.</p>
         </form>
 
         <article class="workflow-preview card" aria-live="polite">
@@ -294,16 +294,16 @@ Accept: application/json</pre></div>
             </dl>
           </section>
           <ol class="workflow-diagram" id="workflowDiagram">
-            <li><span>1</span><div><b>Käivitus ja keskkond</b><small id="previewTrigger">Vali kasutusjuht, käivitaja ja keskkond</small></div></li>
-            <li><span>2</span><div><b>Andmed</b><small id="previewSource">Määra allikas ja andmete tundlikkus</small></div></li>
+            <li><span>1</span><div><b>Käivitus ja keskkond</b><small id="previewTrigger">Kasutusjuht, käivitus ja keskkond veel valimata</small></div></li>
+            <li><span>2</span><div><b>Andmed</b><small id="previewSource">Allikas ja tundlikkus veel valimata</small></div></li>
             <li class="ai-step"><span>3</span><div><b>Keelemudeli ülesanne</b><small id="previewAi">Mudeli valik ja ülesanne</small></div></li>
-            <li><span>4</span><div><b>Väljund</b><small id="previewOutput">Vali vastuse vorming ja kasutajavaade</small></div></li>
-            <li class="control-step"><span>✓</span><div><b>Inimkontroll ja varuplaan</b><small id="previewControl">Määra kontroll ning tegevus tõrke korral</small></div></li>
+            <li><span>4</span><div><b>Väljund</b><small id="previewOutput">Vorming ja vaade veel valimata</small></div></li>
+            <li class="control-step"><span>✓</span><div><b>Inimkontroll ja varuplaan</b><small id="previewControl">Kontroll ja varuplaan veel valimata</small></div></li>
           </ol>
         </article>
         <section class="stress-lab" aria-labelledby="stressTitle">
-          <div><h4 id="stressTitle">Tõrkeolukorra läbimäng</h4><p>Olukorra valimisel hinnatakse kavandatud kontrolli ja varuplaani sobivust.</p></div>
-          <label><span>Testolukord</span><select id="stressInput"><option value="">Vali olukord</option><option value="rate-limit">Mudeli API vastab „429 Too Many Requests”</option><option value="invalid-output">Mudeli vastus ei vasta oodatud vormingule</option><option value="personal-data">Sisend sisaldab ootamatult isikuandmeid</option><option value="model-outage">Mudeliteenus ei ole ajutiselt saadaval</option><option value="low-confidence">Vastuses on väide, mida allikas ei kinnita</option></select></label>
+          <div><h4 id="stressTitle">Tõrkeolukorra läbimäng</h4><p>Mis saaks sinu töövoost, kui midagi läheks viltu? Siin saad vaadata, kuidas valitud kontroll ja varuplaan sellises olukorras toimiksid.</p></div>
+          <label><span>Testolukord</span><select id="stressInput"><option value="">Olukord veel valimata</option><option value="rate-limit">Mudeli API vastab „429 Too Many Requests”</option><option value="invalid-output">Mudeli vastus ei vasta oodatud vormingule</option><option value="personal-data">Sisend sisaldab ootamatult isikuandmeid</option><option value="model-outage">Mudeliteenus ei ole ajutiselt saadaval</option><option value="low-confidence">Vastuses on väide, mida allikas ei kinnita</option></select></label>
           <div class="stress-result" id="stressResult" aria-live="polite" hidden><span aria-hidden="true"></span><div><b></b><p></p></div></div>
         </section>
       </div>
@@ -344,7 +344,7 @@ Accept: application/json</pre></div>
       <div class="flow-dialog-head">
         <div>
           <h2 id="flowDialogTitle">Päringu liikumine</h2>
-          <p id="flowDialogDescription">R saadab päringu API-le ja saab sealt vastuse.</p>
+          <p id="flowDialogDescription">Siin näed, kuidas päring liigub R-ist API-le ja kuidas JSON-vastus teist rada pidi tagasi jõuab.</p>
         </div>
         <div class="flow-status" role="status" aria-live="polite">
           <span>PÄRINGU OLEK</span>
@@ -370,13 +370,13 @@ Accept: application/json</pre></div>
 
       <div class="flow-dialog-footer">
         <p id="flowDialogResult"></p>
-        <button class="primary-button" id="flowDialogClose" type="button" disabled><span>Päring on töötlemisel</span></button>
+        <button class="primary-button" id="flowDialogClose" type="button" disabled><span>Vastus on veel teel</span></button>
       </div>
     </div>
   </dialog>
   <script src="../api-nav.js"></script>
   <script src="../request-flow.js?v=1"></script>
-  <script src="app.js?v=74"></script>
+  <script src="app.js?v=75"></script>
   <script src="../response-layout.js?v=1"></script>
 </body>
 </html>

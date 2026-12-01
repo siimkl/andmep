@@ -67,10 +67,10 @@
   const officialWages = Object.freeze({ "2024Q2": 2007, "2025Q2": 2126, "2026Q2": 2243 });
 
   const runLabels = [
-    "Ava tabeli kirjeldus (GET)",
-    "Kinnita andmevalik",
-    "Saada Statistikaameti päring (POST)",
-    "Käivita Gemini näidispäring"
+    "Saadan GET-päringu",
+    "Kinnitan andmevaliku",
+    "Saadan Statistikaameti päringu (POST)",
+    "Proovin Gemini näidispäringut"
   ];
   const completedLabels = [
     "Tabeli kirjeldus on avatud",
@@ -240,7 +240,7 @@
     els.valueCount.textContent = `= ${count} ${count === 1 ? "väärtus" : "väärtust"}`;
     $("#code2").textContent = fullPostRequest();
     els.selectionFeedback.className = `selection-feedback ${count ? "" : "error"}`.trim();
-    els.selectionFeedback.textContent = count ? "" : "Vali vähemalt üks vaatlusperiood.";
+    els.selectionFeedback.textContent = count ? "" : "Vaatlusperiood on veel valimata. Päringu jaoks piisab ka ühest kvartalist.";
     syncHeight();
   }
 
@@ -387,8 +387,8 @@
     };
     els.postResponseOutput.innerHTML = `<code>${linkedPostResponse(response, data)}</code>`;
     els.dataSourceNote.textContent = official
-      ? "Väärtused pärinevad Statistikaameti tabelist PA111."
-      : "Vastus sisaldab õppimiseks loodud näidisväärtusi.";
+      ? "Siin näed Statistikaameti tabeli PA111 palgaväärtusi."
+      : "Selle valiku puhul saad arvutust proovida harjutuse jaoks loodud näidisväärtustega.";
     els.dataTableCaption.textContent = `${data.indicatorName}. ${data.activityName}.`;
     const rows = periods.map((period, index) => {
       const row = document.createElement("tr");
@@ -401,7 +401,7 @@
     });
     els.dataRows.replaceChildren(...rows);
     els.dataComparison.textContent = data.change === null
-      ? "Muutuse arvutamiseks on vaja vähemalt kaht perioodi."
+      ? "Praegu näed ühe perioodi arvu. Kui tahad muutust võrrelda, saad uues andmevalikus võtta vähemalt kaks perioodi."
       : `Muutus esimesest valitud perioodist viimaseni on ${formattedChange(data)}.`;
     els.dataSummary.hidden = false;
   }
@@ -478,7 +478,7 @@
   }
 
   function updateProgress() {
-    const labels = ["1. Tabeli kirjeldus", "2. Andmevalik", "3. Andmepäring", "4. Mudeli päring ja vastus", "Põhiülesanne lõpetatud"];
+    const labels = ["1. Tabeli kirjeldus", "2. Andmevalik", "3. Andmepäring", "4. Mudeli päring ja vastus", "Kõik sammud tehtud"];
     const percent = Math.round((completed / TOTAL_STEPS) * 100);
     els.progressValue.textContent = `${percent}%`;
     els.progressText.textContent = labels[completed];
@@ -546,9 +546,9 @@
       serviceRole: "Andmeallikas",
       service: "Tabel PA111",
       serviceAction: "Tabeli kirjeldus ja valikud",
-      processing: "API loeb tabeli PA111 metaandmeid",
-      result: "GET-vastus sisaldab tabeli kirjeldust ja valikukoode.",
-      close: "Vaata tabeli kirjeldust"
+      processing: "API otsib tabeli PA111 kirjeldust",
+      result: "Nüüd saad tabeli kirjeldusest vaadata, milliseid koode oma andmevalikus kasutada.",
+      close: "Tabeli kirjelduse juurde"
     },
     3: {
       method: "POST",
@@ -558,8 +558,8 @@
       service: "Tabel PA111",
       serviceAction: "Valitud andmete allikas",
       processing: "API valib tabelist PA111 küsitud andmed",
-      result: "POST-vastus sisaldab valitud näitaja ja perioodide väärtusi.",
-      close: "Vaata andmeid ja arvutust"
+      result: "Sinu valitud arvud on käes. Nende põhjal saad vaadata, mida R muutuse kohta arvutas.",
+      close: "Andmete ja arvutuse juurde"
     },
     4: {
       method: "POST",
@@ -569,8 +569,8 @@
       service: "Keelemudel",
       serviceAction: "Koostab selgituse",
       processing: "Keelemudel koostab vastuse",
-      result: "Gemini näidisvastus sisaldab andmetel põhinevat selgitust.",
-      close: "Võrdle selgitust lähteandmetega"
+      result: "Nüüd saad kõrvutada mudeli sõnastust nende arvudega, mille talle kaasa andsid.",
+      close: "Selgituse ja lähteandmete juurde"
     }
   };
 
@@ -585,7 +585,7 @@
     els.dialogServiceName.textContent = config.service;
     els.dialogServiceAction.textContent = config.serviceAction;
     els.flowDialogClose.disabled = true;
-    els.flowDialogClose.querySelector("span").textContent = "Päring on töötlemisel";
+    els.flowDialogClose.querySelector("span").textContent = "Vastus on veel teel";
     if (!els.flowDialog.open) els.flowDialog.showModal();
   }
 
@@ -607,7 +607,7 @@
       sending: `R saadab ${config.method}-päringu`,
       processing: config.processing,
       returning: "API saadab JSON-vastuse R-ile",
-      arrived: "R sai vastuse"
+      arrived: "Vastus on kohal"
     });
     els.flowMap.classList.remove("sending");
     els.flowApi.classList.add("active");
@@ -626,7 +626,7 @@
     if (running || step !== currentStep || step !== completed + 1) return;
     if ((step === 2 || step === 3) && selectedPeriods().length === 0) {
       els.selectionFeedback.className = "selection-feedback error";
-      els.selectionFeedback.textContent = "Vali vähemalt üks vaatlusperiood.";
+      els.selectionFeedback.textContent = "Vaatlusperiood on veel valimata. Päringu jaoks piisab ka ühest kvartalist.";
       return;
     }
     const button = $(`[data-run="${step}"]`);
@@ -646,35 +646,35 @@
     if (step === 3) {
       selectedData = captureSelectedData();
       els.selectionFields.disabled = true;
-      els.selectionFeedback.textContent = "Uue andmevaliku saab teha praktikumi uuesti alustades.";
+      els.selectionFeedback.textContent = "Kui tahad proovida teist andmevalikut, saad praktikumi uuesti alustada.";
     }
     button.disabled = true;
     const config = dialogConfigs[step];
     els.statusChip.className = "status-chip running";
-    els.statusText.textContent = "Päring on töötlemisel";
+    els.statusText.textContent = "Vastus on veel teel";
     await animateFlow(config);
     els.statusChip.className = "status-chip success";
-    els.statusText.textContent = "Vastus saabus";
+    els.statusText.textContent = "Vastus on kohal";
     els.consoleBadge.textContent = "200 OK";
     els.consoleBadge.className = "success";
 
     if (step === 1) {
       els.terminalTitle.textContent = "metaandmed.json";
       els.consoleOutput.textContent = metadataSample;
-      setResponseContext("GET-VASTUSE VÄLJAVÕTE", "Väli values loetleb tabeli valikukoodid, mida kasutatakse POST-päringus.", "metadata");
+      setResponseContext("GET-VASTUSE VÄLJAVÕTE", "Siit leiad väljal values koodid, millega saad järgmises päringus oma andmevaliku kirja panna.", "metadata");
       showResponsePanel("consolePanel");
     }
     if (step === 3) {
       renderSelectedData(selectedData);
       renderModelInput(selectedData);
-      setResponseContext("STATISTIKAAMETI POST-VASTUS", "Välja value arvud on perioodikoodidega samas järjekorras.", "data");
+      setResponseContext("STATISTIKAAMETI POST-VASTUS", "Otsid arvu juurde õiget kvartalit? Välja value esimene arv käib esimese perioodikoodi kohta, teine teise kohta ja nii edasi.", "data");
       showResponsePanel("jsonPanel");
       els.modelGuide.hidden = false;
     }
     if (step === 4) {
       els.terminalTitle.textContent = "gemini-vastus.json";
       els.consoleOutput.textContent = JSON.stringify(modelResponse(selectedData), null, 2);
-      setResponseContext("GEMINI POST-VASTUS", "Väljal steps on mudeli vastus. Tekst on väljal content.", "data");
+      setResponseContext("GEMINI POST-VASTUS", "Kui tahad sama teksti JSON-ist üles leida, tasub vaadata loendit steps. Mudeli selgitus on seal väljal content.", "data");
       showResponsePanel("consolePanel");
       setPracticeLocked(false);
     }
@@ -726,10 +726,10 @@
     feedback.hidden = positionsCorrect !== 5;
     feedback.className = `sequence-feedback ${solved ? "complete" : "choices"}`;
     feedback.querySelector("span").textContent = solved ? "✓" : "2";
-    feedback.querySelector("b").textContent = solved ? "Töövoog on valmis" : "Järjestus on õige";
+    feedback.querySelector("b").textContent = solved ? "Said töövoo kokku" : "Sammude järjekord klapib";
     feedback.querySelector("p").textContent = solved
-      ? "Kasutajale kuvatakse tõlgendus koos lähteandmetega, et ta saaks väiteid kontrollida."
-      : "Lõpetamiseks tuleb valida iga sammu juurde sobiv tegevus.";
+      ? "Sinu töövoos on selgitus ja algsed arvud kõrvuti. Nii saad mudeli väiteid kontrollida."
+      : "Nüüd saad iga sammu juures läbi mõelda, mis seal toimub.";
     syncHeight();
   }
 
@@ -910,30 +910,30 @@
     if (!hasChoices) return;
     const { aiRoleInput, formatInput, sensitivityInput, modelInput, controlInput, fallbackInput } = values;
     $("#clarityFeedback").textContent = aiRoleInput && formatInput
-      ? "Kavandis on mudelil üks ülesanne ja vastuseks määratud vorming. Töökindlust saab hinnata näidisvastustega."
-      : "Vastuse hindamiseks peab olema teada mudeli ülesanne ja oodatav vorming.";
+      ? "Sinu kavandis on mudelil selge ülesanne ja vastusel kindel vorming. Kui tahad näha, kas need toimivad koos, saad proovida paari näidisvastusega."
+      : "Mida peaks mudel tegema ja millisel kujul vastama? Kui need on paigas, on sul lihtsam vastust hinnata.";
 
     const privacyNotes = {
-      public: "Allikas on avalik. Enne päringut tasub kontrollida, milliseid välju mudel ülesande täitmiseks vajab.",
+      public: "Sinu allikas on avalik. Milliseid välju mudel tegelikult vajab, et sinu ülesandega hakkama saada?",
       internal: ["gemini", "openai", "anthropic"].includes(modelInput)
-        ? "Asutusesiseste andmete saatmine pilvteenusesse eeldab teenuse tingimuste ja ligipääsude kontrolli."
-        : "Asutusesiseste andmete puhul tuleb kontrollida, kellel on ligipääs sisendile ja vastusele.",
-      personal: "Enne isikuandmete saatmist tuleb kontrollida töötlemise alust ja piirduda ülesandeks vajalike andmetega.",
-      sensitive: "Tundlike andmete puhul vajavad enne saatmist eraldi hindamist töötlemise alus, andmete vajalikkus ja turvameetmed."
+        ? "Kui kavandad asutusesiseste andmete saatmist pilvteenusesse, tasub uurida teenuse tingimusi ja seda, kellel oleks andmetele ligipääs."
+        : "Sinu sisend on asutusesisene. Kes saaks sinu kavandis näha sisendit ja kes mudeli vastust?",
+      personal: "Kui sinu sisendis on isikuandmeid, aitab enne saatmist läbi mõelda, mis alusel neid töötled ja milliseid andmeid ülesandeks päriselt vajad.",
+      sensitive: "Tundlike andmete puhul on oluline enne saatmist välja selgitada, mis alusel neid töötled, millised andmed on vajalikud ja kuidas neid kaitsed."
     };
-    $("#privacyFeedback").textContent = privacyNotes[sensitivityInput] || "Andmete töötlemise tingimused sõltuvad sellest, millist teavet sisend sisaldab.";
+    $("#privacyFeedback").textContent = privacyNotes[sensitivityInput] || "Millist teavet sinu sisend sisaldab? Sellest saad lähtuda, kui mõtled andmete kaitsele.";
 
     const controlNotes = {
-      approve: "Inimene otsustab enne kasutamist, kas tulemus sobib. Kavas võiks olla kirjas, mille põhjal ta otsustab.",
-      facts: "Inimene võrdleb mudeli väiteid algallikaga.",
-      exceptions: "Erandjuhtumid jõuavad inimeseni siis, kui töövoos on selge reegel nende tuvastamiseks.",
-      sample: "Juhuvalim aitab märgata korduvaid vigu. Üksiku vastuse kontroll sõltub sellest, kas see satub valimisse.",
-      owner: "Tulemust kontrollib valdkonna eest vastutav inimene."
+      approve: "Sinu kavandis kinnitab inimene tulemuse enne kasutamist. Mis aitaks tal otsustada, kas see sobib?",
+      facts: "Sinu kavandis saab inimene minna algallika juurde tagasi ja vaadata, kas see kinnitab mudeli väiteid.",
+      exceptions: "Millise tunnuse järgi saab sinu töövoog aru, et juhtum vajab inimese pilku?",
+      sample: "Juhuvalim aitab sul märgata korduvaid vigu. Konkreetse vastuseni jõuab kontroll siis, kui see satub valimisse.",
+      owner: "Sinu kavandis vaatab tulemuse üle valdkonna eest vastutav inimene. Mis allikat ta selleks kasutaks?"
     };
-    $("#controlFeedback").textContent = controlNotes[controlInput] || "Kontrolli valik määrab, millal ja mille põhjal inimene tulemust hindab.";
+    $("#controlFeedback").textContent = controlNotes[controlInput] || "Millal oleks inimese pilgust sinu töövoos kõige rohkem abi?";
     $("#fallbackFeedback").textContent = fallbackInput
-      ? "Valitud tegevuse sobivust saab proovida alloleva tõrkeolukorraga."
-      : "Tõrke korral peab olema teada, mis saab pooleli jäänud tööst.";
+      ? "Saad oma varuplaani proovile panna mõne alloleva tõrkeolukorraga."
+      : "Mis saaks sinu kavandis tööst, mis tõrke tõttu pooleli jääb?";
   }
 
   function renderStressTest(values) {
@@ -948,31 +948,31 @@
     if (scenario === "rate-limit") {
       const ready = ["retry", "queue", "cache"].includes(values.fallbackInput);
       state = ready ? "good" : "warn";
-      title = ready ? "Päringulimiidi arvestamine" : "Päringulimiit vajab varuplaani";
-      text = ready ? "Valitud tõrkeplaan väldib päringu lõputut kordamist ja säilitab töövoo kontrolli." : "429 vastus vajab piiratud korduskatseid, järjekorda või viimast kontrollitud tulemust.";
+      title = ready ? "Sinu plaan arvestab päringulimiidiga" : "Mis saab päringust pärast vastust 429?";
+      text = ready ? "Sinu varuplaan annab võimaluse päringuga hiljem jätkata või kasutada vahepeal kontrollitud tulemust." : "Siin võiks aidata piiratud arv korduskatseid, ootejärjekord või viimase kontrollitud tulemuse näitamine.";
     } else if (scenario === "invalid-output") {
       const structured = values.formatInput === "schema";
       const reviewed = ["approve", "facts", "owner", "exceptions"].includes(values.controlInput);
       state = structured && reviewed ? "good" : "warn";
-      title = state === "good" ? "Vormingut saab kontrollida enne kasutamist" : "Vastus võib märkamatult edasi liikuda";
-      text = state === "good" ? "JSON-skeemi järgi saab tuvastada vormivea. Inimene saab üle vaadata vastuse sisu." : "Kasuta struktureeritud skeemi ning määra, kes vigase või puuduliku vastuse üle vaatab.";
+      title = state === "good" ? "Sinu kavandis on kaks kontrollikohta" : "Kus vormiviga nähtavale tuleks?";
+      text = state === "good" ? "JSON-skeem aitab vormivea üles leida. Sinu valitud kontroll annab ka inimesele võimaluse sisu hinnata." : "JSON-skeem aitaks vormiviga märgata. Kes saaks sinu töövoos vigase või puuduliku vastuse üle vaadata?";
     } else if (scenario === "personal-data") {
       const declared = ["personal", "sensitive"].includes(values.sensitivityInput);
       state = "warn";
-      title = "Peata saatmine ja hinda andmekaitset";
+      title = "Siin on enne saatmist vaja pausi";
       text = declared
-        ? "Risk on kavandis märgitud, kuid teenuse valik üksi ei anna saatmiseks luba. Kontrolli õiguslikku alust, minimeerimist, lepingut ja turvameetmeid."
-        : "Ootamatu isikuinfo ei tohi mudelile edasi liikuda. Lisa tuvastus ja peatamine ning hinda andmete vajalikkust ja lubatud töötlemist.";
+        ? "Oled isikuandmete võimalusega arvestanud. Enne saatmist on veel vaja vaadata, mis alusel neid töötled, milliseid andmeid päriselt vajad ning kuidas on paigas leping ja turvameetmed."
+        : "Sinu töövoos oleks siin abi sammust, mis tunneb isikuandmed ära ja peatab päringu. Siis saad rahulikult hinnata, kas neid andmeid on vaja ja mis alusel neid võiks töödelda.";
     } else if (scenario === "model-outage") {
       const ready = ["manual", "queue", "cache"].includes(values.fallbackInput);
       state = ready ? "good" : "warn";
-      title = ready ? "Töö saab kontrollitult jätkuda" : "Töövoog jääb seisma";
-      text = ready ? "Valitud varuplaan säilitab töö, kuni mudeliteenus taastub." : "Pelgalt veateavitus või korduskatse ei pruugi piisata. Määra käsitsi töö, järjekord või kontrollitud vahetulemus.";
+      title = ready ? "Sul on võimalus tööga edasi minna" : "Mis saab pooleli jäänud tööst?";
+      text = ready ? "Sinu varuplaan jätab võimaluse oodata teenuse taastumist või ajutiselt teist viisi kasutada." : "Kui teenus jääb kauemaks kättesaamatuks, võiks abi olla käsitsi lahendamisest, ootejärjekorrast või viimasest kontrollitud tulemusest.";
     } else if (scenario === "low-confidence") {
       const reviewed = ["approve", "facts", "exceptions", "owner"].includes(values.controlInput);
       state = reviewed ? "good" : "warn";
-      title = reviewed ? "Inimene saab väite üle vaadata" : "Kontrollimata väide võib edasi liikuda";
-      text = reviewed ? "Valitud kontroll sobib ebakindlate juhtumite peatamiseks või ülevaatamiseks." : "Kavas on vaja kirjeldada, kuidas tuvastada allikata väide ja suunata see enne kasutamist inimesele.";
+      title = reviewed ? "Väide saab minna inimesele kontrolliks" : "Kuidas saaks kahtlane väide kontrolli?";
+      text = reviewed ? "Sinu valitud kontroll aitab sellise vastuse kinni püüda või üle vaadata enne kasutamist." : "Millise tunnuse järgi saaks sinu töövoog allikata väite ära tunda ja inimesele ülevaatamiseks saata?";
     }
 
     result.className = `stress-result ${state}`;
@@ -1020,7 +1020,7 @@
     els.terminalTitle.textContent = "vastus.json";
     els.consoleBadge.textContent = "—";
     els.consoleBadge.className = "neutral";
-    setResponseContext("API VASTUS", "Vastus kuvatakse JSON-vormingus.");
+    setResponseContext("API VASTUS", "Siia ilmub päringu vastus JSON-vormingus.");
     els.statusChip.className = "status-chip neutral";
     els.statusText.textContent = "Päringut pole veel saadetud";
     els.stageCard.classList.add("awaiting-response");

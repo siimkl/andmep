@@ -14,23 +14,23 @@
   <main class="shell" id="app">
     <header class="hero">
       <div class="hero-copy">
-        <div class="eyebrow api-eyebrow"><span class="pulse-dot" aria-hidden="true"></span><a class="api-home-link" href="../" aria-label="Mine Andmepädevuse avalehele">ANDMEPÄDEVUS</a> <span aria-hidden="true">·</span><label class="api-version-switch"><span class="sr-only">Vali praktikum</span><select class="api-version-select" aria-label="Vali praktikum"><option value="../api1/">API 1</option><option value="../api2/" selected>API 2</option><option value="../api3/">API 3</option><option value="../kraapimine/">Veebikraapimine</option><option value="../ai-andmetoo/">Märgendamine</option></select></label></div>
+        <div class="eyebrow api-eyebrow"><span class="pulse-dot" aria-hidden="true"></span><a class="api-home-link" href="../" aria-label="Andmepädevuse avaleht">ANDMEPÄDEVUS</a> <span aria-hidden="true">·</span><label class="api-version-switch"><span class="sr-only">Praktikum</span><select class="api-version-select" aria-label="Praktikum"><option value="../api1/">API 1</option><option value="../api2/" selected>API 2</option><option value="../api3/">API 3</option><option value="../kraapimine/">Veebikraapimine</option><option value="../ai-andmetoo/">Märgendamine</option></select></label></div>
         <h1 class="hero-title" aria-label="API-andmete töötlemine R-is">API-andmete töötlemine R-is</h1>
-        <p class="hero-description">Praktikumi eesmärk on mõista, kuidas seostada Statistikaameti API vastuses olevad arvud nende vaatlusperioodidega ning arvutada muutust R-is. Brauser kuvab API näidisvastused. Näite R-koodi saab käivitada näiteks RStudios.</p>
+        <p class="hero-description">Kui saad API-st kolm palgaarvu, kuidas tead, millise kvartali kohta iga arv käib? Siin saad teha Statistikaameti vastusest R-is tabeli ja vaadata, kui palju palk periooditi muutus.</p>
       </div>
       <div class="hero-side">
         <div class="mission-label">PÕHIÜLESANDE EDENEMINE</div>
         <div class="progress-value"><strong id="progressValue">0%</strong><span id="progressText">1. Tabeli kirjeldus</span></div>
         <div class="progress-track" aria-hidden="true"><span id="progressBar"></span></div>
         <div class="progress-meta"><span><b id="completedCount">0</b> / 4 sammu</span><span>≈ 20 min</span></div>
-        <button class="ghost-button" id="resetButton" type="button">Alusta uuesti</button>
+        <button class="ghost-button" id="resetButton" type="button">Alustan uuesti</button>
       </div>
     </header>
 
     <section class="briefing-card" aria-labelledby="task-title">
-      <h2 id="task-title">Praktikumi ülesanne</h2>
-      <p><strong>Kui suur oli kõigi tegevusalade keskmine brutokuupalk 2024., 2025. ja 2026. aasta II kvartalis ning kui palju see aastati muutus?</strong> Ülesande lähteandmed pärinevad Statistikaameti tabelist PA111. R-i andmetabelis võrreldakse iga väärtust eelmise valitud perioodi väärtusega.</p>
-      <p class="briefing-context">Kolm arvu leiaks ühekordse ülesande puhul hõlpsasti Statistikaameti veebitabelist. Väike näide aitab jälgida, kuidas API vastusest R-i tabel koostatakse. Sama töövoogu saab kasutada ka suuremate või korduvate päringute korral.</p>
+      <h2 id="task-title">Mida siin harjutad?</h2>
+      <p><strong>Kui suur oli kõigi tegevusalade keskmine brutokuupalk 2024., 2025. ja 2026. aasta II kvartalis ning kui palju see aastati muutus?</strong> Alustad Statistikaameti tabeli PA111 kirjeldusest, küsid vajalikud arvud ja seod need R-is õigete kvartalitega.</p>
+      <p class="briefing-context">Kolm arvu leiaksid ka veebitabelist. API ja R on eriti käepärased siis, kui tahad sama tööd hiljem uute andmetega korrata. Siin saad selle väikese näitega läbi proovida.</p>
     </section>
 
     <nav class="stepper" aria-label="Põhiülesande sammud">
@@ -52,7 +52,7 @@
 
         <div class="response-context neutral" id="responseContext" aria-live="polite" tabindex="-1">
           <span id="responseContextLabel">API VASTUS</span>
-          <p id="responseContextText">Vastus kuvatakse JSON-vormingus.</p>
+          <p id="responseContextText">Siia ilmub päringu vastus JSON-vormingus.</p>
         </div>
 
         <div class="terminal" aria-label="API vastus">
@@ -64,7 +64,7 @@
 
         <section class="r-result" id="rResult" aria-labelledby="r-result-title" hidden>
           <h3 id="r-result-title">Andmetabel ja muutuse arvutamine R-is</h3>
-          <p>API vastuses on perioodikoodid ja arvud eraldi. R-i andmetabelis saab iga arv oma perioodikoodi ning funktsioon <code>diff()</code> arvutab vahe eelmise valitud perioodiga.</p>
+          <p>Nüüd näed perioode ja arve kõrvuti. Veerus „Muutus“ näed, kui palju erineb iga arv eelmisest sinu valitud perioodi arvust. R-is teeb selle arvutuse <code>diff()</code>.</p>
           <p id="rDataSource"></p>
           <table class="r-result-table">
             <caption id="rTableCaption"></caption>
@@ -74,7 +74,7 @@
           <p class="r-comparison" id="rComparison"></p>
           <details class="json-preview r-example">
             <summary>R-kood tabeli koostamiseks</summary>
-            <p>Näite koodis on perioodikoodid ja väärtused juba JSON-vastusest üle kantud. Esimese rea muutus on <code>NA</code>, sest sellele reale ei eelne teist valitud perioodi.</p>
+            <p>Kui tahad arvutust RStudios ise proovida, saad kasutada seda koodi. Perioodikoodid ja arvud on sinna juba JSON-vastusest üle kantud. Esimese rea <code>NA</code> tähendab, et sellel real pole veel eelmist valitud perioodi, millega võrrelda.</p>
             <pre class="r-code" tabindex="0" aria-label="R-koodi näide"><code id="rExampleCode"></code></pre>
           </details>
         </section>
@@ -87,7 +87,7 @@
         </div>
 
         <section class="control-section" id="metadataSection">
-          <div class="control-title"><span>01</span><div><h3>Tabeli kirjeldus</h3><p>GET-päringuga saadakse metaandmed ehk tabeli PA111 muutujad ja nende lubatud valikud.</p></div></div>
+          <div class="control-title"><span>01</span><div><h3>Tabeli kirjeldus</h3><p>Kõigepealt saad GET-päringuga teada, milliseid näitajaid, tegevusalasid ja perioode tabelist PA111 küsida.</p></div></div>
           <div class="request-line"><b>GET</b><code>/api/v1/et/stat/PA111</code></div>
           <details class="json-preview full-request-preview" open>
             <summary>GET-päringu täielik kuju</summary>
@@ -98,18 +98,18 @@ Accept: application/json</pre>
             </div>
             <div class="request-part request-part-explanation">
               <span class="request-part-label">SELGITUS</span>
-              <p class="full-request-note">Esimesel real on meetod <b>GET</b> ja tabeli aadress. Päis <b>Accept</b> küsib vastust JSON-vormingus.</p>
+              <p class="full-request-note">Esimesel real näed <b>GET</b>-meetodit ja tabeli aadressi. Päisega <b>Accept</b> annad teada, et ootad JSON-vastust.</p>
             </div>
           </details>
           <div class="next-action-guide contextual">
-            <button class="primary-button" id="getMetadata" type="button"><span>Saada GET-päring</span></button>
+            <button class="primary-button" id="getMetadata" type="button"><span>Saadan GET-päringu</span></button>
           </div>
         </section>
 
         <section class="control-section locked" id="selectionSection">
-          <div class="control-title"><span>02</span><div><h3>Andmevalik</h3><p>Kui näitajat, tegevusala või perioode muudetakse, uuenevad allolevas päringukehas vastavad koodid.</p></div></div>
+          <div class="control-title"><span>02</span><div><h3>Andmevalik</h3><p>Põhiülesande valik on siin juba ees. Kui proovid teist näitajat, tegevusala või kvartalit, näed kohe, kuidas koodid allolevas päringus muutuvad.</p></div></div>
           <fieldset id="selectionFields" disabled>
-            <p class="selection-source-note"><b>Metaandmetest leitud:</b> 12 näitajat · 20 tegevusala · 22 vaatlusperioodi</p>
+            <p class="selection-source-note"><b>Mille vahel saad valida?</b> 12 näitajat · 20 tegevusala · 22 vaatlusperioodi</p>
             <label class="select-label" for="indicatorSelect"><span>Näitaja</span><select id="indicatorSelect"><option value="GR_W_AVG">Keskmine brutokuupalk · GR_W_AVG</option><option value="NR_EMPL">Töötajate arv · NR_EMPL</option></select></label>
             <label class="select-label" for="activitySelect"><span>Tegevusala</span><select id="activitySelect"><option value="TOTAL">Kõik tegevusalad · TOTAL</option><option value="P">Haridus · P</option><option value="F">Ehitus · F</option></select></label>
             <div class="period-group"><span>Vaatlusperiood</span><div class="check-pills" id="periodOptions">
@@ -122,7 +122,7 @@ Accept: application/json</pre>
         </section>
 
         <section class="control-section locked" id="sendSection">
-          <div class="control-title"><span>03</span><div><h3>Andmepäring</h3><p>POST-päringuga küsitakse valitud andmed Statistikaameti tabelist PA111.</p></div></div>
+          <div class="control-title"><span>03</span><div><h3>Andmepäring</h3><p>Kui valik sobib sinu küsimusega, saad POST-päringuga küsida tabelist PA111 just neid arve.</p></div></div>
           <fieldset id="sendFields" disabled>
             <details class="json-preview full-request-preview" open>
               <summary>POST-päringu täielik kuju</summary>
@@ -132,11 +132,11 @@ Accept: application/json</pre>
               </div>
               <div class="request-part request-part-explanation">
                 <span class="request-part-label">SELGITUS</span>
-                <p class="full-request-note">Esimesel real on meetod ja aadress, seejärel päised. Tühja rea järel algab JSON-vormingus päringu keha.</p>
+                <p class="full-request-note">Kui tahad näha, kuhu sinu valikud päringus lähevad, leiad nende koodid tühja rea järel olevast JSON-ist. Selle kohal näed meetodit, aadressi ja päiseid.</p>
               </div>
             </details>
             <div class="next-action-guide contextual">
-              <button class="primary-button orange" id="sendRequest" type="button"><span>Saada andmepäring (POST)</span></button>
+              <button class="primary-button orange" id="sendRequest" type="button"><span>Saadan andmepäringu (POST)</span></button>
             </div>
           </fieldset>
           <div class="feedback" id="requestFeedback" role="status" hidden></div>
@@ -149,7 +149,7 @@ Accept: application/json</pre>
         <div class="flow-dialog-head">
           <div>
             <h2 id="flowDialogTitle">Päringu liikumine</h2>
-            <p>R saadab päringu Statistikaameti API-le. API koostab vastuse tabeli PA111 põhjal ja saadab selle R-ile tagasi.</p>
+            <p>Siin näed, kuidas päring liigub R-ist Statistikaameti API-le. Tagasiteel jõuab tabeli PA111 põhjal koostatud JSON-vastus R-i.</p>
           </div>
           <div class="flow-status" role="status" aria-live="polite">
             <span>PÄRINGU OLEK</span>
@@ -175,7 +175,7 @@ Accept: application/json</pre>
 
         <div class="flow-dialog-footer">
           <p id="flowDialogResult"></p>
-          <button class="primary-button" id="flowDialogClose" type="button" disabled><span>Päring on töötlemisel</span></button>
+          <button class="primary-button" id="flowDialogClose" type="button" disabled><span>Vastus on veel teel</span></button>
         </div>
       </div>
     </dialog>
@@ -184,27 +184,27 @@ Accept: application/json</pre>
       <div class="validation-intro">
         <span class="section-kicker">SAMM 4</span>
         <h2>Vastuse sisuline kontroll</h2>
-        <p>Olekukood 200 OK kinnitab päringu tehnilist õnnestumist. Enne palgamuutuse tõlgendamist tuleb kindlaks teha, kas saadud read vastavad uurimisküsimusele. Iga tehtud kontrolli saab märkida vastavasse ruutu.</p>
+        <p>Päring õnnestus. Kas said ka need andmed, mida oma küsimusele vastamiseks vajad? Kui oled mõne alloleva asja üle vaadanud, saad selle juurde linnukese panna.</p>
         <a class="validation-source" href="https://andmed.stat.ee/et/stat/majandus__palk-ja-toojeukulu__palk__luhiajastatistika/PA111" target="_blank" rel="noopener noreferrer">
           <span>PA111</span>
-          <span><b>Statistikaameti ametlik tabel</b><small>Veebitabelis saab kontrollida näitaja nimetust, ühikut ja andmete uuendamise aega.</small></span>
+          <span><b>Statistikaameti ametlik tabel</b><small>Siit leiad näitaja nimetuse, ühiku ja andmete viimase uuendamise aja.</small></span>
         </a>
         <div class="validation-score"><span id="checkScore">0/4</span><small>kontrollitud</small></div>
       </div>
       <fieldset id="validationFields" disabled>
-        <label class="check-card"><input type="checkbox"><span class="checkmark">✓</span><span><b>Sisu</b><small>Kas näitaja, tegevusala ja perioodid on õiged?</small></span></label>
-        <label class="check-card"><input type="checkbox"><span class="checkmark">✓</span><span><b>Tähendus</b><small>Kas mõistad ühikut, definitsiooni ja puuduvaid väärtusi?</small></span></label>
-        <label class="check-card"><input type="checkbox"><span class="checkmark">✓</span><span><b>Ajakohasus</b><small>Kas tead, millal andmeid uuendati?</small></span></label>
-        <label class="check-card"><input type="checkbox"><span class="checkmark">✓</span><span><b>Kasutustingimused</b><small>Kas kasutamine ja päringu maht on lubatud?</small></span></label>
+        <label class="check-card"><input type="checkbox"><span class="checkmark">✓</span><span><b>Sisu</b><small>Kas vastuses on see näitaja, tegevusala ja need kvartalid, mida küsisid?</small></span></label>
+        <label class="check-card"><input type="checkbox"><span class="checkmark">✓</span><span><b>Tähendus</b><small>Mida arv mõõdab, mis ühikus see on ja kuidas oleks tähistatud puuduv väärtus?</small></span></label>
+        <label class="check-card"><input type="checkbox"><span class="checkmark">✓</span><span><b>Ajakohasus</b><small>Millal andmeid viimati uuendati?</small></span></label>
+        <label class="check-card"><input type="checkbox"><span class="checkmark">✓</span><span><b>Kasutustingimused</b><small>Kas andmete kasutusviis ja päringu maht sobivad allika tingimustega?</small></span></label>
       </fieldset>
-      <div class="takeaway" id="takeaway" hidden><span aria-hidden="true">✓</span><p>Vastuse kontroll on lõpetatud. Allpool on viis lühiharjutust.</p></div>
+      <div class="takeaway" id="takeaway" hidden><span aria-hidden="true">✓</span><p>Oled vastuse üle vaadanud. Kui tahad sama mõttekäiku teistes olukordades proovida, leiad alt viis lühiharjutust.</p></div>
     </section>
 
     <section class="practice-suite locked" aria-labelledby="practiceTitle" aria-disabled="true" inert>
       <header class="practice-suite-head">
         <h2 id="practiceTitle">Viis lühiharjutust</h2>
         <div class="practice-intro">
-          <p>Iga harjutuse lõpetamisel avaneb järgmine. Vale vastuse korral kuvatakse vihje ja küsimusele saab uuesti vastata.</p>
+          <p>Saad liikuda ühest harjutusest järgmisse omas tempos. Kui mõni vastus kohe ei klapi, aitab vihje uuesti proovida.</p>
           <div class="practice-summary" aria-live="polite"><strong id="practiceCompleted">0 / 5</strong><span>harjutust tehtud</span></div>
         </div>
       </header>
@@ -223,14 +223,14 @@ Accept: application/json</pre>
             <div class="test-score"><span id="workflowRound">0 / 6</span></div>
           </div>
           <div class="test-progress-line test-progress" aria-hidden="true"><i id="workflowBar"></i></div>
-          <div class="test-question question-tone-0"><span class="question-label">SAMM <b id="workflowQuestionNumber">1 / 6</b></span><p id="workflowPrompt">Millises järjekorras saab <code>pxweb</code>-iga koostada API-päringu ja teisendada vastuse tabeliks?</p></div>
+          <div class="test-question question-tone-0"><span class="question-label">SAMM <b id="workflowQuestionNumber">1 / 6</b></span><p id="workflowPrompt">Mis järjekorras kasutaksid neid <code>pxweb</code>-i samme, et jõuda API aadressist R-i andmetabelini?</p></div>
           <div class="workflow-board" id="workflowOptions" aria-label="R-i töövoo sammud">
-            <button type="button" data-step="3"><span>?</span><code>valik &lt;- list(...)</code><small>Määra soovitud andmed</small></button>
-            <button type="button" data-step="5"><span>?</span><code>palgad &lt;- as.data.frame(vastus)</code><small>Muuda vastus tabeliks</small></button>
-            <button type="button" data-step="1"><span>?</span><code>url &lt;- ".../PA111"</code><small>Salvesta API aadress</small></button>
-            <button type="button" data-step="0"><span>?</span><code>library(pxweb)</code><small>Laadi R-i pakett</small></button>
-            <button type="button" data-step="4"><span>?</span><code>vastus &lt;- pxweb_get(url, query = valik)</code><small>Küsi statistilised andmed</small></button>
-            <button type="button" data-step="2"><span>?</span><code>metaandmed &lt;- pxweb_get(url)</code><small>Uuri võimalikke valikuid</small></button>
+            <button type="button" data-step="3"><span>?</span><code>valik &lt;- list(...)</code><small>Andmevaliku koostamine</small></button>
+            <button type="button" data-step="5"><span>?</span><code>palgad &lt;- as.data.frame(vastus)</code><small>Vastusest andmetabel</small></button>
+            <button type="button" data-step="1"><span>?</span><code>url &lt;- ".../PA111"</code><small>API aadress muutujasse</small></button>
+            <button type="button" data-step="0"><span>?</span><code>library(pxweb)</code><small>R-i paketi laadimine</small></button>
+            <button type="button" data-step="4"><span>?</span><code>vastus &lt;- pxweb_get(url, query = valik)</code><small>Valitud andmete päring</small></button>
+            <button type="button" data-step="2"><span>?</span><code>metaandmed &lt;- pxweb_get(url)</code><small>Tabeli kirjelduse päring</small></button>
           </div>
           <div class="test-action-row"><div class="test-feedback" id="workflowFeedback" aria-live="polite"></div><button class="next-question" id="workflowNext" type="button" hidden>Järgmine harjutus</button></div>
         </section>
@@ -242,7 +242,7 @@ Accept: application/json</pre>
           </div>
           <div class="test-progress-line test-progress" aria-hidden="true"><i id="rcodeBar"></i></div>
           <div class="test-question question-tone-0"><span class="question-label">KÜSIMUS <b id="rcodeQuestionNumber">1 / 4</b></span><p id="rcodePrompt"></p></div>
-          <div class="quiz-support"><button class="hint-button" id="rcodeHint" type="button">Kuva vihje</button><p class="hint-panel" id="rcodeHintPanel" hidden></p></div>
+          <div class="quiz-support"><button class="hint-button" id="rcodeHint" type="button">Vihje</button><p class="hint-panel" id="rcodeHintPanel" hidden></p></div>
           <div class="test-options quiz-options" id="rcodeOptions"></div>
           <div class="test-action-row"><div class="test-feedback" id="rcodeFeedback" aria-live="polite"></div><button class="next-question" id="rcodeNext" type="button" hidden>Järgmine küsimus</button></div>
         </section>
@@ -253,10 +253,10 @@ Accept: application/json</pre>
             <div class="test-score"><span id="urlRound">1 / 4</span><b id="urlScore">0 õiget</b></div>
           </div>
           <div class="test-progress-line test-progress" aria-hidden="true"><i id="urlBar"></i></div>
-          <p>Näidispäring küsib Tallinna järgmise seitsme päeva kõrgeimaid õhutemperatuure. Tallinna ligikaudne asukoht on 59,44° põhjalaiust ja 24,75° idapikkust. URL-is kasutatakse kümnendpunkti.</p>
+          <p>Otsid Tallinna järgmise seitsme päeva kõrgeimaid õhutemperatuure. Allolevas aadressis tunned Tallinna ära koordinaatidest 59,44° põhjalaiust ja 24,75° idapikkust. Aadressis on komade asemel punktid.</p>
           <details class="practice-example"><summary>Open-Meteo näidispäring</summary><pre><code>https://api.open-meteo.com/v1/forecast?latitude=59.44&amp;longitude=24.75&amp;daily=temperature_2m_max&amp;forecast_days=7&amp;timezone=Europe%2FTallinn</code></pre></details>
           <div class="test-question question-tone-0"><span class="question-label">KÜSIMUS <b id="urlQuestionNumber">1 / 4</b></span><p id="urlPrompt"></p></div>
-          <div class="quiz-support"><button class="hint-button" id="urlHint" type="button">Kuva vihje</button><p class="hint-panel" id="urlHintPanel" hidden></p></div>
+          <div class="quiz-support"><button class="hint-button" id="urlHint" type="button">Vihje</button><p class="hint-panel" id="urlHintPanel" hidden></p></div>
           <div class="test-options quiz-options code-options" id="urlOptions"></div>
           <div class="test-action-row"><div class="test-feedback" id="urlFeedback" aria-live="polite"></div><button class="next-question" id="urlNext" type="button" hidden>Järgmine küsimus</button></div>
         </section>
@@ -267,9 +267,9 @@ Accept: application/json</pre>
             <div class="test-score"><span id="methodRound">1 / 5</span><b id="methodScore">0 õiget</b></div>
           </div>
           <div class="test-progress-line test-progress" aria-hidden="true"><i id="methodBar"></i></div>
-          <p>Milline andmete hankimise viis sobib kirjeldatud olukorras kõige paremini?</p>
+          <p>Kuidas sina igas olukorras andmed kätte saaksid?</p>
           <div class="test-question question-tone-0"><span class="question-label">OLUKORD <b id="methodQuestionNumber">1 / 5</b></span><p id="methodPrompt"></p></div>
-          <div class="quiz-support"><button class="hint-button" id="methodHint" type="button">Kuva vihje</button><p class="hint-panel" id="methodHintPanel" hidden></p></div>
+          <div class="quiz-support"><button class="hint-button" id="methodHint" type="button">Vihje</button><p class="hint-panel" id="methodHintPanel" hidden></p></div>
           <div class="test-options quiz-options" id="methodOptions"></div>
           <div class="test-action-row"><div class="test-feedback" id="methodFeedback" aria-live="polite"></div><button class="next-question" id="methodNext" type="button" hidden>Järgmine küsimus</button></div>
         </section>
@@ -281,7 +281,7 @@ Accept: application/json</pre>
           </div>
           <div class="test-progress-line test-progress" aria-hidden="true"><i id="detectiveBar"></i></div>
           <div class="test-question question-tone-0"><span class="question-label">KÜSIMUS <b id="detectiveQuestionNumber">1 / 6</b></span><p id="detectivePrompt"></p></div>
-          <div class="quiz-support"><button class="hint-button" id="detectiveHint" type="button">Kuva vihje</button><p class="hint-panel" id="detectiveHintPanel" hidden></p></div>
+          <div class="quiz-support"><button class="hint-button" id="detectiveHint" type="button">Vihje</button><p class="hint-panel" id="detectiveHintPanel" hidden></p></div>
           <div class="test-options quiz-options" id="detectiveOptions"></div>
           <div class="test-action-row"><div class="test-feedback" id="detectiveFeedback" aria-live="polite"></div><button class="next-question" id="detectiveNext" type="button" hidden>Järgmine küsimus</button></div>
         </section>
@@ -290,7 +290,7 @@ Accept: application/json</pre>
       <div class="practice-celebration" id="practiceCelebration" hidden>
         <span aria-hidden="true">✓</span>
         <div><h3>Kõik viis harjutust on tehtud</h3></div>
-        <button id="restartTests" type="button">Korda lühiharjutusi</button>
+        <button id="restartTests" type="button">Proovin harjutusi uuesti</button>
       </div>
     </section>
 
@@ -325,7 +325,7 @@ Accept: application/json</pre>
   </main>
   <script src="../api-nav.js"></script>
   <script src="../request-flow.js?v=1"></script>
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=9"></script>
   <script src="../response-layout.js?v=1"></script>
 </body>
 </html>

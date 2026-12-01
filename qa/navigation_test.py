@@ -171,7 +171,7 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
             evaluate("[...selectionFields.querySelectorAll('input:checked')].slice(1).forEach(input => input.click())")
             submit_api2_request()
             assert evaluate("""rTableRows.rows.length === 1
-              && rComparison.textContent.includes('vähemalt kaht perioodi')
+              && rComparison.textContent.includes('vähemalt kaks perioodi')
               && checkScore.textContent === '0/4'
               && document.querySelector('.practice-suite').inert
               && !validationFields.disabled""")
@@ -188,6 +188,10 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
               if (next) button.click();
               return true;
             }"""
+            evaluate("rcodeOptions.querySelector('[data-answer=\"0\"]').click()")
+            assert evaluate("""!rcodeHintPanel.hidden
+              && rcodeHintPanel.textContent.includes('kõik kolm koodi')
+              && rcodeNext.hidden""")
             assert evaluate(f"({complete_quiz})(['rcode', [1, 2, 0, 2], true])")
             assert evaluate("""!document.querySelector('[data-test=url]').hidden
                 && document.querySelector('.practice-example code').textContent.includes('forecast_days=7')""")
@@ -258,8 +262,9 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
               sensitivityInput.dispatchEvent(new Event('change', {bubbles: true}));
               stressInput.value='personal-data';
               stressInput.dispatchEvent(new Event('change', {bubbles: true}));""")
-            assert evaluate("""!plannerFeedback.hidden && privacyFeedback.textContent.includes('isikuandmete')
-              && !stressResult.hidden && stressResult.classList.contains('warn')""")
+            assert evaluate("""!plannerFeedback.hidden && privacyFeedback.textContent.includes('isikuandmeid')
+              && !stressResult.hidden && stressResult.classList.contains('warn')
+              && stressResult.textContent.includes('mis alusel neid töötled')""")
             evaluate("clearWorkflow.click()")
             assert evaluate("plannerFeedback.hidden && stressResult.hidden")
             evaluate("resetButton.click()")
@@ -444,7 +449,7 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
                 assert state["heading"] == "GET-päring Statistikaameti API-s"
                 assert evaluate("readingSection.hidden && quizSection.hidden")
             elif route == "api2":
-                assert evaluate("getMetadata.textContent.trim()") == "Saada GET-päring"
+                assert evaluate("getMetadata.textContent.trim()") == "Saadan GET-päringu"
                 evaluate("document.querySelector('#getMetadata').click()")
                 revealed = json.loads(evaluate("JSON.stringify({hidden:document.querySelector('.stage-card').hidden,pending:document.querySelector('.lab-grid').classList.contains('result-pending')})"))
                 assert revealed == {"hidden": False, "pending": False}, {route: revealed}
