@@ -772,12 +772,13 @@
       source: "https://openweathermap.org/api/forecast5"
     },
     {
-      context: "Zendesk on klienditoe süsteem, kuhu saabuvad klientide pöördumised. Rakendus küsib iga uue pöördumise jaoks Claude Messages API-lt vastuse mustandit. Claude tagastab JSON-vastuse, milles on mudeli tekst ja muu teave vastuse kohta.",
-      prompt: "Milline vastuse väli sisaldab mustandi tekstiplokki?",
-      options: ["id", "content", "usage", "stop_reason"],
+      context: "Zendesk on klienditoe süsteem. Kui klient küsib seal, kust oma pakki jälgida, palub rakendus Claude Messages API-l koostada vastuse mustandi. Allpool on lühendatud JSON-vastus.",
+      example: '{\n  "id": "msg_123",\n  "content": [\n    {"type": "text", "text": "Jälgimislingi leiad tellimuse kinnitusest."}\n  ],\n  "usage": {"input_tokens": 42, "output_tokens": 12},\n  "stop_reason": "end_turn"\n}',
+      prompt: "Millise välja alt leiab rakendus vastuse mustandi teksti?",
+      options: ["id – vastuse tunnus", "content – vastuse sisu", "usage – kasutatud tekstiühikute arv", "stop_reason – teksti lõpetamise põhjus"],
       correct: 1,
-      hint: "Vaata, milline väljanimi tähistab vastuse sisu.",
-      explanation: "Väljal content on mudeli väljund. Rakendus loeb sealt tekstiploki ja kuvab mustandi töötajale ülevaatamiseks.",
+      hint: "Leia näidisvastusest lause jälgimislingi kohta ja vaata, millise välja all see asub.",
+      explanation: "Väljal content on loend vastuse sisust. Siin sisaldab see üht tekstiplokki, mille väljal text on kliendile mõeldud vastuse mustand.",
       source: "https://platform.claude.com/docs/en/api/messages/create"
     },
     {

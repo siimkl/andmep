@@ -315,9 +315,13 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
               if (!apiQuizContext.textContent || !apiQuizPrompt.textContent.endsWith('?')
                   || apiQuizCount.textContent !== 'Küsimus ' + (index + 1) + ' / 10') return false;
               const hasExample = !apiQuizExample.hidden;
-              if (hasExample !== (index === 2)) return false;
-              if (hasExample && (JSON.parse(apiQuizExample.textContent).target_lang !== 'FI'
-                  || apiQuizExample.scrollWidth > apiQuizExample.clientWidth)) return false;
+              if (hasExample !== (index === 2 || index === 4)) return false;
+              if (hasExample) {
+                const example = JSON.parse(apiQuizExample.textContent);
+                if (apiQuizExample.scrollWidth > apiQuizExample.clientWidth) return false;
+                if (index === 2 && example.target_lang !== 'FI') return false;
+                if (index === 4 && !example.content[0].text.includes('Jälgimislingi')) return false;
+              }
               const answer = apiQuizOptions.children[correct];
               answer.click();
               if (!answer.classList.contains('correct') || apiQuizFeedbackText.textContent === ''
