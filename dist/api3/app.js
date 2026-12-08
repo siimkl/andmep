@@ -735,84 +735,94 @@
 
   const quizQuestions = [
     {
-      context: "Bussiliini väljumisajad muutuvad. Reisirakendusel on ligipääs sõiduplaani API-le ja keelemudeli API-le.",
-      prompt: "Kumb API annab väljumisajad ja kumb aitab teavituse kirjutada?",
-      options: ["Keelemudel pakub väljumisajad ja sõiduplaani API kirjutab teavituse.", "Keelemudel leiab ajad eelmise teavituse põhjal ja kirjutab uue.", "Sõiduplaani API annab kehtivad ajad ja keelemudel sõnastab teavituse.", "Sõiduplaani API annab ainult liininumbri ja mudel tuletab selle järgi ajad."],
+      context: "Londoni reisikorraldaja jälgib tööpäeva jooksul kümneid ühistranspordiliine. Kui mitmel liinil on korraga häireid, vajab töötaja nende kohta üht värsket kokkuvõtet. Rakendusel on ligipääs TfL-i ja OpenAI Responses API-le.",
+      prompt: "Kuidas saab rakendus kokkuvõtte koostamisel neid kahte API-t kasutada?",
+      options: ["Keelemudel tuletab liinide häired varasematest kokkuvõtetest.", "Rakendus saadab mudelile liininumbrid ja palub tal praegused häired ise oletada.", "Rakendus loeb kehtivad häireteated TfL-i API-st ja palub mudelil need kokku võtta.", "Rakendus annab mudelile sõiduplaani ja palub sellest praegused häired välja lugeda."],
       correct: 2,
-      hint: "Millises teenuses on kehtivad väljumisajad juba olemas?",
-      explanation: "Kehtivad ajad tulevad sõiduplaani API-st. Keelemudel saab nende põhjal kirjutada reisijale selge teavituse."
+      hint: "Millisest teenusest tuleb ajakohane info selle kohta, mis liinidel praegu toimub?",
+      explanation: "TfL-i API annab liinide oleku ja häirete kirjeldused. Mudel saab neist koostada mustandi, mida töötaja võrdleb algsete teadetega.",
+      source: "https://content.tfl.gov.uk/example-api-requests.pdf#page=2"
     },
     {
-      context: "Raamatukogu API tagastab jaanuari ja veebruari laenutuste arvu. Kuuaruandesse on vaja nende vahet ja üht lauset muutuse kohta.",
-      prompt: "Kuidas saad kontrollitava arvutuse ja lühikese selgituse?",
-      options: ["Rakendus arvutab vahe ja saadab tulemuse koos lähtearvudega mudelile.", "Mudel annab vahe, mille rakendus võtab kontrollimata aruandesse.", "Rakendus saadab mudelile ainult veebruari arvu ja palub selgitada muutust.", "Rakendus liidab kahe kuu laenutused ja palub mudelil kogusummat selgitada."],
+      context: "Arendustiim tahab igal esmaspäeval automaatset ülevaadet mitme projekti veateadetest. Rakendus küsib GitHubi otsingu API-st kahe viimase täisnädala jooksul suletud veateated. Aruandesse läheb nädalate vahe ja lühike lause muutuse kohta.",
+      prompt: "Kuidas saad aruandesse kontrollitava arvutuse ja selgituse?",
+      options: ["Rakendus loeb kummagi nädala kirjed kokku ning saadab mudelile mõlemad arvud ja arvutatud vahe.", "Rakendus võrdleb kirjete viimase muutmise kuupäevi ja kasutab neid sulgemiskuupäevadena.", "Rakendus saadab mudelile ainult viimase nädala arvu ja palub selgitada muutust.", "Rakendus liidab mõlema nädala veateated ja palub mudelil kogusummat kirjeldada."],
       correct: 0,
-      hint: "Vahe saab välja arvutada juba siis, kui mõlema kuu arvud on käes.",
-      explanation: "Rakendus saab kahe kuu arvud ise lahutada. Mudel sõnastab saadud tulemuse ja lauset saab algsete arvudega võrrelda."
+      hint: "Nädalate võrdlemiseks vajad kummagi nädala arvu eraldi.",
+      explanation: "GitHubis saab veateateid otsida sulgemiskuupäeva järgi. Kui rakendus arvutab kahe nädala vahe ise, on mudeli kirjutatud lauset lihtne kontrollida.",
+      source: "https://docs.github.com/en/search-github/searching-on-github/searching-issues-and-pull-requests#search-by-when-an-issue-or-pull-request-was-closed"
     },
     {
-      context: "Muuseum tahab POST-päringuga lasta keelemudelil tõlkida saaliteksti inglise keelde. Näidispäringu JSON-is on väljad model, input ja store.",
-      prompt: "Millisele väljale lähevad saalitekst ja tõlkejuhis?",
-      options: ["model", "input", "store", "usage"],
+      context: "E-poodi lisandub igal nädalal kümneid ingliskeelseid tootekirjeldusi. Uued ja muudetud kirjeldused tuleb tõlkida soome keelde ning salvestada vastava toote juurde. Rakendus saadab kirjeldused rühmadena DeepL-i tõlke API-le.",
+      prompt: "Kuhu paned ühe POST-päringu JSON-is kirjeldused ja sihtkeele?",
+      options: ["Kirjeldused väljale context ja soome keele koodi väljale source_lang.", "Kirjeldused loendisse text ja soome keele koodi väljale target_lang.", "Kirjeldused väljale target_lang ja soome keele koodi loendisse text.", "Kirjeldused loendisse text ja soome keele koodi väljale source_lang."],
       correct: 1,
-      hint: "Tõlke lähteks on tekst ja ülesanne, mille mudel peab saama.",
-      explanation: "Selles näites sisaldab input nii saaliteksti kui ka juhist see inglise keelde tõlkida."
+      hint: "Sihtkeel on keel, milles tõlge tagasi tuleb.",
+      explanation: "DeepL-i väljale text saab panna mitu tõlgitavat teksti. Väärtus FI väljal target_lang määrab tõlke tulemuse keeleks soome keele.",
+      source: "https://developers.deepl.com/api-reference/translate/request-translation"
     },
     {
-      context: "Spordiklubi rakendus loeb võistlustulemusi API-st. Rakenduse lähtekood on avalik ja päringuid teeb server.",
-      prompt: "Kus saad võtit hoida nii, et see jääb privaatseks ja server saab seda kasutada?",
-      options: ["Avaliku lähtekoodi kommentaaris.", "Koos avaliku näidisandmete failiga.", "Brauserisse saadetavas seadistusfailis.", "Serveri privaatses keskkonnamuutujas."],
+      context: "Haljastusfirma planeerib iga päev töid eri paikades. Server pärib OpenWeatheri API-st tööobjektide koordinaatide järgi prognoosid ja kuvab need ühes vaates. Päring vajab API-võtit. Ilmavaate lähtekood on avalik.",
+      prompt: "Kus saab võtit hoida nii, et see jääb privaatseks ja server saab seda kasutada?",
+      options: ["Avaliku lähtekoodi failis, kus on tööobjektide koordinaadid.", "Avalikult allalaaditavas näidisfailis.", "Koos prognoosiga brauserisse saadetavas seadistusfailis.", "Serveri privaatses keskkonnamuutujas."],
       correct: 3,
-      hint: "Päringu saadab server, seega piisab sellest, kui võti on serverile kättesaadav.",
-      explanation: "Server saab võtme lugeda privaatsest keskkonnamuutujast ja lisada selle API-päringule."
+      hint: "Päringu teeb server. Töögraafiku vaataja brauser vajab ainult prognoosi andmeid.",
+      explanation: "Server loeb võtme privaatsest keskkonnamuutujast ja lisab selle OpenWeatheri päringusse parameetrina appid.",
+      source: "https://openweathermap.org/api/forecast5"
     },
     {
-      context: "Kasutajatugi küsis mudelilt vastuse mustandit. Selle teenuse JSON-vastuses on väljad status, steps ja usage.",
-      prompt: "Kust leiad kliendile mõeldud vastuseteksti?",
-      options: ["Väljast status, mis näitab mudeli töö seisu.", "Väljal steps oleva model_output-sammu tekstiosast.", "Väljast usage, mis kirjeldab kasutatud tokeneid.", "Päringu väljast input, kuhu läks kliendi küsimus."],
+      context: "E-poe kasutajatugi saab Zendeskis päevas sadu korduvaid küsimusi. Uue pöördumise saabudes küsib rakendus Claude Messages API-lt vastuse mustandit. Töötaja näeb mustandit pöördumise kõrval ja vaatab selle enne kliendile saatmist üle.",
+      prompt: "Millises Claude'i JSON-vastuse osas on mustandi tekst?",
+      options: ["Väljal id, mis eristab seda vastust teistest.", "Loendi content tekstiploki väljal text.", "Väljal usage, mis kirjeldab kasutatud tokeneid.", "Väljal stop_reason, mis näitab, miks mudel teksti lõpetas."],
       correct: 1,
-      hint: "Otsi vastusest sammu, milles on mudeli väljund.",
-      explanation: "Selles näidisvastuses on mudeli kirjutatud tekst loendis steps oleva model_output-sammu sisus ehk väljal content."
+      hint: "Claude'i vastuse sisu on jaotatud eri tüüpi plokkideks.",
+      explanation: "Rakendus saab loendist content valida ploki tüübiga text ning kuvada selle välja text väärtuse.",
+      source: "https://platform.claude.com/docs/en/api/messages/create"
     },
     {
-      context: "Filmifestivali rakendus saadab arvustusi mudelile ükshaaval kokkuvõtmiseks. Pärast mitut järjestikust päringut tagastab API koodi 429.",
-      prompt: "Kuidas tasub arvustuste töötlemist jätkata?",
-      options: ["Saadan katkestatud päringu kohe mitu korda uuesti.", "Vahetan päringus POST-meetodi GET-i vastu.", "Kontrollin kasutuspiirangut ja proovin hiljem päringuid harvem saata.", "Palun mudelil vastata JSON-i asemel lihttekstis."],
+      context: "Hooldussüsteem saadab uute tööde kohta Slacki kanalisse teateid. Suur tööde import käivitab korraga kümneid saatmisi. Slacki API vastab koodiga 429 ja päises Retry-After on väärtus 30.",
+      prompt: "Millal saab rakendus sama teadet uuesti saata proovida?",
+      options: ["Kohe pärast 429 vastust.", "30 uue teate lisandumise järel.", "Vähemalt 30 sekundi pärast.", "Pärast järgmise 30 päringu saatmist."],
       correct: 2,
-      hint: "429 osutab lubatud kasutusmahu või päringusageduse piirile.",
-      explanation: "Kontrollida tasub teenuse kvoote. Kui vastuses on kirjas, kui kaua oodata, saad järgmisel katsel sellest lähtuda."
+      hint: "Retry-After annab Slacki vastuses ooteaja sekundites.",
+      explanation: "Rakendus saab jätta teate saatmisjärjekorda, oodata vähemalt 30 sekundit ja jätkata seejärel väiksema saatmissagedusega.",
+      source: "https://docs.slack.dev/apis/web-api/rate-limits/#responding-to-rate-limiting-conditions"
     },
     {
-      context: "Vallamaja arvestus näitab, et elektritarbimine vähenes 12%. Mudel kirjutab, et languse põhjustas akende vahetus. Päringu olek on 200 OK.",
-      prompt: "Mida saad nende andmete põhjal kinnitada?",
-      options: ["200 OK kinnitab nii vähenemise suurust kui ka selle põhjust.", "Kui protsent on õige, peab ka selgitus akende kohta paika.", "Tarbimine vähenes igas ruumis 12%.", "Tarbimine vähenes 12%. Põhjuse hindamiseks on vaja lisateavet."],
+      context: "Energiaülevaade kogub Eleringi API-st Eesti elektri börsihindu. Näites arvutab rakendus, et nädala keskmine hind oli eelmise nädalaga võrreldes 18% madalam. Mudeli päring õnnestub koodiga 200 OK ja vastus põhjendab hinnalangust tugeva tuulega.",
+      prompt: "Millise väite saad hinnavõrdlusega kinnitada?",
+      options: ["Tugeva tuule mõju, sest mudeli päring õnnestus.", "Tuuletoodangu 18% kasvu, sest hind langes sama palju.", "Hinna 18% langust igal nädalapäeval.", "Kahe nädala keskmiste 18% erinevust. Põhjuse hindamiseks on vaja muid andmeid."],
       correct: 3,
-      hint: "Mida mõõdab arvestus ja millist infot oleks vaja akende mõju kohta?",
-      explanation: "200 OK kirjeldab päringu tehnilist tulemust. Arvestus kinnitab muutuse suurust. Akende mõju hindamiseks on vaja muud teavet."
+      hint: "Eleringi päringust saad selles näites hinnad. Millist lisainfot oleks vaja tuule mõju hindamiseks?",
+      explanation: "HTTP 200 kinnitab päringu õnnestumist. Hinnaandmed toetavad kahe nädala keskmiste võrdlust. Tuule mõju hindamiseks oleks vaja näiteks tootmisandmeid.",
+      source: "https://dashboard.elering.ee/assets/swagger-ui/index.html#/nps-controller/getPriceAsCSV"
     },
     {
-      context: "Matkaradade haldaja tahab liigitada teateid kolme rühma, näiteks katkine silt, langenud puu ja muu mure. Valikus on mitu eri hinna ja kiirusega mudelit.",
-      prompt: "Kuidas saad hinnata, milline mudel teateid piisavalt hästi liigitab?",
-      options: ["Proovin soodsamat mudelit ja võrdlen selle valikuid inimese liigitatud näidetega.", "Võrdlen mudeleid selle järgi, kui pikalt nad oma valikut selgitavad.", "Valin mudeli selle järgi, mitu teadet ta korraga vastu võtab.", "Valin kiireima mudeli ja mõõdan ainult töötlusaega."],
+      context: "Raamatupidamisse jõuab igal nädalal sadu PDF-arveid. Kuupäev ja lõppsumma tuleb kanda arvestussüsteemi. Tiim kaalub automaatseks andmete eraldamiseks Azure Document Intelligence'i arvemudelit ja Amazon Textracti AnalyzeExpense API-t.",
+      prompt: "Kuidas leiad, kumb teenus sobib nende arvete töötlemiseks?",
+      options: ["Proovin mõlemaga samu arve ning võrdlen kuupäevi ja summasid käsitsi kontrollitud andmetega.", "Valin teenuse selle järgi, kumb väljastab ühe arve kohta rohkem välju.", "Valin kiirema teenuse esimese ilusa PDF-i põhjal.", "Võrdlen teenuste hinda ja otsustan arvetelt loetud andmeid kontrollimata."],
       correct: 0,
-      hint: "Kuidas saad teada, kas konkreetne teade jõudis õigesse rühma?",
-      explanation: "Inimese liigitatud näited annavad võrdluspunkti. Kui soodsam mudel teeb ülesannet piisavalt hästi, saad arvestada ka hinna ja kiirusega."
+      hint: "Mõlema teenuse puhul aitavad samad näidisarved näha, kui tihti tuleb kuupäev ja summa õigesti välja.",
+      explanation: "Sama kontrollvalim teeb tulemused võrreldavaks. Pärast täpsuse hindamist saad arvestada ka töötluskiiruse, hinna ja andmekäitlusega.",
+      source: "https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/prebuilt/invoice"
     },
     {
-      context: "Ürituste korraldaja tahab teha kirjeldustest lühikokkuvõtteid. Rakendus saadab tekstid API-vahendajale, kes võib need suunata eri mudelipakkujatele.",
-      prompt: "Mida tasub vahendaja rolli kohta täpsustada?",
-      options: ["Mis järjekorras kuvatakse üritused kalendris?", "Mitu lauset mahub ürituse kokkuvõttesse?", "Kes valib mudeli ja millised teenused saavad teksti kätte?", "Kuhu pannakse ürituse kuupäev valmis kokkuvõttes?"],
+      context: "Igal semestril uuendatakse kursusekataloogis sadu õppeainete kirjeldusi. Rakendus saadab muudetud kirjeldused OpenRouteri kaudu mudelile, et saada kataloogi jaoks lühitekstid. Vahendaja võib sama mudeli päringu suunata eri teenusepakkujatele.",
+      prompt: "Mida on vaja vahendaja rolli kohta teada?",
+      options: ["Mis järjekorras ilmuvad ained kataloogis?", "Kas lühitekst mahub ühe kaardi peale?", "Millise reegli järgi pakkuja valitakse ja milline teenus saab päringu sisu?", "Mitu sõna algses ainekavas on?"],
       correct: 2,
-      hint: "Vahendaja saab tekstid kätte enne mudelipakkujat.",
-      explanation: "Vahendaja lisab töövoogu ühe osapoole. Mudelivalikust oleneb, millisesse teenusesse päring edasi läheb."
+      hint: "Üks mudelinimi võib vahendaja juures tähendada mitut võimalikku pakkujat.",
+      explanation: "Pakkuja valik määrab, kuhu OpenRouter konkreetse päringu edasi saadab. Seadistusest saad uurida, millised pakkujad on selle töövoo jaoks lubatud.",
+      source: "https://openrouter.ai/docs/guides/routing/provider-selection"
     },
     {
-      context: "Leiubüroo tahab mudeliga teha leitud esemete kokkuvõtet. Kirjetes on leidjate nimed ja telefoninumbrid. Näidispäringus on store seatud väärtusele false.",
+      context: "Ülikool tahab teha iga semestri järel sadadest kursusetagasiside vastustest kokkuvõtteid. Vabatekstis võivad olla inimeste nimed või kontaktandmed. Kavandis saadab rakendus tekstid OpenAI Responses API-le sättega store: false.",
       prompt: "Mida tasub enne saatmist kontrollida?",
-      options: ["Milliseid andmeid kokkuvõte vajab, mida tohib saata ja kuidas teenus neid töötleb.", "Kas mudel oskab nimed valmis kokkuvõttest eemaldada.", "Kas nimed ja telefonid saab päringus eraldi väljadele panna.", "Kas kokkuvõtte saab seada nii lühikeseks, et kontaktid sellesse ei mahu."],
+      options: ["Milliseid andmeid kokkuvõte vajab, mida tohib teenusele saata ja kuidas teenus neid säilitab.", "Kas mudel oskab nimed valmis kokkuvõttest eemaldada.", "Kas nimed ja telefonid saab päringus eraldi väljadele panna.", "Kas kokkuvõtte saab seada nii lühikeseks, et kontaktid sellesse ei mahu."],
       correct: 0,
-      hint: "Päringu oleku salvestamine ja teenuses toimuv andmetöötlus on eri asjad.",
-      explanation: "store: false puudutab päringu oleku salvestamist. Logimise ja muu andmetöötluse kohta saad teavet teenuse tingimustest."
+      hint: "Isikuandmed liiguvad päringuga teenusele juba enne vastuse koostamist.",
+      explanation: "Säte store: false puudutab mudeli vastuse salvestamist selle hilisemaks pärimiseks API kaudu. Logimise ja andmete käitlemise tingimusi saad uurida eraldi.",
+      source: "https://developers.openai.com/api/docs/guides/your-data"
     }
   ];
 
@@ -855,6 +865,9 @@
     quizFeedback.classList.toggle("error", !correct);
     $("#apiQuizFeedbackTitle").textContent = correct ? "Õige vastus" : "Vihje";
     $("#apiQuizFeedbackText").textContent = correct ? question.explanation : question.hint;
+    const source = $("#apiQuizSource");
+    source.href = question.source;
+    source.hidden = !correct;
     quizFeedback.hidden = false;
 
     if (correct) {

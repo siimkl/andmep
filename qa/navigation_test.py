@@ -304,7 +304,7 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
               && apiQuizCount.textContent === 'Küsimus 1 / 10' && apiQuizNext.hidden""")
             evaluate("apiQuizOptions.children[0].click()")
             assert evaluate("""!apiQuizFeedback.hidden && apiQuizFeedbackTitle.textContent === 'Vihje'
-              && apiQuizOptions.children[0].disabled && apiQuizNext.hidden""")
+              && apiQuizOptions.children[0].disabled && apiQuizNext.hidden && apiQuizSource.hidden""")
             command("Emulation.setDeviceMetricsOverride", {"width": 390, "height": 844, "deviceScaleFactor": 1, "mobile": True})
             assert evaluate("""apiQuizOptions.children.length === 4
               && apiQuizOptions.children[1].getBoundingClientRect().right <= innerWidth
@@ -317,7 +317,8 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
               const answer = apiQuizOptions.children[correct];
               answer.click();
               if (!answer.classList.contains('correct') || apiQuizFeedbackText.textContent === ''
-                  || apiQuizNext.hidden || apiQuizProgress.value !== index + 1) return false;
+                  || apiQuizNext.hidden || apiQuizProgress.value !== index + 1
+                  || apiQuizSource.hidden || !apiQuizSource.href.startsWith('https://')) return false;
               apiQuizNext.click();
               return true;
             })""")
