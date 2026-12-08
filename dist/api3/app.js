@@ -127,7 +127,6 @@
     selectionAction: $("#selectionAction"),
     modelGuide: $("#modelGuide"),
     sequenceExercise: $("#sequenceExercise"),
-    practiceSuite: $("#practiceSuite"),
     flowDialog: $("#flowDialog"),
     dialogFlowStage: $("#dialogFlowStage"),
     dialogFlowStatus: $("#dialogFlowStatus"),
@@ -593,13 +592,11 @@
     els.flowApi.classList.add("active");
   }
 
-  function setPracticeLocked(locked) {
-    [els.sequenceExercise, els.practiceSuite].forEach((section) => {
-      section.classList.toggle("locked", locked);
-      section.inert = locked;
-      if (locked) section.setAttribute("aria-disabled", "true");
-      else section.removeAttribute("aria-disabled");
-    });
+  function setSequenceLocked(locked) {
+    els.sequenceExercise.classList.toggle("locked", locked);
+    els.sequenceExercise.inert = locked;
+    if (locked) els.sequenceExercise.setAttribute("aria-disabled", "true");
+    else els.sequenceExercise.removeAttribute("aria-disabled");
   }
 
   async function runStep(step) {
@@ -656,7 +653,7 @@
       els.consoleOutput.textContent = JSON.stringify(modelResponse(selectedData), null, 2);
       setResponseContext("GEMINI POST-VASTUS", "Kui tahad sama teksti JSON-ist üles leida, tasub vaadata loendit steps. Mudeli selgitus on seal väljal content.", "data");
       showResponsePanel("consolePanel");
-      setPracticeLocked(false);
+      setSequenceLocked(false);
     }
 
     completed = step;
@@ -733,187 +730,6 @@
     updateSequenceExercise();
   }
 
-  const quizQuestions = [
-    {
-      context: "Transport for London (TfL) korraldab Londoni ühistransporti. Selle API annab liinide hetkeseisu ja häirete kirjeldused. Reisirakendus küsib andmeid regulaarselt ning saadab häireteated OpenAI Responses API-le, mis tagastab mudeli kirjutatud teksti.",
-      prompt: "Mis on keelemudeli ülesanne selles näites?",
-      options: ["Tuvastada häired sõiduplaani põhjal.", "Uuendada ühistranspordiliinide olekut.", "Koostada saadud häireteadetest kokkuvõte.", "Kinnitada liiklushäirete põhjused."],
-      correct: 2,
-      hint: "Häirete kirjeldused on rakendusel juba olemas.",
-      explanation: "Londoni ühistranspordi API annab ajakohased andmed ja keelemudel võtab need sõnadega kokku.",
-      source: "https://content.tfl.gov.uk/example-api-requests.pdf#page=2"
-    },
-    {
-      context: "GitHubis jälgib arendustiim veateateid. GitHubi otsingu API leiab kirjed sulgemiskuupäeva järgi. Aruanderakendus loeb kummagi nädala teated kokku ja vajab nende arvude vahet. Keelemudel kirjutab muutuse kohta ühe lause.",
-      prompt: "Milline töövoo osa arvutab kahe nädala vahe?",
-      options: ["Aruanderakendus.", "GitHubi otsingu API.", "Keelemudel.", "Aruande lugeja."],
-      correct: 0,
-      hint: "Mõlema nädala arvud on aruanderakenduses juba olemas.",
-      explanation: "Rakendus arvutab vahe ja annab tulemuse mudelile sõnastamiseks. Lause õigsust saab hiljem arvutuse järgi kontrollida.",
-      source: "https://docs.github.com/en/search-github/searching-on-github/searching-issues-and-pull-requests#search-by-when-an-issue-or-pull-request-was-closed"
-    },
-    {
-      context: "E-pood saadab DeepL-i tõlke API-le ingliskeelse tootekirjelduse ja küsib soomekeelset tõlget. Allolevas JSON-päringus on EN inglise keele ja FI soome keele kood.",
-      example: '{\n  "text": ["Rain jacket"],\n  "source_lang": "EN",\n  "target_lang": "FI"\n}',
-      prompt: "Milline päringu osa määrab, mis keeles tõlge tagasi tuleb?",
-      options: ["source_lang", "target_lang", "text", "API aadress"],
-      correct: 1,
-      hint: "Näites soovib e-pood soomekeelset tõlget. Vaata, millise välja väärtus on FI.",
-      explanation: "Väli source_lang näitab algse teksti keelt. Väli target_lang määrab tõlke keele. Siin on selle väärtus FI ehk soome keel.",
-      source: "https://developers.deepl.com/api-reference/translate/request-translation"
-    },
-    {
-      context: "OpenWeatheri API tagastab koordinaatide põhjal ilmaprognoosi. Haljastusfirma server küsib sealt iga tööobjekti prognoosi. Selleks vajab server API-võtit.",
-      prompt: "Kus saab API-võtit privaatselt hoida?",
-      options: ["Avalikus lähtekoodis.", "Jagatavas näidisfailis.", "Brauserisse saadetavas seadistusfailis.", "Serveri privaatses seadistuses, näiteks keskkonnamuutujas."],
-      correct: 3,
-      hint: "Päringu teeb server. Töögraafiku vaataja brauser vajab ainult prognoosi andmeid.",
-      explanation: "Server loeb võtme privaatsest keskkonnamuutujast ja lisab selle OpenWeatheri päringusse parameetrina appid.",
-      source: "https://openweathermap.org/api/forecast5"
-    },
-    {
-      context: "Zendesk on klienditoe süsteem. Kui klient küsib seal, kust oma pakki jälgida, palub rakendus Claude Messages API-l koostada vastuse mustandi. Allpool on lühendatud JSON-vastus.",
-      example: '{\n  "id": "msg_123",\n  "content": [\n    {"type": "text", "text": "Jälgimislingi leiad tellimuse kinnitusest."}\n  ],\n  "usage": {"input_tokens": 42, "output_tokens": 12},\n  "stop_reason": "end_turn"\n}',
-      prompt: "Millise välja alt leiab rakendus vastuse mustandi teksti?",
-      options: ["id – vastuse tunnus", "content – vastuse sisu", "usage – kasutatud tekstiühikute arv", "stop_reason – teksti lõpetamise põhjus"],
-      correct: 1,
-      hint: "Leia näidisvastusest lause jälgimislingi kohta ja vaata, millise välja all see asub.",
-      explanation: "Väljal content on loend vastuse sisust. Siin sisaldab see üht tekstiplokki, mille väljal text on kliendile mõeldud vastuse mustand.",
-      source: "https://platform.claude.com/docs/en/api/messages/create"
-    },
-    {
-      context: "Slack on töövestluse keskkond. Hooldussüsteem kasutab Slacki API-t, et postitada iga uue töö kohta teade ühisesse vestluskanalisse. Pärast mitut saatmist järjest vastab API olekukoodiga 429.",
-      prompt: "Mida tähendab Slacki vastuses kood 429?",
-      options: ["Teade postitati edukalt.", "Vestluskanalit ei leitud.", "Rakendus jõudis päringulimiidini.", "API-võti on vigane."],
-      correct: 2,
-      hint: "Kood 429 tuli pärast mitut järjestikust päringut.",
-      explanation: "Slack piirab päringute sagedust. Vastuse päis Retry-After ütleb, kui mitu sekundit peab enne uut katset ootama.",
-      source: "https://docs.slack.dev/apis/web-api/rate-limits/#responding-to-rate-limiting-conditions"
-    },
-    {
-      context: "Eleringi API annab Eesti elektri börsihinnad. Energiaülevaate rakendus arvutab neist nädala keskmise hinna ja küsib keelemudelilt lühikese selgituse. Mudeli API vastab olekukoodiga 200 OK.",
-      prompt: "Mida kinnitab olekukood 200 OK?",
-      options: ["Mudeli selgituses on kõik arvud õiged.", "Rakendus võrdles õigeid perioode.", "Mudel leidis hinnamuutuse põhjuse.", "Päring õnnestus tehniliselt."],
-      correct: 3,
-      hint: "Olekukood kirjeldab päringu tulemust. Arvude õigsust saad hinnata andmeid võrreldes.",
-      explanation: "200 OK kinnitab, et API töötles päringu edukalt. Mudeli selgituses olevad arvud saad eraldi võrrelda Eleringi hindade ja rakenduse arvutusega.",
-      source: "https://dashboard.elering.ee/assets/swagger-ui/index.html#/nps-controller/getPriceAsCSV"
-    },
-    {
-      context: "Azure Document Intelligence ja Amazon Textract on dokumenditöötluse teenused. Mõlema API-le saab saata PDF-arve ning saada tagasi näiteks kuupäeva ja lõppsumma. Raamatupidamistiim tahab enne arvete töötlemise automatiseerimist teenuste täpsust võrrelda.",
-      prompt: "Kuidas saad võrrelda, kumb API loeb arve andmed täpsemalt?",
-      options: ["Kontrollin mõlema teenuse kuupäevi ja summasid samade algsete arvete järgi.", "Võrdlen päringute kiirust.", "Loen kokku kõik tagastatud väljad.", "Võrdlen ühe päringu hinda."],
-      correct: 0,
-      hint: "Täpsus tähendab siin, et loetud kuupäev ja summa klapivad arvega.",
-      explanation: "Kui saadad mõlemale teenusele samad arved, saad võrrelda, kui sageli kumbki väljad õigesti loeb.",
-      source: "https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/prebuilt/invoice"
-    },
-    {
-      context: "Kursusekataloog vajab õppeainete kirjeldustest lühitekste. Rakendus kasutab selleks OpenRouterit. See on vahendaja, mis võtab päringu vastu ja saadab selle edasi keelemudeli pakkujale.",
-      prompt: "Millised teenused saavad selles näites päringu sisu?",
-      options: ["Üksnes OpenRouter.", "Üksnes mudelipakkuja.", "OpenRouter ja valitud mudelipakkuja.", "Kõik OpenRouteris olevad mudelipakkujad."],
-      correct: 2,
-      hint: "Jälgi päringu teekonda rakendusest mudelini.",
-      explanation: "OpenRouter saab päringu esmalt kätte ja saadab selle valitud mudelipakkujale. Mõlemad osalevad päringu töötlemises.",
-      source: "https://openrouter.ai/docs/guides/routing/provider-selection"
-    },
-    {
-      context: "OpenAI Responses API võtab vastu teksti ja ülesande ning tagastab mudeli vastuse. Ülikool kaalub selle kasutamist kursusetagasiside kokkuvõtete tegemiseks. Tagasisides võib olla inimeste nimesid ja näidispäringus on säte store: false.",
-      prompt: "Mida kontrollid enne tagasiside saatmist?",
-      options: ["Kas isikuandmeid on ülesandeks vaja, kas neid tohib saata ja kuidas teenus neid töötleb.", "Kas mudel saab valmis kokkuvõttest nimed eemaldada.", "Kas kokkuvõte mahub ühele lehele.", "Kas päringu sisu on JSON-vormingus."],
-      correct: 0,
-      hint: "Isikuandmed liiguvad päringuga teenusele juba enne vastuse koostamist.",
-      explanation: "Säte store: false puudutab vastuse hilisemat kättesaamist API kaudu. Seda, mida tohib saata ja kuidas teenus andmeid töötleb, tuleb hinnata enne päringut.",
-      source: "https://developers.openai.com/api/docs/guides/your-data"
-    }
-  ];
-
-  const quizOptions = $("#apiQuizOptions");
-  const quizFeedback = $("#apiQuizFeedback");
-  const quizNext = $("#apiQuizNext");
-  let quizIndex = 0;
-  let quizFirstTry = 0;
-
-  function renderQuizQuestion() {
-    const question = quizQuestions[quizIndex];
-    $("#apiQuizCount").textContent = `Küsimus ${quizIndex + 1} / ${quizQuestions.length}`;
-    const progress = $("#apiQuizProgress");
-    progress.max = quizQuestions.length;
-    progress.value = quizIndex;
-    $("#apiQuizContext").textContent = question.context;
-    const example = $("#apiQuizExample");
-    example.textContent = question.example ?? "";
-    example.hidden = !question.example;
-    $("#apiQuizPrompt").textContent = question.prompt;
-    quizFeedback.hidden = true;
-    quizNext.hidden = true;
-    quizOptions.replaceChildren(...question.options.map((option, index) => {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.dataset.answer = String(index);
-      const letter = document.createElement("b");
-      letter.textContent = "ABCD"[index];
-      const text = document.createElement("span");
-      text.textContent = option;
-      button.append(letter, text);
-      return button;
-    }));
-    syncHeight();
-  }
-
-  function chooseQuizAnswer(event) {
-    const answer = event.target.closest("button[data-answer]");
-    if (!answer || answer.disabled || els.practiceSuite.inert) return;
-    const question = quizQuestions[quizIndex];
-    const correct = Number(answer.dataset.answer) === question.correct;
-    quizFeedback.classList.toggle("success", correct);
-    quizFeedback.classList.toggle("error", !correct);
-    $("#apiQuizFeedbackTitle").textContent = correct ? "Õige vastus" : "Vihje";
-    $("#apiQuizFeedbackText").textContent = correct ? question.explanation : question.hint;
-    const source = $("#apiQuizSource");
-    source.href = question.source;
-    source.hidden = !correct;
-    quizFeedback.hidden = false;
-
-    if (correct) {
-      if (!quizOptions.querySelector(".wrong")) quizFirstTry += 1;
-      [...quizOptions.children].forEach((option) => { option.disabled = true; });
-      answer.classList.add("correct");
-      $("#apiQuizProgress").value = quizIndex + 1;
-      quizNext.textContent = quizIndex + 1 === quizQuestions.length ? "Minu tulemus" : "Järgmine küsimus";
-      quizNext.hidden = false;
-      quizNext.focus();
-    } else {
-      answer.disabled = true;
-      answer.classList.add("wrong");
-    }
-    syncHeight();
-  }
-
-  function advanceQuiz() {
-    if (quizNext.hidden || els.practiceSuite.inert) return;
-    quizIndex += 1;
-    if (quizIndex < quizQuestions.length) {
-      renderQuizQuestion();
-      $("#apiQuizContext").focus();
-      return;
-    }
-    $("#apiQuizRound").hidden = true;
-    $("#apiQuizSummary").hidden = false;
-    const result = $("#apiQuizScore");
-    result.textContent = `Vastasid esimesel katsel õigesti ${quizFirstTry} küsimusele ${quizQuestions.length}-st.`;
-    result.focus();
-    syncHeight();
-  }
-
-  function resetQuiz() {
-    quizIndex = 0;
-    quizFirstTry = 0;
-    $("#apiQuizRound").hidden = false;
-    $("#apiQuizSummary").hidden = true;
-    renderQuizQuestion();
-  }
-
   function reset() {
     currentStep = 1;
     completed = 0;
@@ -944,7 +760,7 @@
     els.flowApi.classList.remove("active");
     els.flowMap.classList.remove("sending", "returning");
     els.modelGuide.hidden = true;
-    setPracticeLocked(true);
+    setSequenceLocked(true);
     els.indicatorSelect.selectedIndex = 0;
     els.activitySelect.selectedIndex = 0;
     $$('input[type="checkbox"]', els.periodOptions).forEach((input) => {
@@ -952,7 +768,6 @@
     });
     updateRequestPreview();
     resetSequenceExercise();
-    resetQuiz();
     showResponsePanel("consolePanel");
     updateProgress();
     showStep(1);
@@ -1017,12 +832,6 @@
     if (event.target.matches("select")) updateSequenceExercise();
   });
   $("#resetSequence").addEventListener("click", resetSequenceExercise);
-  quizOptions.addEventListener("click", chooseQuizAnswer);
-  quizNext.addEventListener("click", advanceQuiz);
-  $("#restartApiQuiz").addEventListener("click", () => {
-    resetQuiz();
-    $("#apiQuizContext").focus();
-  });
   els.modelGuide.addEventListener("click", () => {
     const target = $("#model-request-title");
     target.focus({ preventScroll: true });
@@ -1050,6 +859,5 @@
   updateProgress();
   showStep(1);
   updateSequenceExercise();
-  resetQuiz();
   window.setTimeout(syncHeight, 100);
 })();

@@ -279,7 +279,7 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
             assert evaluate("""!modelResult.hidden && !dataSummary.hidden
               && modelAnswer.textContent.includes('+236 € (+11,8%)')
               && JSON.parse(consoleOutput.textContent).steps[0].content[0].text === modelAnswer.textContent
-              && progressValue.textContent === '100%' && !sequenceExercise.inert && !practiceSuite.inert""")
+              && progressValue.textContent === '100%' && !sequenceExercise.inert""")
             evaluate("stageCard.scrollIntoView({block:'start', behavior:'instant'})")
             screenshot("api3-comparison-desktop.png")
             command("Emulation.setDeviceMetricsOverride", {"width": 390, "height": 844, "deviceScaleFactor": 1, "mobile": True})
@@ -300,43 +300,9 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
             assert evaluate("""sequenceFeedback.classList.contains('complete') && sequenceProgress.style.width === '100%'
               && sequenceStack.querySelectorAll('.sequence-block').length === 4
               && sequenceState.textContent.includes('4 / 4 sammu')""")
-            assert evaluate("""!document.getElementById('workflowPlanner') && !practiceSuite.inert
-              && apiQuizCount.textContent === 'Küsimus 1 / 10' && apiQuizNext.hidden""")
-            evaluate("apiQuizOptions.children[0].click()")
-            assert evaluate("""!apiQuizFeedback.hidden && apiQuizFeedbackTitle.textContent === 'Vihje'
-              && apiQuizOptions.children[0].disabled && apiQuizNext.hidden && apiQuizSource.hidden""")
-            command("Emulation.setDeviceMetricsOverride", {"width": 390, "height": 844, "deviceScaleFactor": 1, "mobile": True})
-            assert evaluate("""apiQuizOptions.children.length === 4
-              && apiQuizOptions.children[1].getBoundingClientRect().right <= innerWidth
-              && document.documentElement.scrollWidth <= innerWidth""")
-            evaluate("apiQuizRound.scrollIntoView({block:'start', behavior:'instant'})")
-            screenshot("api3-quiz-mobile.png")
-            assert evaluate("""[2, 0, 1, 3, 1, 2, 3, 0, 2, 0].every((correct, index) => {
-              if (!apiQuizContext.textContent || !apiQuizPrompt.textContent.endsWith('?')
-                  || apiQuizCount.textContent !== 'Küsimus ' + (index + 1) + ' / 10') return false;
-              const hasExample = !apiQuizExample.hidden;
-              if (hasExample !== (index === 2 || index === 4)) return false;
-              if (hasExample) {
-                const example = JSON.parse(apiQuizExample.textContent);
-                if (apiQuizExample.scrollWidth > apiQuizExample.clientWidth) return false;
-                if (index === 2 && example.target_lang !== 'FI') return false;
-                if (index === 4 && !example.content[0].text.includes('Jälgimislingi')) return false;
-              }
-              const answer = apiQuizOptions.children[correct];
-              answer.click();
-              if (!answer.classList.contains('correct') || apiQuizFeedbackText.textContent === ''
-                  || apiQuizNext.hidden || apiQuizProgress.value !== index + 1
-                  || apiQuizSource.hidden || !apiQuizSource.href.startsWith('https://')) return false;
-              apiQuizNext.click();
-              return true;
-            })""")
-            assert evaluate("""apiQuizRound.hidden && !apiQuizSummary.hidden
-              && apiQuizScore.textContent.includes('9 küsimusele 10-st')""")
-            evaluate("restartApiQuiz.click(); resetSequence.click()")
-            assert evaluate("""apiQuizSummary.hidden && apiQuizFeedback.hidden && apiQuizProgress.value === 0
-              && [...apiQuizOptions.children].every(answer => !answer.disabled)
-              && sequenceFeedback.hidden && sequenceState.textContent.startsWith('0 / 4')""")
-            command("Emulation.setDeviceMetricsOverride", {"width": 1440, "height": 1000, "deviceScaleFactor": 1, "mobile": False})
+            assert evaluate("!document.getElementById('practiceSuite')")
+            evaluate("resetSequence.click()")
+            assert evaluate("sequenceFeedback.hidden && sequenceState.textContent.startsWith('0 / 4')")
             evaluate("resetButton.click()")
             assert evaluate("!selectionFields.disabled && progressValue.textContent === '0%' && dataSummary.hidden && modelResult.hidden")
             run_dialog_step(1)
@@ -507,7 +473,7 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
             assert badge_state["background"] == "rgb(35, 79, 136)" and badge_state["color"] == "rgb(255, 255, 255)", {route: badge_state}
             if route not in ("ai-andmetoo", "api1"):
                 inactive_palette = evaluate("""(() => {
-                  const panel = document.querySelector('.practice-suite.locked');
+                  const panel = document.querySelector('.practice-suite.locked, .sequence-exercise.locked');
                   return [getComputedStyle(panel).backgroundColor, getComputedStyle(panel).opacity,
                     getComputedStyle(panel.querySelector('h2')).color];
                 })()""")
