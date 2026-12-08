@@ -861,6 +861,69 @@ body:has(.flow-dialog[open]){overflow:hidden}
 .data-summary p, .model-result p { color: #38546b; }
 .data-summary .comparison-note, .model-result .comparison-note { margin-bottom: 0; }
 .data-summary .comparison-note { font-weight: 700; }
+
+.sequence-brief .sequence-calculation {
+  padding: .8rem 1rem;
+  border-inline-start: 4px solid #087f82;
+  border-radius: .5rem;
+  color: #173d69;
+  background: #eaf5f6;
+}
+.sequence-brief .sequence-calculation strong { font-size: 1.125rem; }
+.sequence-board-head .exercise-state { text-align: start; white-space: normal; }
+
+.planner-example {
+  margin-bottom: 1rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid #a9c5d7;
+  border-radius: 1rem;
+  background: #f0f7fb;
+}
+.planner-example h3 { margin: 0; color: #102f55; font-size: clamp(1.25rem, 2vw, 1.5rem); }
+.planner-example > p { max-width: 76ch; margin: .5rem 0 1rem; color: #324e67; }
+.planner-example-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+.planner-example-steps li {
+  padding: .85rem;
+  border: 1px solid #c0d3df;
+  border-radius: .75rem;
+  background: #fff;
+}
+.planner-example-steps b { color: #173d69; }
+.planner-example-steps p { margin: .35rem 0 0; color: #324e67; }
+.planner-example .secondary-button {
+  width: auto;
+  min-height: 44px;
+  margin: 0;
+  padding: .65rem 1rem;
+  border-color: #9cbbcf;
+  color: #173d69;
+  background: #fff;
+}
+.planner-fields-grid .planner-field { align-content: start; }
+.planner-field > label { color: #173d69; font-weight: 750; }
+.planner-field select { width: 100%; min-width: 0; }
+.planner-field > p { margin: 0; color: #405d75; }
+.planner-environments {
+  padding: .7rem .85rem;
+  border: 1px solid #b8ccd9;
+  border-radius: .65rem;
+  background: #f3f8fb;
+}
+.planner-environments summary { color: #173d69; cursor: pointer; font-weight: 750; }
+.planner-environments dl { display: grid; gap: .7rem; margin: .75rem 0 0; }
+.planner-environments dt { color: #173d69; font-weight: 750; }
+.planner-environments dd { margin: .15rem 0 0; color: #405d75; line-height: 1.5; }
+
+@media (max-width: 760px) {
+  .planner-example-steps { grid-template-columns: 1fr; }
+}
 .data-table-wrap { overflow: auto; }
 
 .data-table {

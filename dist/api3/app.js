@@ -400,9 +400,14 @@
       return row;
     });
     els.dataRows.replaceChildren(...rows);
-    els.dataComparison.textContent = data.change === null
-      ? "Praegu näed ühe perioodi arvu. Kui tahad muutust võrrelda, saad uues andmevalikus võtta vähemalt kaks perioodi."
-      : `Muutus esimesest valitud perioodist viimaseni on ${formattedChange(data)}.`;
+    if (data.change === null) {
+      els.dataComparison.textContent = "Praegu näed ühe perioodi arvu. Muutuse arvutamiseks on vaja vähemalt kaht perioodi.";
+    } else {
+      const firstValue = values[0] < 0 ? `(${formatValue(values[0])})` : formatValue(values[0]);
+      const subtraction = `${formatValue(values.at(-1))} − ${firstValue} = ${signed(data.change)} ${data.changeUnit}`;
+      const relative = data.relativeChange === null ? "" : ` Võrreldes esimese perioodiga on muutus ${signed(data.relativeChange)}%.`;
+      els.dataComparison.textContent = `Harjutuse veebirakendus lahutab viimasest väärtusest esimese. ${subtraction}.${relative}`;
+    }
     els.dataSummary.hidden = false;
   }
 
@@ -663,8 +668,8 @@
     syncHeight();
   }
 
-  const sequenceCorrectOrder = ["trigger", "source", "transform", "ai", "output"];
-  const sequenceInitialOrder = ["source", "output", "trigger", "ai", "transform"];
+  const sequenceCorrectOrder = ["source", "transform", "ai", "output"];
+  const sequenceInitialOrder = ["output", "ai", "source", "transform"];
   let draggedSequenceBlock = null;
 
   function sequenceBlocks() {
@@ -692,19 +697,21 @@
       downButton.disabled = index === blocks.length - 1;
     });
 
-    const solved = positionsCorrect === sequenceCorrectOrder.length && choicesCorrect === sequenceCorrectOrder.length;
+    const total = sequenceCorrectOrder.length;
+    const inOrder = positionsCorrect === total;
+    const solved = inOrder && choicesCorrect === total;
     const score = positionsCorrect + choicesCorrect;
-    $("#sequenceState").textContent = `${positionsCorrect} / 5 õiges kohas · ${choicesCorrect} / 5 valikut`;
-    $("#sequenceProgress").style.width = `${score * 10}%`;
+    $("#sequenceState").textContent = `${positionsCorrect} / ${total} sammu õiges kohas · ${choicesCorrect} / ${total} tegevust õigesti`;
+    $("#sequenceProgress").style.width = `${score / (2 * total) * 100}%`;
 
     const feedback = $("#sequenceFeedback");
-    feedback.hidden = positionsCorrect !== 5;
+    feedback.hidden = !inOrder;
     feedback.className = `sequence-feedback ${solved ? "complete" : "choices"}`;
     feedback.querySelector("span").textContent = solved ? "✓" : "2";
     feedback.querySelector("b").textContent = solved ? "Said töövoo kokku" : "Sammude järjekord klapib";
     feedback.querySelector("p").textContent = solved
-      ? "Sinu töövoos on selgitus ja algsed arvud kõrvuti. Nii saad mudeli väiteid kontrollida."
-      : "Nüüd saad iga sammu juures läbi mõelda, mis seal toimub.";
+      ? "Palgaarvud tulevad Statistikaametilt, vahe arvutab veebirakendus ja selgituse sõnastab Gemini. Selgitust saad võrrelda arvude ja arvutusega."
+      : "Iga ploki küsimus aitab täpsustada, kes selles sammus mida teeb.";
     syncHeight();
   }
 
@@ -739,6 +746,20 @@
     "controlInput",
     "fallbackInput"
   ];
+
+  const surveyPlannerExample = {
+    useCaseInput: "survey",
+    environmentInput: "r",
+    triggerInput: "button",
+    sourceInput: "csv",
+    sensitivityInput: "internal",
+    aiRoleInput: "classify",
+    modelInput: "local",
+    formatInput: "schema",
+    visualInput: "table",
+    controlInput: "approve",
+    fallbackInput: "queue"
+  };
 
   function plannerValue(id) {
     return $(`#${id}`).value.trim();
@@ -931,6 +952,13 @@
     updatePlannerPreview();
   }
 
+  function loadPlannerExample() {
+    Object.entries(surveyPlannerExample).forEach(([id, value]) => { $(`#${id}`).value = value; });
+    updatePlannerAvailability();
+    updatePlannerPreview();
+    $("#useCaseInput").focus();
+  }
+
   function reset() {
     currentStep = 1;
     completed = 0;
@@ -1038,6 +1066,7 @@
     updatePlannerAvailability();
     updatePlannerPreview();
   }));
+  $("#loadPlannerExample").addEventListener("click", loadPlannerExample);
   $("#clearWorkflow").addEventListener("click", resetPlanner);
   els.modelGuide.addEventListener("click", () => {
     const target = $("#model-request-title");

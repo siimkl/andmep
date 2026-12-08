@@ -270,7 +270,8 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
             assert request_header.startswith("POST https://generativelanguage.googleapis.com/"), request_header
             assert json.loads(json.loads(request_body)["input"]) == result["input"]
             assert result["input"]["muutus"] == 236 and result["input"]["suhteline_muutus_protsentides"] == 11.8, result
-            assert "+236 € (+11,8%)" in result["change"] and result["chartRemoved"] and result["choicesLocked"], result
+            assert "2 243 − 2 007 = +236 €" in " ".join(result["change"].split()), result
+            assert "+11,8%" in result["change"] and result["chartRemoved"] and result["choicesLocked"], result
 
             run_dialog_step(4)
             assert evaluate("flowDialogDescription.textContent.includes('Geminile arvud') && dialogApiName.textContent === 'Gemini API'")
@@ -290,20 +291,39 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
 
             evaluate("""(() => {
               const up = key => document.querySelector(`[data-flow-key="${key}"] [data-sequence-move=up]`).click();
-              ['trigger', 'trigger', 'transform', 'transform', 'ai'].forEach(up);
+              ['source', 'source', 'transform', 'transform', 'ai'].forEach(up);
               sequenceStack.querySelectorAll('select').forEach(select => {
                 select.value = select.dataset.answer;
                 select.dispatchEvent(new Event('change', {bubbles:true}));
               });
             })()""")
-            assert evaluate("sequenceFeedback.classList.contains('complete')")
+            assert evaluate("""sequenceFeedback.classList.contains('complete') && sequenceProgress.style.width === '100%'
+              && sequenceStack.querySelectorAll('.sequence-block').length === 4
+              && sequenceState.textContent.includes('4 / 4 sammu')""")
             assert evaluate("plannerFeedback.hidden && !document.querySelector('.quality-score, .stress-lab')")
+            evaluate("loadPlannerExample.click()")
+            assert evaluate("""plannerState.textContent === '11 / 11 valikut' && useCaseInput.value === 'survey'
+              && sourceInput.value === 'csv' && aiRoleInput.value === 'classify'
+              && formatInput.value === 'schema' && modelInput.value === 'local'
+              && [...workflowPlanner.querySelectorAll('select')].every(select => select.value && !select.selectedOptions[0].disabled)
+              && [...workflowPlanner.querySelectorAll('select')].every(select =>
+                document.getElementById(select.getAttribute('aria-describedby'))?.textContent.trim())""")
+            command("Emulation.setDeviceMetricsOverride", {"width": 390, "height": 844, "deviceScaleFactor": 1, "mobile": True})
+            evaluate("document.querySelector('.planner-environments').open = true")
+            assert evaluate("""document.querySelectorAll('.planner-environments dt').length === 6
+              && document.documentElement.scrollWidth <= innerWidth""")
+            evaluate("plannerExampleTitle.scrollIntoView({block:'start', behavior:'instant'})")
+            screenshot("api3-planner-example-mobile.png")
+            command("Emulation.setDeviceMetricsOverride", {"width": 1440, "height": 1000, "deviceScaleFactor": 1, "mobile": False})
+            evaluate("clearWorkflow.click(); resetSequence.click()")
+            assert evaluate("""plannerState.textContent === '0 / 11 valikut' && sequenceFeedback.hidden
+              && sequenceState.textContent.startsWith('0 / 4')""")
             evaluate("""sensitivityInput.value='personal';
               sensitivityInput.dispatchEvent(new Event('change', {bubbles: true}));
               fallbackInput.value='queue';
               fallbackInput.dispatchEvent(new Event('change', {bubbles: true}));""")
             assert evaluate("""!plannerFeedback.hidden && privacyFeedback.textContent.includes('isikuandmeid')
-              && previewControl.textContent.includes('Juhtum kontrolljärjekorda')
+              && previewControl.textContent.includes('Kirje jääb ootele')
               && fallbackFeedback.textContent.includes('valitud varuplaan')""")
             evaluate("clearWorkflow.click()")
             assert evaluate("plannerFeedback.hidden && fallbackInput.value === ''")
