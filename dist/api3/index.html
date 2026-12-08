@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Andmete küsimine Statistikaameti API-st, nende saatmine Gemini API-le ja mudeli vastuse võrdlemine lähteandmetega.">
   <title>API 3 · Keelemudeli kasutamine API kaudu</title>
-  <link rel="stylesheet" href="styles.css?v=72">
+  <link rel="stylesheet" href="styles.css?v=73">
   <link rel="stylesheet" href="../api-common.css?v=16">
   <link rel="stylesheet" href="../readability.css?v=3">
   <link rel="stylesheet" href="../request-flow.css?v=1">
@@ -227,138 +227,34 @@ Accept: application/json</pre></div>
       </div>
     </section>
 
-    <section class="practice-suite locked" id="practiceSuite" aria-labelledby="practiceTitle" aria-disabled="true" inert>
+    <section class="practice-suite api-quiz locked" id="practiceSuite" aria-labelledby="practiceTitle" aria-disabled="true" inert>
       <header class="practice-suite-head">
-        <h2 id="practiceTitle">Kuidas saaks keelemudel sinu töös aidata?</h2>
-        <p>Enne töövoo ehitamist saad läbi mõelda, kust andmed tulevad, mida keelemudel nendega teeb ja mida kontrollib inimene. Sinu valikutest kujuneb visand, mille põhjal saad oma plaani teistele selgitada.</p>
+        <h2 id="practiceTitle">API 3 lühitest</h2>
+        <p>Kümme küsimust kahe API koostöö, keelemudeli päringu ja selle vastuse kontrollimise kohta.</p>
       </header>
-
-      <section class="planner-example" aria-labelledby="plannerExampleTitle">
-        <h3 id="plannerExampleTitle">Näide avatud küsitlusvastuste kodeerimisest</h3>
-        <p>Uurimisrühmal on fail õppekorralduse kohta antud näidisvastustega. Teemad on ette antud. Näiteks vastusele „Rühmatööde tähtajad kattusid” võiks sobida kood „Töökoormus”. Koodi järgi saab hiljem sama teema vastused kokku koondada.</p>
-        <ol class="planner-example-steps">
-          <li><b>1. Kust andmed tulevad?</b><p>Uurija avab CSV-faili andmeanalüüsi tööriistas ja käivitab töötluse ise. Fail on uurimisrühma sisekasutuseks ja vastused on väljamõeldud.</p></li>
-          <li><b>2. Mida teeb mudel?</b><p>Asutuse hallatav mudel pakub igale vastusele ühe koodi etteantud teemade hulgast. Vastuses on kokkulepitud väljad vastuse tunnuse ja teemakoodi jaoks.</p></li>
-          <li><b>3. Kuidas tulemust kasutatakse?</b><p>Uurija loeb algset vastust ja kinnitab pakutud koodi. Tabelis saab vastuse ja koodi kõrvuti vaadata. Kui mudel vastust ei anna, jääb kirje uurijale hiljem üle vaadata.</p></li>
-        </ol>
-        <button class="secondary-button" id="loadPlannerExample" type="button">Täidan kavandi näite põhjal</button>
-      </section>
-
-      <div class="planner-grid">
-        <form class="planner-form card" id="workflowPlanner">
-          <section class="planner-section">
-            <div class="planner-number">1</div>
-            <div><span class="section-kicker">KASUTUSJUHT JA KÄIVITUS</span><h3>Millise API-töövoo kavandad ja kust see algab?</h3></div>
-            <div class="planner-fields-grid">
-              <div class="planner-field planner-wide">
-                <label for="useCaseInput">Töövoo eesmärk</label>
-                <select id="useCaseInput" aria-describedby="useCaseHelp"><option value="">Eesmärk veel valimata</option><option value="statistics">Statistikaandmete muutuse selgitamine</option><option value="survey">Küsitluse avatud vastuste kodeerimine</option><option value="documents">Dokumendist kindlate andmete leidmine</option><option value="support">Kliendipäringute liigitamine</option><option value="meetings">Koosolekumärkmete kokkuvõte</option><option value="content">Tootekirjelduste mustandid</option><option value="other">Muu eesmärk</option></select>
-                <p id="useCaseHelp">Sinu eesmärgist sõltub, milliseid tööülesandeid ja andmeallikaid harjutus pakub. Hallid valikud sõltuvad vormis juba tehtud valikutest.</p>
-              </div>
-              <div class="planner-field planner-wide">
-                <label for="environmentInput">Kus töötlus toimub?</label>
-                <select id="environmentInput" aria-describedby="environmentHelp"><option value="">Keskkond veel valimata</option><option value="r">Andmeanalüüsi tööriist</option><option value="python">Koodifail ehk skript</option><option value="web">Veebirakendus</option><option value="workflow">Automatiseerimise tööriist</option><option value="sheets">Arvutustabeli automaatika</option><option value="backend">Taustateenus</option></select>
-                <p id="environmentHelp">Keskkond on koht, kus andmeid loetakse ja mudelile päring tehakse.</p>
-                <details class="planner-environments">
-                  <summary>Mida eri keskkonnad tähendavad?</summary>
-                  <dl>
-                    <div><dt>Andmeanalüüsi tööriist</dt><dd>Avad andmestiku analüüsikeskkonnas ja teed mudeli päringu sama analüüsi käigus.</dd></div>
-                    <div><dt>Koodifail ehk skript</dt><dd>Andmete lugemine, päring ja tulemuse salvestamine on koodifailis, mida saad korduvalt käivitada.</dd></div>
-                    <div><dt>Veebirakendus</dt><dd>Kasutaja töötab brauseris. Mudelile teeb päringu veebirakenduse server.</dd></div>
-                    <div><dt>Automatiseerimise tööriist</dt><dd>Ühendad valmis sammud. Näiteks üks samm võtab faili, teine teeb päringu ja kolmas lisab tulemuse tabelisse.</dd></div>
-                    <div><dt>Arvutustabeli automaatika</dt><dd>Arvutustabelist käivitatav skript loeb andmed lahtritest, saadab päringu ja kirjutab tulemuse samasse tabelisse tagasi.</dd></div>
-                    <div><dt>Taustateenus</dt><dd>Serveris töötav programm alustab näiteks uue kirje saabumisel. Kasutaja ei pea töö alustamiseks veebilehte avama.</dd></div>
-                  </dl>
-                </details>
-              </div>
-              <div class="planner-field planner-wide">
-                <label for="triggerInput">Mis alustab töötlust?</label>
-                <select id="triggerInput" aria-describedby="triggerHelp"><option value="">Käivitus veel valimata</option><option value="button">Käivitan töötluse käsitsi</option><option value="schedule">Töötlus algab määratud ajal</option><option value="new-data">Saabub uus andmekirje</option><option value="form">Kasutaja esitab veebivormi</option><option value="batch">Kasutaja lisab failid töötlemiseks</option></select>
-                <p id="triggerHelp">Ühekordse töö võid alustada ise. Korduv töö võib alata näiteks iga päev kindlal ajal või uute andmete saabudes.</p>
-              </div>
-            </div>
-          </section>
-
-          <section class="planner-section">
-            <div class="planner-number">2</div>
-            <div><span class="section-kicker">ANDMED JA MUDELI ÜLESANNE</span><h3>Mida saadad ja mida mudel täpselt teeb?</h3></div>
-            <div class="planner-fields-grid">
-              <div class="planner-field">
-                <label for="sourceInput">Kust sisend tuleb?</label>
-                <select id="sourceInput" aria-describedby="sourceHelp"><option value="">Andmeallikas veel valimata</option><option value="statistics-api">Statistikaameti API</option><option value="database-api">Andmebaasi või infosüsteemi API</option><option value="csv">CSV- või Exceli fail</option><option value="form">Veebivormi vastused</option><option value="email">E-kirjad meiliteenuse API kaudu</option><option value="documents">Dokumendid failikaustast</option><option value="crm">Kliendihalduse või kasutajatoe API</option></select>
-                <p id="sourceHelp">Tabelifailis on read juba koos. API kaudu saab rakendus andmed infosüsteemilt päringuga küsida.</p>
-              </div>
-              <div class="planner-field">
-                <label for="sensitivityInput">Millist teavet sisend sisaldab?</label>
-                <select id="sensitivityInput" aria-describedby="sensitivityHelp"><option value="">Tundlikkus veel valimata</option><option value="public">Avalikud andmed</option><option value="internal">Andmed asutuse sisekasutuseks</option><option value="personal">Isikuandmed</option><option value="sensitive">Väga tundlikud isikuandmed, nt terviseandmed</option></select>
-                <p id="sensitivityHelp">Siin saad arvestada, kas andmed on avalikud, asutusesisesed või sisaldavad tuvastatava inimese kohta käivat teavet.</p>
-              </div>
-              <div class="planner-field">
-                <label for="aiRoleInput">Mida keelemudel sisendiga teeb?</label>
-                <select id="aiRoleInput" aria-describedby="aiRoleHelp"><option value="">Ülesanne veel valimata</option><option value="explain">Selgitab muutust etteantud arvude põhjal</option><option value="classify">Pakub kirjele koodi etteantud valikust</option><option value="extract">Leiab tekstist etteantud andmed</option><option value="summarize">Võtab sisu kokku</option><option value="draft">Koostab inimesele teksti mustandi</option><option value="translate">Tõlgib teksti</option><option value="detect">Märgib juhises kirjeldatud erandid</option></select>
-                <p id="aiRoleHelp">Kodeerimisel pakub mudel igale vastusele teema. Kokkuvõtte puhul koondab ta mitme vastuse sisu ühte teksti.</p>
-              </div>
-              <div class="planner-field">
-                <label for="modelInput">Milline teenus päringule vastab?</label>
-                <select id="modelInput" aria-describedby="modelHelp"><option value="">Teenus veel valimata</option><option value="gemini">Gemini API</option><option value="openai">OpenAI API</option><option value="anthropic">Anthropic API</option><option value="azure">Azure OpenAI</option><option value="local">Asutuse hallatav mudeliteenus</option></select>
-                <p id="modelHelp">Mudeliteenus võib töötada teenusepakkuja pilves või asutuse hallatavas keskkonnas. Valik sõltub sellest, milliseid andmeid võib teenusele saata.</p>
-              </div>
-            </div>
-          </section>
-
-          <section class="planner-section">
-            <div class="planner-number">3</div>
-            <div><span class="section-kicker">VÄLJUND JA KONTROLL</span><h3>Kuidas näitaksid tulemust ja kes seda kontrolliks?</h3></div>
-            <div class="planner-fields-grid">
-              <div class="planner-field">
-                <label for="formatInput">Mis kujul mudel vastab?</label>
-                <select id="formatInput" aria-describedby="formatHelp"><option value="">Vorming veel valimata</option><option value="json">JSON nimetatud väljadega</option><option value="schema">JSON kindlate väljade ja reeglitega</option><option value="text">Lihttekst</option><option value="markdown">Vormistatud tekst (Markdown)</option><option value="table">Tekstina vormistatud tabel (Markdown)</option></select>
-                <p id="formatHelp">JSON-ist saab rakendus välja lugeda näiteks vastuse tunnuse ja teemakoodi. Skeem kirjeldab, millised väljad peavad vastuses olema. Markdown võimaldab tekstis kasutada pealkirju, loendeid ja tabeleid.</p>
-              </div>
-              <div class="planner-field">
-                <label for="visualInput">Mida inimene ekraanil näeb?</label>
-                <select id="visualInput" aria-describedby="visualHelp"><option value="">Vaade veel valimata</option><option value="kpi">Ühe olulise arvu kokkuvõte</option><option value="chart">Tulpdiagramm</option><option value="table">Tulemuste tabel</option><option value="notification">Lühike teavitus</option><option value="summary">Tekstiline kokkuvõte</option><option value="json">Vastuse väljad JSON-kujul</option></select>
-                <p id="visualHelp">Rakendus võib näiteks võtta JSON-ist teemakoodid ja näidata neid inimesele tabelis. Diagramm sobib teemade sageduse võrdlemiseks.</p>
-              </div>
-              <div class="planner-field">
-                <label for="controlInput">Kuidas inimene tulemust kontrollib?</label>
-                <select id="controlInput" aria-describedby="controlHelp"><option value="">Kontroll veel valimata</option><option value="approve">Kinnitab iga tulemuse enne kasutamist</option><option value="facts">Kontrollib väiteid algallika põhjal</option><option value="exceptions">Vaatab üle märgitud erandjuhtumid</option><option value="sample">Vaatab üle juhuslikult valitud tulemused</option><option value="owner">Vastutav valdkonnaekspert kontrollib tulemust</option></select>
-                <p id="controlHelp">Mõtle, millistel juhtudel peab inimene algset kirjet nägema, et hinnata, kas mudeli pakutu sobib.</p>
-              </div>
-              <div class="planner-field">
-                <label for="fallbackInput">Mis juhtub, kui töö katkeb?</label>
-                <select id="fallbackInput" aria-describedby="fallbackHelp"><option value="">Varuplaan veel valimata</option><option value="manual">Inimene teeb töö käsitsi</option><option value="retry">Rakendus proovib paar korda uuesti</option><option value="queue">Kirje jääb ootele hilisemaks ülevaatuseks</option><option value="cache">Kuvame viimase kontrollitud tulemuse koos kuupäevaga</option><option value="notify">Töö peatub ja vastutaja saab teate</option></select>
-                <p id="fallbackHelp">Varuplaan aitab otsustada, kas töö jätkub hiljem, läheb inimesele või saab ajutiselt kasutada varasemat tulemust.</p>
-              </div>
-            </div>
-          </section>
-
-          <div class="planner-actions">
-            <button class="secondary-button" id="clearWorkflow" type="button">Alustan kavandit uuesti</button>
+      <article class="card api-quiz-card">
+        <div id="apiQuizRound">
+          <p class="api-quiz-count" id="apiQuizCount">Küsimus 1 / 10</p>
+          <progress id="apiQuizProgress" value="0" max="10" aria-label="Vastatud küsimused"></progress>
+          <div class="api-quiz-context">
+            <b>Olukord</b>
+            <p id="apiQuizContext" tabindex="-1"></p>
           </div>
-          <p class="planner-privacy">Saad siin variante rahulikult proovida. Sinu kavand jääb sellesse brauserivaatesse.</p>
-        </form>
-
-        <article class="workflow-preview card" aria-live="polite">
-          <div class="preview-head"><div><h3>Sinu töövoo visand</h3></div><span class="exercise-state" id="plannerState">0 / 11 valikut</span></div>
-          <section class="planner-feedback" aria-labelledby="qualityTitle" id="plannerFeedback" hidden>
-            <h4 id="qualityTitle">Kavandi tagasiside</h4>
-            <dl>
-              <div><dt>Ülesanne ja vorming</dt><dd id="clarityFeedback"></dd></div>
-              <div><dt>Andmekaitse</dt><dd id="privacyFeedback"></dd></div>
-              <div><dt>Inimese roll</dt><dd id="controlFeedback"></dd></div>
-              <div><dt>Tegevus tõrke korral</dt><dd id="fallbackFeedback"></dd></div>
-            </dl>
-          </section>
-          <ol class="workflow-diagram" id="workflowDiagram">
-            <li><span>1</span><div><b>Käivitus ja keskkond</b><small id="previewTrigger">Kasutusjuht, käivitus ja keskkond veel valimata</small></div></li>
-            <li><span>2</span><div><b>Andmed</b><small id="previewSource">Allikas ja tundlikkus veel valimata</small></div></li>
-            <li class="ai-step"><span>3</span><div><b>Keelemudeli ülesanne</b><small id="previewAi">Mudeli valik ja ülesanne</small></div></li>
-            <li><span>4</span><div><b>Väljund</b><small id="previewOutput">Vorming ja vaade veel valimata</small></div></li>
-            <li class="control-step"><span>✓</span><div><b>Inimkontroll ja varuplaan</b><small id="previewControl">Kontroll ja varuplaan veel valimata</small></div></li>
-          </ol>
-        </article>
-      </div>
+          <h3 id="apiQuizPrompt"></h3>
+          <div class="api-quiz-options" id="apiQuizOptions" role="group" aria-labelledby="apiQuizPrompt"></div>
+          <div class="api-quiz-actions">
+            <div class="api-quiz-feedback" id="apiQuizFeedback" role="status" hidden>
+              <strong id="apiQuizFeedbackTitle"></strong>
+              <p id="apiQuizFeedbackText"></p>
+            </div>
+            <button class="quiz-next" id="apiQuizNext" type="button" hidden>Järgmine küsimus</button>
+          </div>
+        </div>
+        <div id="apiQuizSummary" hidden>
+          <h3 id="apiQuizScore" tabindex="-1"></h3>
+          <button class="quiz-next" id="restartApiQuiz" type="button">Proovin testi uuesti</button>
+        </div>
+      </article>
     </section>
 
     <footer class="site-footer">
@@ -428,7 +324,7 @@ Accept: application/json</pre></div>
   </dialog>
   <script src="../api-nav.js"></script>
   <script src="../request-flow.js?v=1"></script>
-  <script src="app.js?v=78"></script>
+  <script src="app.js?v=79"></script>
   <script src="../response-layout.js?v=1"></script>
 </body>
 </html>

@@ -300,33 +300,34 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
             assert evaluate("""sequenceFeedback.classList.contains('complete') && sequenceProgress.style.width === '100%'
               && sequenceStack.querySelectorAll('.sequence-block').length === 4
               && sequenceState.textContent.includes('4 / 4 sammu')""")
-            assert evaluate("plannerFeedback.hidden && !document.querySelector('.quality-score, .stress-lab')")
-            evaluate("loadPlannerExample.click()")
-            assert evaluate("""plannerState.textContent === '11 / 11 valikut' && useCaseInput.value === 'survey'
-              && sourceInput.value === 'csv' && aiRoleInput.value === 'classify'
-              && formatInput.value === 'schema' && modelInput.value === 'local'
-              && [...workflowPlanner.querySelectorAll('select')].every(select => select.value && !select.selectedOptions[0].disabled)
-              && [...workflowPlanner.querySelectorAll('select')].every(select =>
-                document.getElementById(select.getAttribute('aria-describedby'))?.textContent.trim())""")
+            assert evaluate("""!document.getElementById('workflowPlanner') && !practiceSuite.inert
+              && apiQuizCount.textContent === 'Küsimus 1 / 10' && apiQuizNext.hidden""")
+            evaluate("apiQuizOptions.children[0].click()")
+            assert evaluate("""!apiQuizFeedback.hidden && apiQuizFeedbackTitle.textContent === 'Vihje'
+              && apiQuizOptions.children[0].disabled && apiQuizNext.hidden""")
             command("Emulation.setDeviceMetricsOverride", {"width": 390, "height": 844, "deviceScaleFactor": 1, "mobile": True})
-            evaluate("document.querySelector('.planner-environments').open = true")
-            assert evaluate("""document.querySelectorAll('.planner-environments dt').length === 6
+            assert evaluate("""apiQuizOptions.children.length === 4
+              && apiQuizOptions.children[1].getBoundingClientRect().right <= innerWidth
               && document.documentElement.scrollWidth <= innerWidth""")
-            evaluate("plannerExampleTitle.scrollIntoView({block:'start', behavior:'instant'})")
-            screenshot("api3-planner-example-mobile.png")
+            evaluate("apiQuizRound.scrollIntoView({block:'start', behavior:'instant'})")
+            screenshot("api3-quiz-mobile.png")
+            assert evaluate("""[2, 0, 1, 3, 1, 2, 3, 0, 2, 0].every((correct, index) => {
+              if (!apiQuizContext.textContent || !apiQuizPrompt.textContent.endsWith('?')
+                  || apiQuizCount.textContent !== 'Küsimus ' + (index + 1) + ' / 10') return false;
+              const answer = apiQuizOptions.children[correct];
+              answer.click();
+              if (!answer.classList.contains('correct') || apiQuizFeedbackText.textContent === ''
+                  || apiQuizNext.hidden || apiQuizProgress.value !== index + 1) return false;
+              apiQuizNext.click();
+              return true;
+            })""")
+            assert evaluate("""apiQuizRound.hidden && !apiQuizSummary.hidden
+              && apiQuizScore.textContent.includes('9 küsimusele 10-st')""")
+            evaluate("restartApiQuiz.click(); resetSequence.click()")
+            assert evaluate("""apiQuizSummary.hidden && apiQuizFeedback.hidden && apiQuizProgress.value === 0
+              && [...apiQuizOptions.children].every(answer => !answer.disabled)
+              && sequenceFeedback.hidden && sequenceState.textContent.startsWith('0 / 4')""")
             command("Emulation.setDeviceMetricsOverride", {"width": 1440, "height": 1000, "deviceScaleFactor": 1, "mobile": False})
-            evaluate("clearWorkflow.click(); resetSequence.click()")
-            assert evaluate("""plannerState.textContent === '0 / 11 valikut' && sequenceFeedback.hidden
-              && sequenceState.textContent.startsWith('0 / 4')""")
-            evaluate("""sensitivityInput.value='personal';
-              sensitivityInput.dispatchEvent(new Event('change', {bubbles: true}));
-              fallbackInput.value='queue';
-              fallbackInput.dispatchEvent(new Event('change', {bubbles: true}));""")
-            assert evaluate("""!plannerFeedback.hidden && privacyFeedback.textContent.includes('isikuandmeid')
-              && previewControl.textContent.includes('Kirje jääb ootele')
-              && fallbackFeedback.textContent.includes('valitud varuplaan')""")
-            evaluate("clearWorkflow.click()")
-            assert evaluate("plannerFeedback.hidden && fallbackInput.value === ''")
             evaluate("resetButton.click()")
             assert evaluate("!selectionFields.disabled && progressValue.textContent === '0%' && dataSummary.hidden && modelResult.hidden")
             run_dialog_step(1)

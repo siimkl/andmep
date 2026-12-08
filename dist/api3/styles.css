@@ -518,41 +518,18 @@ body:has(.flow-dialog[open]){overflow:hidden}
 }
 @media(max-width:680px){.stepper{grid-template-columns:repeat(4,150px)}}
 
-/* Sim 37 title and slide-29 workflow planner */
+/* API 3 headings and request preview. */
 .hero-copy h1.hero-title{max-width:780px;margin:18px 0 10px;font-size:clamp(38px,5.2vw,70px);line-height:.94;letter-spacing:-.055em}
 .hero-copy .hero-subtitle{max-width:850px;margin:0;color:#07979a;font-size:clamp(22px,3vw,38px);font-weight:800;line-height:1.15;letter-spacing:-.035em}
 .hero-copy .hero-description{max-width:760px;margin-top:18px;color:#344f68;font-size:16px;line-height:1.65}
 .flow-map[hidden]{display:none}
 .code-block{max-height:390px}
 
-.planner-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(340px,.85fr);gap:18px;min-width:0}
-.planner-form,.workflow-preview{min-width:0;padding:28px;border-color:#b8ccd9;background:#fff;box-shadow:0 9px 22px rgba(16,47,85,.06)}
-.planner-section{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px 16px;padding:0 0 23px}
-.planner-section+.planner-section{padding-top:23px;border-top:1px solid #c7d6e0}
-.planner-number{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;color:#fff;background:#234f88;font:700 14px "DM Mono",monospace;box-shadow:0 8px 18px rgba(35,79,136,.2)}
-.planner-section h3{margin:0;color:#102f55;font-size:clamp(18px,2vw,25px);letter-spacing:-.03em}
-.planner-section .section-kicker{margin-bottom:4px}
-.planner-field{grid-column:2;display:grid;gap:7px;min-width:0}
-.planner-field input,.planner-field textarea{width:100%;min-width:0;padding:11px 12px;border:1px solid #a9c1d1;border-radius:10px;color:#102f55;background:#fff;font:500 13px/1.45 Manrope,system-ui,sans-serif;resize:vertical}
-.planner-field input{min-height:45px}
-.planner-field textarea{min-height:72px}
-.planner-field input::placeholder,.planner-field textarea::placeholder{color:#70859a}
-.planner-field input:focus,.planner-field textarea:focus{outline:3px solid rgba(10,167,216,.22);border-color:#087fa6}
-.planner-actions{display:grid;grid-template-columns:1fr;gap:10px;margin-top:2px}
-.planner-actions .secondary-button{margin:0;min-height:47px;color:#183f70;background:#f8fafb}
-.planner-privacy{margin:13px 0 0;color:#405a70;font-size:11px;line-height:1.5}.planner-privacy b{color:#102f55}
-
-.preview-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
-.preview-head h3{margin:0;color:#102f55;font-size:clamp(22px,2.5vw,31px);letter-spacing:-.04em}
-.workflow-diagram{display:grid;gap:12px;margin:24px 0;padding:0;list-style:none}
-.workflow-diagram li{position:relative;display:grid;grid-template-columns:46px minmax(0,1fr);gap:14px;align-items:center;min-height:76px;padding:13px 16px;border:1px solid #b8ccd9;border-radius:14px;background:#f8fafb}
-.workflow-diagram li:not(:last-child)::after{content:"↓";position:absolute;left:31px;bottom:-17px;z-index:2;display:grid;place-items:center;width:20px;height:20px;border:1px solid #b8ccd9;border-radius:50%;color:#234f88;background:#fff;font-size:11px;font-weight:900}
-.workflow-diagram li>span{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;color:#fff;background:#234f88;font:700 12px "DM Mono",monospace}
-.workflow-diagram b,.workflow-diagram small{display:block}.workflow-diagram b{color:#102f55;font-size:14px}.workflow-diagram small{margin-top:4px;color:#405a70;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
-.workflow-diagram .ai-step{border-color:#69b4d4;background:#edf7fb;box-shadow:inset 4px 0 0 #0aa7d8}.workflow-diagram .ai-step>span{background:#0aa7d8}
-.workflow-diagram .control-step{border-color:#76c1be;background:#e9f7f5;box-shadow:inset 4px 0 0 #07979a}.workflow-diagram .control-step>span{background:#07979a}
-@media(max-width:1040px){.planner-grid{grid-template-columns:1fr}.workflow-preview{order:2}}
-@media(max-width:680px){.hero-copy h1.hero-title{font-size:clamp(34px,10.5vw,48px)}.hero-copy .hero-subtitle{font-size:24px}.hero-copy .hero-description{font-size:14px}.planner-form,.workflow-preview{padding:20px 16px}.planner-section{grid-template-columns:38px minmax(0,1fr);gap:10px 12px}.planner-number{width:38px;height:38px}.planner-actions{grid-template-columns:1fr}.preview-head{display:grid}.workflow-diagram li{grid-template-columns:40px minmax(0,1fr);padding:12px}.workflow-diagram li>span{width:38px;height:38px}.workflow-diagram li:not(:last-child)::after{left:27px}}
+@media(max-width:680px){
+  .hero-copy h1.hero-title{font-size:clamp(34px,10.5vw,48px)}
+  .hero-copy .hero-subtitle{font-size:24px}
+  .hero-copy .hero-description{font-size:14px}
+}
 
 /* Sim 35 orange highlight language for the API 3 additions. */
 .primary-button.orange{
@@ -568,13 +545,6 @@ body:has(.flow-dialog[open]){overflow:hidden}
   box-shadow:inset 4px 0 0 var(--focus-orange-bright);
 }
 .method-callout b{color:#173f73}.method-callout i{color:var(--focus-orange)}
-.planner-number{box-shadow:inset 0 4px 0 var(--focus-orange-bright),0 8px 18px rgba(35,79,136,.2)}
-.workflow-diagram .ai-step{
-  border-color:#df9a64;
-  background:var(--focus-orange-soft);
-  box-shadow:inset 0 4px 0 var(--focus-orange-bright);
-}
-.workflow-diagram .ai-step>span{background:var(--focus-orange)}
 
 /* Response state uses the same label + value hierarchy as the API1 example. */
 .status-chip{
@@ -746,26 +716,6 @@ body:has(.flow-dialog[open]){overflow:hidden}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .api-eyebrow{flex-wrap:wrap}
 
-/* Guided independent exercise. */
-.planner-form{align-self:start}
-.planner-fields-grid{grid-column:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 12px;min-width:0}
-.planner-fields-grid .planner-field{grid-column:auto;gap:7px}
-.planner-fields-grid .planner-wide{grid-column:1/-1}
-.workflow-preview{align-self:start}
-.workflow-diagram{margin-bottom:18px}
-@media(max-width:1180px){.planner-fields-grid{grid-template-columns:1fr}.planner-fields-grid .planner-wide{grid-column:auto}}
-@media(max-width:680px){.planner-fields-grid{grid-column:1/-1}.workflow-diagram{margin-top:19px}}
-
-/* Explainable readiness score. */
-
-.quality-dashboard{display:grid;grid-template-columns:106px minmax(0,1fr);gap:13px 18px;align-items:center;margin:18px 0;padding:15px;border:1px solid #b8ccd9;border-radius:16px;background:linear-gradient(145deg,#f2f7fa,#fff)}
-.quality-score{--quality:0%;display:grid;place-items:center;align-content:center;width:94px;height:94px;border-radius:50%;background:radial-gradient(circle at center,#fff 0 61%,transparent 63%),conic-gradient(#0aa7d8 var(--quality),#d9e4eb 0);box-shadow:0 8px 18px rgba(16,47,85,.1)}
-.quality-score.strong{background:radial-gradient(circle at center,#fff 0 61%,transparent 63%),conic-gradient(#07979a var(--quality),#d9e4eb 0)}.quality-score.developing{background:radial-gradient(circle at center,#fff 0 61%,transparent 63%),conic-gradient(#df6b25 var(--quality),#d9e4eb 0)}
-.quality-score strong{color:#102f55;font:800 26px/1 Manrope,system-ui,sans-serif;letter-spacing:-.04em}.quality-score>span{margin-top:1px;color:#60778a;font-size:10px}.quality-score small{margin-top:5px;color:#234f88;font-size:8px;font-weight:900;letter-spacing:.11em}
-.quality-dimensions{display:grid;gap:7px}.quality-dimensions>div{display:grid;grid-template-columns:82px minmax(50px,1fr) 22px;gap:8px;align-items:center}.quality-dimensions span{color:#294d69;font-size:11px;font-weight:750}.quality-dimensions i{height:7px;border-radius:99px;background:#d8e3ea;overflow:hidden}.quality-dimensions i b{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#234f88,#0aa7d8,#07979a);transition:width .35s ease}.quality-dimensions strong{color:#405d75;font:600 10px "DM Mono",monospace;text-align:right}.quality-dashboard>p{grid-column:1/-1;margin:0;padding:9px 11px;border-left:4px solid #0aa7d8;border-radius:8px;color:#38546b;background:#fff;font-size:12px;line-height:1.45}
-
-@media(max-width:680px){.quality-dashboard{grid-template-columns:84px minmax(0,1fr);padding:12px;gap:11px}.quality-score{width:78px;height:78px}.quality-score strong{font-size:22px}.quality-dimensions>div{grid-template-columns:72px minmax(32px,1fr) 20px}}
-
 /* Drag-and-build workflow exercise. */
 .sequence-exercise{margin-top:42px;padding:26px;border:1px solid #b8ccd9;border-radius:24px;background:linear-gradient(145deg,#eef6fa,#f8fbfd 58%,#fff5ec);box-shadow:0 18px 38px rgba(16,47,85,.08);transition:opacity .3s,filter .3s}
 .sequence-exercise.locked{opacity:.48;filter:saturate(.35);pointer-events:none}
@@ -864,58 +814,96 @@ body:has(.flow-dialog[open]){overflow:hidden}
 
 .sequence-board-head .exercise-state { text-align: start; white-space: normal; }
 
-.planner-example {
-  margin-bottom: 1rem;
-  padding: clamp(1rem, 3vw, 1.5rem);
-  border: 1px solid #a9c5d7;
-  border-radius: 1rem;
-  background: #f0f7fb;
+.api-quiz {
+  --reading-text: 1.0625rem;
+  --reading-label: 1rem;
 }
-.planner-example h3 { margin: 0; color: #102f55; font-size: clamp(1.25rem, 2vw, 1.5rem); }
-.planner-example > p { max-width: 76ch; margin: .5rem 0 1rem; color: #324e67; }
-.planner-example-steps {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: .75rem;
-  margin: 0 0 1rem;
-  padding: 0;
-  list-style: none;
-}
-.planner-example-steps li {
-  padding: .85rem;
-  border: 1px solid #c0d3df;
-  border-radius: .75rem;
+.api-quiz-card {
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border-color: #b8ccd9;
   background: #fff;
 }
-.planner-example-steps b { color: #173d69; }
-.planner-example-steps p { margin: .35rem 0 0; color: #324e67; }
-.planner-example .secondary-button {
-  width: auto;
-  min-height: 44px;
+.api-quiz .api-quiz-count {
   margin: 0;
-  padding: .65rem 1rem;
-  border-color: #9cbbcf;
-  color: #173d69;
-  background: #fff;
+  color: #234f69;
+  font-weight: 750;
 }
-.planner-fields-grid .planner-field { align-content: start; }
-.planner-field > label { color: #173d69; font-weight: 750; }
-.planner-field select { width: 100%; min-width: 0; }
-.planner-field > p { margin: 0; color: #405d75; }
-.planner-environments {
+.api-quiz progress {
+  display: block;
+  width: 100%;
+  height: .6rem;
+  margin: .5rem 0 1.125rem;
+  accent-color: #087f82;
+}
+.api-quiz-context {
+  padding: .8rem 1rem;
+  border: 1px solid #c9d8e3;
+  border-radius: .75rem;
+  color: #29455e;
+  background: #f4f8fb;
+}
+.api-quiz-context p { margin: .25rem 0 0; }
+.api-quiz-card h3 {
+  margin: .75rem 0 1rem;
+  padding: .85rem 1rem;
+  border-inline-start: 4px solid #2f60a0;
+  border-radius: .75rem;
+  color: #102f55;
+  background: #edf7fc;
+  font-size: clamp(1.25rem, 2.2vw, 1.625rem);
+  line-height: 1.3;
+}
+.api-quiz-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+}
+.api-quiz-options button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  align-items: start;
+  gap: .75rem;
+  min-height: 3.75rem;
+  padding: .75rem 1rem;
+  border: 1px solid #afc4d2;
+  border-radius: .75rem;
+  color: #29455e;
+  background: #f8fafb;
+  text-align: start;
+  cursor: pointer;
+}
+.api-quiz-options button b { color: #2f60a0; }
+.api-quiz-options button span { overflow-wrap: anywhere; font-size: 1.0625rem; line-height: 1.45; }
+.api-quiz-options button:hover:not(:disabled) { border-color: #4a93bf; background: #edf7fb; }
+.api-quiz-options button:disabled { cursor: default; }
+.api-quiz-options button.correct { border-color: #76c1be; background: #e6f6f4; }
+.api-quiz-options button.wrong { border-color: #e2a8b0; background: #fcebee; }
+.api-quiz-actions {
+  display: flex;
+  align-items: flex-start;
+  gap: .75rem;
+}
+.api-quiz-feedback {
+  flex: 1 1 auto;
+  margin-top: .875rem;
   padding: .7rem .85rem;
-  border: 1px solid #b8ccd9;
-  border-radius: .65rem;
-  background: #f3f8fb;
+  border: 1px solid #9fcfcd;
+  border-radius: .75rem;
+  color: #175751;
+  background: #e9f7f5;
 }
-.planner-environments summary { color: #173d69; cursor: pointer; font-weight: 750; }
-.planner-environments dl { display: grid; gap: .7rem; margin: .75rem 0 0; }
-.planner-environments dt { color: #173d69; font-weight: 750; }
-.planner-environments dd { margin: .15rem 0 0; color: #405d75; line-height: 1.5; }
+.api-quiz-feedback.error { border-color: #cfb67d; color: #674805; background: #fff8e9; }
+.api-quiz-feedback p { margin: .2rem 0 0; }
+.api-quiz .quiz-next { flex: 0 0 auto; }
 
 @media (max-width: 760px) {
-  .planner-example-steps { grid-template-columns: 1fr; }
+  .api-quiz-options { grid-template-columns: minmax(0, 1fr); }
+  .api-quiz-actions { display: block; }
+  .api-quiz .quiz-next { width: 100%; }
 }
+
 .data-table-wrap { overflow: auto; }
 
 .data-table {

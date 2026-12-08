@@ -733,230 +733,167 @@
     updateSequenceExercise();
   }
 
-  const plannerFields = [
-    "useCaseInput",
-    "environmentInput",
-    "triggerInput",
-    "sourceInput",
-    "sensitivityInput",
-    "aiRoleInput",
-    "modelInput",
-    "formatInput",
-    "visualInput",
-    "controlInput",
-    "fallbackInput"
+  const quizQuestions = [
+    {
+      context: "Tahad võrrelda kahte palganumbrit ja saada muutuse kohta lühikese teksti. Töövoos on Statistikaameti ja Gemini API.",
+      prompt: "Milline on kummagi API roll selles näites?",
+      options: ["Gemini annab ametlikud palgaarvud, Statistikaamet sõnastab selgituse.", "Mõlemad API-d tagastavad samad palgaarvud.", "Statistikaamet annab palgaarvud, Gemini sõnastab selgituse.", "Statistikaamet annab palgaarvud koos Gemini selgitusega."],
+      correct: 2,
+      hint: "Tabel PA111 on Statistikaameti andmeallikas.",
+      explanation: "Statistikaameti API-st tulevad tabeli arvud. Gemini koostab etteantud andmete põhjal teksti."
+    },
+    {
+      context: "Statistikaameti vastuses on kahe kvartali palgaarvud. Mudel peab palgamuutust selgitama kahe lausega.",
+      prompt: "Kes arvutab selles töövoos palga vahe?",
+      options: ["Rakendus arvutab vahe enne Gemini päringut.", "Gemini arvutab vahe selgitust kirjutades.", "Statistikaameti API arvutab valitud kvartalite vahe.", "Tudeng arvutab vahe pärast Gemini vastust."],
+      correct: 0,
+      hint: "Mõtle, milline osa töövoost saab arvud enne teksti koostamist omavahel võrrelda.",
+      explanation: "Rakendus arvutab muutuse ja saadab Geminile nii algsed arvud kui ka arvutuse tulemuse."
+    },
+    {
+      context: "Koostad Gemini POST-päringut. Tahad, et mudel selgitaks ühe lausega, mida tähendab mediaanpalk.",
+      prompt: "Millisele JSON-väljale läheb see juhis?",
+      options: ["model", "input", "store", "usage"],
+      correct: 1,
+      hint: "Mudeli nimi ja mudelile antav ülesanne on päringus eraldi väljadel.",
+      explanation: "Väli input sisaldab ülesannet ja andmeid, mida mudel ülesande täitmiseks vajab."
+    },
+    {
+      context: "Jagad praktikumi lähtekoodi kursusekaaslastega. Rakendus vajab Gemini päringu tegemiseks sinu API-võtit.",
+      prompt: "Kuidas saad võtit kasutada seda lähtekoodiga jagamata?",
+      options: ["Panen võtme lähtekoodi kommentaari.", "Lisan võtme jagatud näidisandmete faili.", "Jätan võtme jagatud päringunäite päisesse.", "Hoian võtit privaatses keskkonnamuutujas, mida rakendus loeb."],
+      correct: 3,
+      hint: "Võti ja jagatav lähtekood saavad asuda eri kohtades.",
+      explanation: "Rakendus saab võtme lugeda keskkonnamuutujast ja lisada selle päringu päisesse."
+    },
+    {
+      context: "Gemini JSON-vastuses on väljad status, steps ja usage. Tahad kuvada mudeli kirjutatud selgituse.",
+      prompt: "Kust leiad selgituse teksti?",
+      options: ["Väljast status, mis näitab mudeli töö seisu.", "Väljal steps oleva model_output-sammu tekstiosast.", "Väljast usage, mis kirjeldab kasutatud tokeneid.", "Päringu väljast input, kuhu läks ülesanne."],
+      correct: 1,
+      hint: "Otsi vastusest sammu, milles on mudeli väljund.",
+      explanation: "Loendis steps on mudeli väljundi samm. Selle sisu väljal content on tekstiosa, mille saad kuvada."
+    },
+    {
+      context: "Rakendus saadab mitu päringut järjest. Gemini API vastab olekukoodiga 429.",
+      prompt: "Mida saad selle vastuse põhjal teha?",
+      options: ["Muudan palgaarvud teise ühikusse.", "Muudan päringu meetodi POST-ist GET-iks.", "Kontrollin kasutuspiirangut ja proovin hiljem harvema sagedusega.", "Asendan JSON-vastuse lihttekstiga."],
+      correct: 2,
+      hint: "429 osutab lubatud kasutusmahu või päringusageduse piirile.",
+      explanation: "Kontrollida tasub teenuse kvoote. Kui vastuses on kirjas, kui kaua oodata, saad järgmisel katsel sellest lähtuda."
+    },
+    {
+      context: "API vastas koodiga 200 OK. Tabel ja arvutus näitavad 236-eurost palgakasvu. Mudel väidab, et kasvu põhjustas suurem tootlikkus.",
+      prompt: "Millist järeldust saad nende andmetega põhjendada?",
+      options: ["200 OK kinnitab nii kasvu suurust kui ka selle põhjust.", "Kui mudel kasvu õigesti arvutas, on ka põhjus kindel.", "Tootlikkus on palgakasvu ainus võimalik põhjus.", "Arvud toetavad 236-eurost kasvu. Põhjuse hindamiseks on vaja lisaandmeid."],
+      correct: 3,
+      hint: "Vaatlusperiood ja palgaarvud näitavad, kui palju näitaja muutus.",
+      explanation: "200 OK kirjeldab päringu tehnilist tulemust. Palgaarvude võrdlus kinnitab muutuse suurust, põhjuste hindamiseks on vaja muud teavet."
+    },
+    {
+      context: "Vajad kolme palgaarvu põhjal kahte selget lauset. Valikus on mitu erineva hinna ja kiirusega mudelit.",
+      prompt: "Kuidas leiad, milline mudel ülesandeks sobib?",
+      options: ["Proovin väiksema kuluga mudelit ja võrdlen selle selgitust algsete arvudega.", "Valin suurima mudeli ja hindan lõpus ainult kiirust.", "Valin mudeli nime järgi ja hindan ainult teksti ladusust.", "Valin odavaima mudeli ja lähtun edaspidi ainult hinnast."],
+      correct: 0,
+      hint: "Mõtle, mida mudel peab tegema ja mille järgi tulemust hindad.",
+      explanation: "Lühikese selgituse puhul saad alustada soodsama mudeliga. Selle sobivust näitab see, kas tekst on arusaadav ja arvud on õiged."
+    },
+    {
+      context: "Rakendus teeb päringu API-vahendajale, kes võib selle suunata eri mudelipakkujatele.",
+      prompt: "Mida tasub vahendaja kasutamisel täpsustada?",
+      options: ["Mitu rida on Statistikaameti vastuses?", "Kas palgaarvud tuleks tabelis ümardada?", "Kes valib mudeli ja kelle süsteemides päringu sisu töödeldakse?", "Mis järjekorras esitad kvartalid diagrammil?"],
+      correct: 2,
+      hint: "Päring liigub läbi rohkem kui ühe teenuse.",
+      explanation: "Vahendaja lisab töövoogu veel ühe osapoole. Selge peaks olema, kuhu päring suunatakse ja kellel on selle sisule ligipääs."
+    },
+    {
+      context: "Tahad saata mudelile küsitlusvastused, milles on inimeste nimed. Näidispäringus on store seatud väärtusele false.",
+      prompt: "Mida tasub enne saatmist kontrollida?",
+      options: ["Kas neid andmeid tohib teenusele saata ning kuidas teenus neid logib ja töötleb.", "Kas päringu pealkiri ütleb, et tegu on küsitlusega.", "Kas mudel oskab nimed pärast vastamist tekstist eemaldada.", "Kas andmed on tabelis, sest tabeli vorming määrab nende säilitamise."],
+      correct: 0,
+      hint: "Päringu oleku salvestamine ja teenuses toimuv andmetöötlus on eri asjad.",
+      explanation: "store: false puudutab päringu oleku salvestamist. Logimise ja muu andmetöötluse kohta saad teavet teenuse tingimustest."
+    }
   ];
 
-  const surveyPlannerExample = {
-    useCaseInput: "survey",
-    environmentInput: "r",
-    triggerInput: "button",
-    sourceInput: "csv",
-    sensitivityInput: "internal",
-    aiRoleInput: "classify",
-    modelInput: "local",
-    formatInput: "schema",
-    visualInput: "table",
-    controlInput: "approve",
-    fallbackInput: "queue"
-  };
+  const quizOptions = $("#apiQuizOptions");
+  const quizFeedback = $("#apiQuizFeedback");
+  const quizNext = $("#apiQuizNext");
+  let quizIndex = 0;
+  let quizFirstTry = 0;
 
-  function plannerValue(id) {
-    return $(`#${id}`).value.trim();
-  }
-
-  function plannerLabel(id, fallback) {
-    const select = $(`#${id}`);
-    return select.value ? select.selectedOptions[0].textContent.trim() : fallback;
-  }
-
-  const workflowProfiles = {
-    statistics: {
-      roles: ["explain", "detect"],
-      sources: ["statistics-api", "database-api", "csv"],
-      visuals: ["kpi", "chart", "table", "summary"],
-      environments: ["r", "python", "web", "workflow", "sheets", "backend"],
-      triggers: ["button", "schedule", "new-data", "batch"]
-    },
-    survey: {
-      roles: ["classify", "summarize", "detect"],
-      sources: ["form", "csv", "database-api"],
-      visuals: ["chart", "table", "summary"],
-      environments: ["r", "python", "web", "workflow", "sheets", "backend"],
-      triggers: ["button", "schedule", "new-data", "form", "batch"]
-    },
-    documents: {
-      roles: ["extract", "summarize", "classify", "translate"],
-      sources: ["documents", "email", "database-api"],
-      visuals: ["table", "summary", "json"],
-      environments: ["python", "web", "workflow", "backend"],
-      triggers: ["button", "schedule", "new-data", "batch"]
-    },
-    support: {
-      roles: ["classify", "draft", "summarize", "translate", "detect"],
-      sources: ["crm", "email", "form", "database-api"],
-      visuals: ["notification", "table", "summary", "json"],
-      environments: ["python", "web", "workflow", "backend"],
-      triggers: ["button", "schedule", "new-data", "form", "batch"]
-    },
-    meetings: {
-      roles: ["summarize", "extract"],
-      sources: ["documents", "email", "database-api"],
-      visuals: ["summary", "table", "json"],
-      environments: ["python", "web", "workflow", "backend"],
-      triggers: ["button", "schedule", "new-data", "batch"]
-    },
-    content: {
-      roles: ["draft", "translate", "summarize"],
-      sources: ["database-api", "csv", "documents"],
-      visuals: ["summary", "table", "json"],
-      environments: ["python", "web", "workflow", "sheets", "backend"],
-      triggers: ["button", "schedule", "new-data", "form", "batch"]
-    }
-  };
-
-  const roleFormats = {
-    explain: ["json", "schema", "text", "markdown"],
-    classify: ["json", "schema", "table"],
-    extract: ["json", "schema", "table"],
-    summarize: ["text", "markdown", "json", "schema"],
-    draft: ["text", "markdown"],
-    translate: ["text", "markdown", "json", "schema"],
-    detect: ["json", "schema", "table"]
-  };
-
-  const visualFormats = {
-    kpi: ["json", "schema"],
-    chart: ["json", "schema"],
-    table: ["json", "schema", "table"],
-    notification: ["json", "schema", "text"],
-    summary: ["text", "markdown", "json", "schema"],
-    json: ["json", "schema"]
-  };
-
-  const sourceEnvironments = {
-    "statistics-api": ["r", "python", "web", "workflow", "sheets", "backend"],
-    "database-api": ["r", "python", "web", "workflow", "sheets", "backend"],
-    csv: ["r", "python", "web", "workflow", "sheets", "backend"],
-    form: ["r", "python", "web", "workflow", "sheets", "backend"],
-    email: ["python", "web", "workflow", "backend"],
-    documents: ["python", "web", "workflow", "backend"],
-    crm: ["python", "web", "workflow", "backend"]
-  };
-
-  const sourceTriggers = {
-    "statistics-api": ["button", "schedule"],
-    "database-api": ["button", "schedule", "new-data"],
-    csv: ["button", "schedule", "batch"],
-    form: ["button", "schedule", "new-data", "form"],
-    email: ["button", "schedule", "new-data"],
-    documents: ["button", "schedule", "new-data", "batch"],
-    crm: ["button", "schedule", "new-data"]
-  };
-
-  function intersectPlannerOptions(...groups) {
-    const activeGroups = groups.filter(Boolean);
-    if (!activeGroups.length) return null;
-    return activeGroups.slice(1).reduce((result, group) => result.filter((value) => group.includes(value)), [...activeGroups[0]]);
-  }
-
-  function plannerValueAllowed(value, allowed) {
-    return !value || !allowed || allowed.includes(value);
-  }
-
-  function restrictPlannerSelect(id, allowed) {
-    const select = $(`#${id}`);
-    [...select.options].forEach((option) => {
-      option.disabled = Boolean(option.value && allowed && !allowed.includes(option.value));
-    });
-    if (!plannerValueAllowed(select.value, allowed)) select.value = "";
-  }
-
-  function plannerCompatibility(values) {
-    const profile = workflowProfiles[values.useCaseInput];
-    return {
-      roles: profile?.roles || null,
-      sources: profile?.sources || null,
-      visuals: profile?.visuals || null,
-      environments: intersectPlannerOptions(profile?.environments, sourceEnvironments[values.sourceInput]),
-      triggers: intersectPlannerOptions(profile?.triggers, sourceTriggers[values.sourceInput]),
-      formats: intersectPlannerOptions(roleFormats[values.aiRoleInput], visualFormats[values.visualInput]),
-      models: values.environmentInput === "sheets" ? ["gemini", "openai", "anthropic", "azure"] : null
-    };
-  }
-
-  function updatePlannerAvailability() {
-    const values = Object.fromEntries(plannerFields.map((id) => [id, plannerValue(id)]));
-    const compatibility = plannerCompatibility(values);
-    restrictPlannerSelect("sourceInput", compatibility.sources);
-    restrictPlannerSelect("aiRoleInput", compatibility.roles);
-    restrictPlannerSelect("visualInput", compatibility.visuals);
-
-    const refreshedValues = Object.fromEntries(plannerFields.map((id) => [id, plannerValue(id)]));
-    const refreshedCompatibility = plannerCompatibility(refreshedValues);
-    restrictPlannerSelect("environmentInput", refreshedCompatibility.environments);
-    restrictPlannerSelect("triggerInput", refreshedCompatibility.triggers);
-    restrictPlannerSelect("formatInput", refreshedCompatibility.formats);
-    restrictPlannerSelect("modelInput", refreshedCompatibility.models);
-  }
-
-  function renderPlannerFeedback(values) {
-    const hasChoices = Object.values(values).some(Boolean);
-    $("#plannerFeedback").hidden = !hasChoices;
-    if (!hasChoices) return;
-    const { aiRoleInput, formatInput, sensitivityInput, modelInput, controlInput, fallbackInput } = values;
-    $("#clarityFeedback").textContent = aiRoleInput && formatInput
-      ? "Sinu kavandis on mudelil selge ülesanne ja vastusel kindel vorming. Kui tahad näha, kas need toimivad koos, saad proovida paari näidisvastusega."
-      : "Mida peaks mudel tegema ja millisel kujul vastama? Kui need on paigas, on sul lihtsam vastust hinnata.";
-
-    const privacyNotes = {
-      public: "Sinu allikas on avalik. Milliseid välju mudel tegelikult vajab, et sinu ülesandega hakkama saada?",
-      internal: ["gemini", "openai", "anthropic"].includes(modelInput)
-        ? "Kui kavandad asutusesiseste andmete saatmist pilvteenusesse, tasub uurida teenuse tingimusi ja seda, kellel oleks andmetele ligipääs."
-        : "Sinu sisend on asutusesisene. Kes saaks sinu kavandis näha sisendit ja kes mudeli vastust?",
-      personal: "Kui sinu sisendis on isikuandmeid, aitab enne saatmist läbi mõelda, mis alusel neid töötled ja milliseid andmeid ülesandeks päriselt vajad.",
-      sensitive: "Tundlike andmete puhul on oluline enne saatmist välja selgitada, mis alusel neid töötled, millised andmed on vajalikud ja kuidas neid kaitsed."
-    };
-    $("#privacyFeedback").textContent = privacyNotes[sensitivityInput] || "Millist teavet sinu sisend sisaldab? Sellest saad lähtuda, kui mõtled andmete kaitsele.";
-
-    const controlNotes = {
-      approve: "Sinu kavandis kinnitab inimene tulemuse enne kasutamist. Mis aitaks tal otsustada, kas see sobib?",
-      facts: "Sinu kavandis saab inimene minna algallika juurde tagasi ja vaadata, kas see kinnitab mudeli väiteid.",
-      exceptions: "Millise tunnuse järgi saab sinu töövoog aru, et juhtum vajab inimese pilku?",
-      sample: "Juhuvalim aitab sul märgata korduvaid vigu. Konkreetse vastuseni jõuab kontroll siis, kui see satub valimisse.",
-      owner: "Sinu kavandis vaatab tulemuse üle valdkonna eest vastutav inimene. Mis allikat ta selleks kasutaks?"
-    };
-    $("#controlFeedback").textContent = controlNotes[controlInput] || "Millal oleks inimese pilgust sinu töövoos kõige rohkem abi?";
-    $("#fallbackFeedback").textContent = fallbackInput
-      ? "Millal sinu valitud varuplaan käivitub ja kuidas pooleli jäänud tööga edasi lähed?"
-      : "Mis saaks sinu kavandis tööst, mis tõrke tõttu pooleli jääb?";
-  }
-
-  function updatePlannerPreview() {
-    const values = Object.fromEntries(plannerFields.map((id) => [id, plannerValue(id)]));
-    const completedFields = Object.values(values).filter(Boolean).length;
-    $("#plannerState").textContent = `${completedFields} / ${plannerFields.length} valikut`;
-    $("#previewTrigger").textContent = [plannerLabel("useCaseInput", "Kasutusjuht valimata"), plannerLabel("triggerInput", "käivitus valimata"), plannerLabel("environmentInput", "keskkond valimata")].join(" · ");
-    $("#previewSource").textContent = [plannerLabel("sourceInput", "Allikas valimata"), plannerLabel("sensitivityInput", "tundlikkus valimata")].join(" · ");
-    $("#previewAi").textContent = [plannerLabel("modelInput", "Mudel valimata"), plannerLabel("aiRoleInput", "ülesanne määramata")].join(" · ");
-    $("#previewOutput").textContent = [plannerLabel("formatInput", "Vorming valimata"), plannerLabel("visualInput", "vaade valimata")].join(" · ");
-    $("#previewControl").textContent = [plannerLabel("controlInput", "Kontroll valimata"), plannerLabel("fallbackInput", "varuplaan valimata")].join(" · ");
-
-    renderPlannerFeedback(values);
+  function renderQuizQuestion() {
+    const question = quizQuestions[quizIndex];
+    $("#apiQuizCount").textContent = `Küsimus ${quizIndex + 1} / ${quizQuestions.length}`;
+    const progress = $("#apiQuizProgress");
+    progress.max = quizQuestions.length;
+    progress.value = quizIndex;
+    $("#apiQuizContext").textContent = question.context;
+    $("#apiQuizPrompt").textContent = question.prompt;
+    quizFeedback.hidden = true;
+    quizNext.hidden = true;
+    quizOptions.replaceChildren(...question.options.map((option, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.answer = String(index);
+      const letter = document.createElement("b");
+      letter.textContent = "ABCD"[index];
+      const text = document.createElement("span");
+      text.textContent = option;
+      button.append(letter, text);
+      return button;
+    }));
     syncHeight();
   }
 
-  function resetPlanner() {
-    $("#workflowPlanner").reset();
-    updatePlannerAvailability();
-    updatePlannerPreview();
+  function chooseQuizAnswer(event) {
+    const answer = event.target.closest("button[data-answer]");
+    if (!answer || answer.disabled || els.practiceSuite.inert) return;
+    const question = quizQuestions[quizIndex];
+    const correct = Number(answer.dataset.answer) === question.correct;
+    quizFeedback.classList.toggle("success", correct);
+    quizFeedback.classList.toggle("error", !correct);
+    $("#apiQuizFeedbackTitle").textContent = correct ? "Õige vastus" : "Vihje";
+    $("#apiQuizFeedbackText").textContent = correct ? question.explanation : question.hint;
+    quizFeedback.hidden = false;
+
+    if (correct) {
+      if (!quizOptions.querySelector(".wrong")) quizFirstTry += 1;
+      [...quizOptions.children].forEach((option) => { option.disabled = true; });
+      answer.classList.add("correct");
+      $("#apiQuizProgress").value = quizIndex + 1;
+      quizNext.textContent = quizIndex + 1 === quizQuestions.length ? "Minu tulemus" : "Järgmine küsimus";
+      quizNext.hidden = false;
+      quizNext.focus();
+    } else {
+      answer.disabled = true;
+      answer.classList.add("wrong");
+    }
+    syncHeight();
   }
 
-  function loadPlannerExample() {
-    Object.entries(surveyPlannerExample).forEach(([id, value]) => { $(`#${id}`).value = value; });
-    updatePlannerAvailability();
-    updatePlannerPreview();
-    $("#useCaseInput").focus();
+  function advanceQuiz() {
+    if (quizNext.hidden || els.practiceSuite.inert) return;
+    quizIndex += 1;
+    if (quizIndex < quizQuestions.length) {
+      renderQuizQuestion();
+      $("#apiQuizContext").focus();
+      return;
+    }
+    $("#apiQuizRound").hidden = true;
+    $("#apiQuizSummary").hidden = false;
+    const result = $("#apiQuizScore");
+    result.textContent = `Vastasid esimesel katsel õigesti ${quizFirstTry} küsimusele ${quizQuestions.length}-st.`;
+    result.focus();
+    syncHeight();
+  }
+
+  function resetQuiz() {
+    quizIndex = 0;
+    quizFirstTry = 0;
+    $("#apiQuizRound").hidden = false;
+    $("#apiQuizSummary").hidden = true;
+    renderQuizQuestion();
   }
 
   function reset() {
@@ -997,7 +934,7 @@
     });
     updateRequestPreview();
     resetSequenceExercise();
-    resetPlanner();
+    resetQuiz();
     showResponsePanel("consolePanel");
     updateProgress();
     showStep(1);
@@ -1062,12 +999,12 @@
     if (event.target.matches("select")) updateSequenceExercise();
   });
   $("#resetSequence").addEventListener("click", resetSequenceExercise);
-  plannerFields.forEach((id) => $(`#${id}`).addEventListener("change", () => {
-    updatePlannerAvailability();
-    updatePlannerPreview();
-  }));
-  $("#loadPlannerExample").addEventListener("click", loadPlannerExample);
-  $("#clearWorkflow").addEventListener("click", resetPlanner);
+  quizOptions.addEventListener("click", chooseQuizAnswer);
+  quizNext.addEventListener("click", advanceQuiz);
+  $("#restartApiQuiz").addEventListener("click", () => {
+    resetQuiz();
+    $("#apiQuizContext").focus();
+  });
   els.modelGuide.addEventListener("click", () => {
     const target = $("#model-request-title");
     target.focus({ preventScroll: true });
@@ -1095,7 +1032,6 @@
   updateProgress();
   showStep(1);
   updateSequenceExercise();
-  updatePlannerAvailability();
-  updatePlannerPreview();
+  resetQuiz();
   window.setTimeout(syncHeight, 100);
 })();
