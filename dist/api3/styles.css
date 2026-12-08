@@ -862,14 +862,6 @@ body:has(.flow-dialog[open]){overflow:hidden}
 .data-summary .comparison-note, .model-result .comparison-note { margin-bottom: 0; }
 .data-summary .comparison-note { font-weight: 700; }
 
-.sequence-brief .sequence-calculation {
-  padding: .8rem 1rem;
-  border-inline-start: 4px solid #087f82;
-  border-radius: .5rem;
-  color: #173d69;
-  background: #eaf5f6;
-}
-.sequence-brief .sequence-calculation strong { font-size: 1.125rem; }
 .sequence-board-head .exercise-state { text-align: start; white-space: normal; }
 
 .planner-example {
