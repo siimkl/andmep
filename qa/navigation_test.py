@@ -314,6 +314,10 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
             assert evaluate("""[2, 0, 1, 3, 1, 2, 3, 0, 2, 0].every((correct, index) => {
               if (!apiQuizContext.textContent || !apiQuizPrompt.textContent.endsWith('?')
                   || apiQuizCount.textContent !== 'Küsimus ' + (index + 1) + ' / 10') return false;
+              const hasExample = !apiQuizExample.hidden;
+              if (hasExample !== (index === 2)) return false;
+              if (hasExample && (JSON.parse(apiQuizExample.textContent).target_lang !== 'FI'
+                  || apiQuizExample.scrollWidth > apiQuizExample.clientWidth)) return false;
               const answer = apiQuizOptions.children[correct];
               answer.click();
               if (!answer.classList.contains('correct') || apiQuizFeedbackText.textContent === ''

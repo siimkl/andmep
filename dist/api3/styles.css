@@ -844,6 +844,16 @@ body:has(.flow-dialog[open]){overflow:hidden}
   background: #f4f8fb;
 }
 .api-quiz-context p { margin: .25rem 0 0; }
+.api-quiz-context pre {
+  margin: .65rem 0 0;
+  padding: .65rem .8rem;
+  border: 1px solid #c9d8e3;
+  border-radius: .5rem;
+  color: #173d69;
+  background: #fff;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 .api-quiz-card h3 {
   margin: .75rem 0 1rem;
   padding: .85rem 1rem;

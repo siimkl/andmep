@@ -753,12 +753,13 @@
       source: "https://docs.github.com/en/search-github/searching-on-github/searching-issues-and-pull-requests#search-by-when-an-issue-or-pull-request-was-closed"
     },
     {
-      context: "DeepL-i tõlke API saab sisendiks teksti ja sihtkeele ning tagastab tõlke. E-pood saadab sinna uued tootekirjeldused, et saada igale tootele ka soomekeelne kirjeldus.",
-      prompt: "Milline päringuväli määrab, et tõlge tuleb soome keeles?",
-      options: ["source_lang", "target_lang", "text", "context"],
+      context: "E-pood saadab DeepL-i tõlke API-le ingliskeelse tootekirjelduse ja küsib soomekeelset tõlget. Allolevas JSON-päringus on EN inglise keele ja FI soome keele kood.",
+      example: '{\n  "text": ["Rain jacket"],\n  "source_lang": "EN",\n  "target_lang": "FI"\n}',
+      prompt: "Milline päringu osa määrab, mis keeles tõlge tagasi tuleb?",
+      options: ["source_lang", "target_lang", "text", "API aadress"],
       correct: 1,
-      hint: "Sihtkeel on keel, millesse tekst tõlgitakse.",
-      explanation: "Väärtus FI väljal target_lang annab DeepL-ile teada, et tõlge peab olema soome keeles.",
+      hint: "Näites soovib e-pood soomekeelset tõlget. Vaata, millise välja väärtus on FI.",
+      explanation: "Väli source_lang näitab algse teksti keelt. Väli target_lang määrab tõlke keele. Siin on selle väärtus FI ehk soome keel.",
       source: "https://developers.deepl.com/api-reference/translate/request-translation"
     },
     {
@@ -839,6 +840,9 @@
     progress.max = quizQuestions.length;
     progress.value = quizIndex;
     $("#apiQuizContext").textContent = question.context;
+    const example = $("#apiQuizExample");
+    example.textContent = question.example ?? "";
+    example.hidden = !question.example;
     $("#apiQuizPrompt").textContent = question.prompt;
     quizFeedback.hidden = true;
     quizNext.hidden = true;
