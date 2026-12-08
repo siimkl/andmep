@@ -735,81 +735,81 @@
 
   const quizQuestions = [
     {
-      context: "Tahad võrrelda kahte palganumbrit ja saada muutuse kohta lühikese teksti. Töövoos on Statistikaameti ja Gemini API.",
-      prompt: "Milline on kummagi API roll selles näites?",
-      options: ["Gemini annab ametlikud palgaarvud, Statistikaamet sõnastab selgituse.", "Mõlemad API-d tagastavad samad palgaarvud.", "Statistikaamet annab palgaarvud, Gemini sõnastab selgituse.", "Statistikaamet annab palgaarvud koos Gemini selgitusega."],
+      context: "Bussiliini väljumisajad muutuvad. Reisirakendusel on ligipääs sõiduplaani API-le ja keelemudeli API-le.",
+      prompt: "Kumb API annab väljumisajad ja kumb aitab teavituse kirjutada?",
+      options: ["Keelemudel pakub väljumisajad ja sõiduplaani API kirjutab teavituse.", "Keelemudel leiab ajad eelmise teavituse põhjal ja kirjutab uue.", "Sõiduplaani API annab kehtivad ajad ja keelemudel sõnastab teavituse.", "Sõiduplaani API annab ainult liininumbri ja mudel tuletab selle järgi ajad."],
       correct: 2,
-      hint: "Tabel PA111 on Statistikaameti andmeallikas.",
-      explanation: "Statistikaameti API-st tulevad tabeli arvud. Gemini koostab etteantud andmete põhjal teksti."
+      hint: "Millises teenuses on kehtivad väljumisajad juba olemas?",
+      explanation: "Kehtivad ajad tulevad sõiduplaani API-st. Keelemudel saab nende põhjal kirjutada reisijale selge teavituse."
     },
     {
-      context: "Statistikaameti vastuses on kahe kvartali palgaarvud. Mudel peab palgamuutust selgitama kahe lausega.",
-      prompt: "Kes arvutab selles töövoos palga vahe?",
-      options: ["Rakendus arvutab vahe enne Gemini päringut.", "Gemini arvutab vahe selgitust kirjutades.", "Statistikaameti API arvutab valitud kvartalite vahe.", "Tudeng arvutab vahe pärast Gemini vastust."],
+      context: "Raamatukogu API tagastab jaanuari ja veebruari laenutuste arvu. Kuuaruandesse on vaja nende vahet ja üht lauset muutuse kohta.",
+      prompt: "Kuidas saad kontrollitava arvutuse ja lühikese selgituse?",
+      options: ["Rakendus arvutab vahe ja saadab tulemuse koos lähtearvudega mudelile.", "Mudel annab vahe, mille rakendus võtab kontrollimata aruandesse.", "Rakendus saadab mudelile ainult veebruari arvu ja palub selgitada muutust.", "Rakendus liidab kahe kuu laenutused ja palub mudelil kogusummat selgitada."],
       correct: 0,
-      hint: "Mõtle, milline osa töövoost saab arvud enne teksti koostamist omavahel võrrelda.",
-      explanation: "Rakendus arvutab muutuse ja saadab Geminile nii algsed arvud kui ka arvutuse tulemuse."
+      hint: "Vahe saab välja arvutada juba siis, kui mõlema kuu arvud on käes.",
+      explanation: "Rakendus saab kahe kuu arvud ise lahutada. Mudel sõnastab saadud tulemuse ja lauset saab algsete arvudega võrrelda."
     },
     {
-      context: "Koostad Gemini POST-päringut. Tahad, et mudel selgitaks ühe lausega, mida tähendab mediaanpalk.",
-      prompt: "Millisele JSON-väljale läheb see juhis?",
+      context: "Muuseum tahab POST-päringuga lasta keelemudelil tõlkida saaliteksti inglise keelde. Näidispäringu JSON-is on väljad model, input ja store.",
+      prompt: "Millisele väljale lähevad saalitekst ja tõlkejuhis?",
       options: ["model", "input", "store", "usage"],
       correct: 1,
-      hint: "Mudeli nimi ja mudelile antav ülesanne on päringus eraldi väljadel.",
-      explanation: "Väli input sisaldab ülesannet ja andmeid, mida mudel ülesande täitmiseks vajab."
+      hint: "Tõlke lähteks on tekst ja ülesanne, mille mudel peab saama.",
+      explanation: "Selles näites sisaldab input nii saaliteksti kui ka juhist see inglise keelde tõlkida."
     },
     {
-      context: "Jagad praktikumi lähtekoodi kursusekaaslastega. Rakendus vajab Gemini päringu tegemiseks sinu API-võtit.",
-      prompt: "Kuidas saad võtit kasutada seda lähtekoodiga jagamata?",
-      options: ["Panen võtme lähtekoodi kommentaari.", "Lisan võtme jagatud näidisandmete faili.", "Jätan võtme jagatud päringunäite päisesse.", "Hoian võtit privaatses keskkonnamuutujas, mida rakendus loeb."],
+      context: "Spordiklubi rakendus loeb võistlustulemusi API-st. Rakenduse lähtekood on avalik ja päringuid teeb server.",
+      prompt: "Kus saad võtit hoida nii, et see jääb privaatseks ja server saab seda kasutada?",
+      options: ["Avaliku lähtekoodi kommentaaris.", "Koos avaliku näidisandmete failiga.", "Brauserisse saadetavas seadistusfailis.", "Serveri privaatses keskkonnamuutujas."],
       correct: 3,
-      hint: "Võti ja jagatav lähtekood saavad asuda eri kohtades.",
-      explanation: "Rakendus saab võtme lugeda keskkonnamuutujast ja lisada selle päringu päisesse."
+      hint: "Päringu saadab server, seega piisab sellest, kui võti on serverile kättesaadav.",
+      explanation: "Server saab võtme lugeda privaatsest keskkonnamuutujast ja lisada selle API-päringule."
     },
     {
-      context: "Gemini JSON-vastuses on väljad status, steps ja usage. Tahad kuvada mudeli kirjutatud selgituse.",
-      prompt: "Kust leiad selgituse teksti?",
-      options: ["Väljast status, mis näitab mudeli töö seisu.", "Väljal steps oleva model_output-sammu tekstiosast.", "Väljast usage, mis kirjeldab kasutatud tokeneid.", "Päringu väljast input, kuhu läks ülesanne."],
+      context: "Kasutajatugi küsis mudelilt vastuse mustandit. Selle teenuse JSON-vastuses on väljad status, steps ja usage.",
+      prompt: "Kust leiad kliendile mõeldud vastuseteksti?",
+      options: ["Väljast status, mis näitab mudeli töö seisu.", "Väljal steps oleva model_output-sammu tekstiosast.", "Väljast usage, mis kirjeldab kasutatud tokeneid.", "Päringu väljast input, kuhu läks kliendi küsimus."],
       correct: 1,
       hint: "Otsi vastusest sammu, milles on mudeli väljund.",
-      explanation: "Loendis steps on mudeli väljundi samm. Selle sisu väljal content on tekstiosa, mille saad kuvada."
+      explanation: "Selles näidisvastuses on mudeli kirjutatud tekst loendis steps oleva model_output-sammu sisus ehk väljal content."
     },
     {
-      context: "Rakendus saadab mitu päringut järjest. Gemini API vastab olekukoodiga 429.",
-      prompt: "Mida saad selle vastuse põhjal teha?",
-      options: ["Muudan palgaarvud teise ühikusse.", "Muudan päringu meetodi POST-ist GET-iks.", "Kontrollin kasutuspiirangut ja proovin hiljem harvema sagedusega.", "Asendan JSON-vastuse lihttekstiga."],
+      context: "Filmifestivali rakendus saadab arvustusi mudelile ükshaaval kokkuvõtmiseks. Pärast mitut järjestikust päringut tagastab API koodi 429.",
+      prompt: "Kuidas tasub arvustuste töötlemist jätkata?",
+      options: ["Saadan katkestatud päringu kohe mitu korda uuesti.", "Vahetan päringus POST-meetodi GET-i vastu.", "Kontrollin kasutuspiirangut ja proovin hiljem päringuid harvem saata.", "Palun mudelil vastata JSON-i asemel lihttekstis."],
       correct: 2,
       hint: "429 osutab lubatud kasutusmahu või päringusageduse piirile.",
       explanation: "Kontrollida tasub teenuse kvoote. Kui vastuses on kirjas, kui kaua oodata, saad järgmisel katsel sellest lähtuda."
     },
     {
-      context: "API vastas koodiga 200 OK. Tabel ja arvutus näitavad 236-eurost palgakasvu. Mudel väidab, et kasvu põhjustas suurem tootlikkus.",
-      prompt: "Millist järeldust saad nende andmetega põhjendada?",
-      options: ["200 OK kinnitab nii kasvu suurust kui ka selle põhjust.", "Kui mudel kasvu õigesti arvutas, on ka põhjus kindel.", "Tootlikkus on palgakasvu ainus võimalik põhjus.", "Arvud toetavad 236-eurost kasvu. Põhjuse hindamiseks on vaja lisaandmeid."],
+      context: "Vallamaja arvestus näitab, et elektritarbimine vähenes 12%. Mudel kirjutab, et languse põhjustas akende vahetus. Päringu olek on 200 OK.",
+      prompt: "Mida saad nende andmete põhjal kinnitada?",
+      options: ["200 OK kinnitab nii vähenemise suurust kui ka selle põhjust.", "Kui protsent on õige, peab ka selgitus akende kohta paika.", "Tarbimine vähenes igas ruumis 12%.", "Tarbimine vähenes 12%. Põhjuse hindamiseks on vaja lisateavet."],
       correct: 3,
-      hint: "Vaatlusperiood ja palgaarvud näitavad, kui palju näitaja muutus.",
-      explanation: "200 OK kirjeldab päringu tehnilist tulemust. Palgaarvude võrdlus kinnitab muutuse suurust, põhjuste hindamiseks on vaja muud teavet."
+      hint: "Mida mõõdab arvestus ja millist infot oleks vaja akende mõju kohta?",
+      explanation: "200 OK kirjeldab päringu tehnilist tulemust. Arvestus kinnitab muutuse suurust. Akende mõju hindamiseks on vaja muud teavet."
     },
     {
-      context: "Vajad kolme palgaarvu põhjal kahte selget lauset. Valikus on mitu erineva hinna ja kiirusega mudelit.",
-      prompt: "Kuidas leiad, milline mudel ülesandeks sobib?",
-      options: ["Proovin väiksema kuluga mudelit ja võrdlen selle selgitust algsete arvudega.", "Valin suurima mudeli ja hindan lõpus ainult kiirust.", "Valin mudeli nime järgi ja hindan ainult teksti ladusust.", "Valin odavaima mudeli ja lähtun edaspidi ainult hinnast."],
+      context: "Matkaradade haldaja tahab liigitada teateid kolme rühma, näiteks katkine silt, langenud puu ja muu mure. Valikus on mitu eri hinna ja kiirusega mudelit.",
+      prompt: "Kuidas saad hinnata, milline mudel teateid piisavalt hästi liigitab?",
+      options: ["Proovin soodsamat mudelit ja võrdlen selle valikuid inimese liigitatud näidetega.", "Võrdlen mudeleid selle järgi, kui pikalt nad oma valikut selgitavad.", "Valin mudeli selle järgi, mitu teadet ta korraga vastu võtab.", "Valin kiireima mudeli ja mõõdan ainult töötlusaega."],
       correct: 0,
-      hint: "Mõtle, mida mudel peab tegema ja mille järgi tulemust hindad.",
-      explanation: "Lühikese selgituse puhul saad alustada soodsama mudeliga. Selle sobivust näitab see, kas tekst on arusaadav ja arvud on õiged."
+      hint: "Kuidas saad teada, kas konkreetne teade jõudis õigesse rühma?",
+      explanation: "Inimese liigitatud näited annavad võrdluspunkti. Kui soodsam mudel teeb ülesannet piisavalt hästi, saad arvestada ka hinna ja kiirusega."
     },
     {
-      context: "Rakendus teeb päringu API-vahendajale, kes võib selle suunata eri mudelipakkujatele.",
-      prompt: "Mida tasub vahendaja kasutamisel täpsustada?",
-      options: ["Mitu rida on Statistikaameti vastuses?", "Kas palgaarvud tuleks tabelis ümardada?", "Kes valib mudeli ja kelle süsteemides päringu sisu töödeldakse?", "Mis järjekorras esitad kvartalid diagrammil?"],
+      context: "Ürituste korraldaja tahab teha kirjeldustest lühikokkuvõtteid. Rakendus saadab tekstid API-vahendajale, kes võib need suunata eri mudelipakkujatele.",
+      prompt: "Mida tasub vahendaja rolli kohta täpsustada?",
+      options: ["Mis järjekorras kuvatakse üritused kalendris?", "Mitu lauset mahub ürituse kokkuvõttesse?", "Kes valib mudeli ja millised teenused saavad teksti kätte?", "Kuhu pannakse ürituse kuupäev valmis kokkuvõttes?"],
       correct: 2,
-      hint: "Päring liigub läbi rohkem kui ühe teenuse.",
-      explanation: "Vahendaja lisab töövoogu veel ühe osapoole. Selge peaks olema, kuhu päring suunatakse ja kellel on selle sisule ligipääs."
+      hint: "Vahendaja saab tekstid kätte enne mudelipakkujat.",
+      explanation: "Vahendaja lisab töövoogu ühe osapoole. Mudelivalikust oleneb, millisesse teenusesse päring edasi läheb."
     },
     {
-      context: "Tahad saata mudelile küsitlusvastused, milles on inimeste nimed. Näidispäringus on store seatud väärtusele false.",
+      context: "Leiubüroo tahab mudeliga teha leitud esemete kokkuvõtet. Kirjetes on leidjate nimed ja telefoninumbrid. Näidispäringus on store seatud väärtusele false.",
       prompt: "Mida tasub enne saatmist kontrollida?",
-      options: ["Kas neid andmeid tohib teenusele saata ning kuidas teenus neid logib ja töötleb.", "Kas päringu pealkiri ütleb, et tegu on küsitlusega.", "Kas mudel oskab nimed pärast vastamist tekstist eemaldada.", "Kas andmed on tabelis, sest tabeli vorming määrab nende säilitamise."],
+      options: ["Milliseid andmeid kokkuvõte vajab, mida tohib saata ja kuidas teenus neid töötleb.", "Kas mudel oskab nimed valmis kokkuvõttest eemaldada.", "Kas nimed ja telefonid saab päringus eraldi väljadele panna.", "Kas kokkuvõtte saab seada nii lühikeseks, et kontaktid sellesse ei mahu."],
       correct: 0,
       hint: "Päringu oleku salvestamine ja teenuses toimuv andmetöötlus on eri asjad.",
       explanation: "store: false puudutab päringu oleku salvestamist. Logimise ja muu andmetöötluse kohta saad teavet teenuse tingimustest."
