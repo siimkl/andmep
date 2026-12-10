@@ -826,7 +826,14 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
         wait_for_path("/kraapimine/")
         evaluate("[...document.querySelectorAll('#permissionChecklist input')].forEach(input=>input.click()); document.querySelector('[data-run=\"1\"]').click()")
         wait_for_counter("SAMM 2 / 5")
-        evaluate("recordSelector.value='.quote'; textSelector.value='.text'; authorSelector.value='.author'; tagSelector.value='.tags .tag'; selectorFields.dispatchEvent(new Event('change',{bubbles:true})); document.querySelector('[data-run=\"2\"]').click()")
+        assert evaluate("""selectorPreview.querySelectorAll('.is-selected').length === 6
+          && selectorPreview.querySelectorAll('.scrape-sidebar .is-selected').length === 2""")
+        evaluate("selectorModes.querySelector('[data-preview-selector=\".quote .tag\"]').click()")
+        assert evaluate("""selectorPreview.querySelectorAll('.is-selected').length === 4
+          && !selectorPreview.querySelector('.scrape-sidebar .is-selected')""")
+        evaluate("selectorModes.querySelector('[data-preview-selector=\".tags\"]').click()")
+        assert evaluate("selectorPreview.querySelectorAll('.tags.is-selected').length === 2")
+        evaluate("recordSelector.value='.quote'; textSelector.value='.text'; authorSelector.value='.author'; tagSelector.value='.tags'; selectorFields.dispatchEvent(new Event('change',{bubbles:true})); document.querySelector('[data-run=\"2\"]').click()")
         wait_for_counter("SAMM 3 / 5")
         before_scrape = json.loads(evaluate("JSON.stringify({step:document.querySelector('.lesson-panel:not([hidden])').dataset.lesson,hidden:stageCard.hidden,pending:document.querySelector('.lab-grid').classList.contains('result-pending')})"))
         assert before_scrape == {"step": "3", "hidden": True, "pending": True}, before_scrape
@@ -838,18 +845,36 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
         wait_for_counter("SAMM 4 / 5")
         after_scrape = json.loads(evaluate("JSON.stringify({hidden:stageCard.hidden,pending:document.querySelector('.lab-grid').classList.contains('result-pending'),rows:rowCount.textContent})"))
         assert after_scrape == {"hidden": False, "pending": False, "rows": "10"}, after_scrape
-        assert evaluate("resultRows.rows[0].cells.length === 2")
+        assert evaluate("resultRows.rows[0].cells.length === 3 && resultRows.rows[0].cells[0].textContent === 'Albert Einstein'")
+        assert evaluate("rowTarget.textContent === 'oodatud 10' && pageTarget.textContent === 'oodatud 1' && sourceHint.hidden")
         run_dialog_step(4)
         wait_for_counter("SAMM 5 / 5")
         assert evaluate("""rowCount.textContent === '20' && pageCount.textContent === '2'
-          && resultRows.rows[0].cells.length === 4
+          && resultRows.rows[0].cells.length === 6
+          && rowTarget.textContent === 'oodatud 20' && pageTarget.textContent === 'oodatud 2' && !sourceHint.hidden
+          && resultRows.querySelector('time[datetime="2026-12-10"]') !== null
           && resultRows.querySelector('a[href="https://quotes.toscrape.com/page/2/"]') !== null""")
         evaluate("document.querySelector('[data-run=\"5\"]').click()")
         assert evaluate("""progressValue.textContent === '100%' && missingCount.textContent === '0'
           && duplicateCount.textContent === '0' && !qualityResults.hidden && !practiceSuite.inert
-          && csvExample.textContent.startsWith('tsitaat,autor,märksõnad,leht')""")
-        evaluate("scenarioInput.value='file'; methodInput.value='file'; methodInput.dispatchEvent(new Event('change',{bubbles:true}))")
-        assert evaluate("!decisionPreview.hidden && decisionPreview.classList.contains('good')")
+          && !reviewLink.hidden
+          && csvExample.textContent.startsWith('autor,tsitaat,marksona,leht,allikas,kogutud')""")
+        evaluate("pageModes.querySelector('[data-page-mode=script]').click()")
+        assert evaluate("rawQuoteCount.textContent === '0' && pageModeNote.textContent.includes('read_html()')")
+        evaluate("pageModes.querySelector('[data-page-mode=static]').click()")
+        assert evaluate("rawQuoteCount.textContent === '10'")
+        evaluate("practiceSuite.querySelector('[data-review=source] [data-answer=html]').click()")
+        assert evaluate("""!practiceSuite.querySelector('[data-review=source] .scrape-review-feedback').hidden
+          && reviewProgress.textContent.startsWith('0 / 5')""")
+        evaluate("practiceSuite.querySelector('[data-order=check]').click()")
+        assert evaluate("reviewOrder.children.length === 0")
+        evaluate("""['read', 'extract', 'merge', 'check'].forEach(step =>
+          practiceSuite.querySelector('[data-order="' + step + '"]').click());
+          ['csv', '.tags', 'compare', 'script'].forEach(answer =>
+            practiceSuite.querySelector('[data-answer="' + answer + '"]').click());""")
+        assert evaluate("reviewOrder.children.length === 4 && reviewProgress.textContent === '5 / 5 ülesannet tehtud'")
+        evaluate("reviewReset.click()")
+        assert evaluate("reviewOrder.children.length === 0 && reviewProgress.textContent.startsWith('0 / 5')")
         evaluate("stageCard.scrollIntoView({block:'start', behavior:'instant'})")
         screenshot("kraapimine-result.png")
         command("Emulation.setDeviceMetricsOverride", {"width": 390, "height": 844, "deviceScaleFactor": 1, "mobile": True})

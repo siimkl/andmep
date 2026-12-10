@@ -53,17 +53,31 @@
   ];
 
   const dialogConfigs = {
-    3: { endpoint: "/page/1/", action: "Leiab tsitaadi ja autori", close: "Vaata esimese lehe näidist" },
-    4: { endpoint: "/page/1/ ja /page/2/", action: "Ühendab kahe lehe read", close: "Vaata kahe lehe näidist" }
+    3: { endpoint: "/page/1/", action: "Koostab esimese lehe read", close: "Vaata esimese lehe näidist" },
+    4: { endpoint: "/page/2/", action: "Lisab teise lehe read", close: "Vaata kahe lehe näidist" }
   };
 
-  const decisionAnswers = {
-    few: { method: "manual", title: "Sobib käsitsi kopeerimine", text: "Kolme väärtuse ühekordseks kogumiseks piisab enamasti veebilehelt kopeerimisest." },
-    file: { method: "file", title: "Sobib ametlik CSV-fail", text: "Valmis failist saab andmed tabelina otse sisse lugeda." },
-    api: { method: "api", title: "Sobib dokumenteeritud API", text: "Dokumentatsioon kirjeldab, milliselt aadressilt ja milliste parameetritega andmeid küsida." },
-    static: { method: "scrape", title: "Sobib veebikraapimine", text: "Kui veebilehte tohib sel viisil kasutada, saab rakendus samade selektoritega iga kord tsitaadiplokid üles leida." },
-    restricted: { method: "stop", title: "Esmalt on vaja volitust", text: "Siseveebi andmete kogumise, säilitamise ja edastamise tingimused tuleb volituse andjaga kokku leppida." }
+  const sampleDate = "2026-12-10";
+
+  const selectorNotes = {
+    ".tag": "Valikusse jõuavad ka külgriba märksõnad.",
+    ".quote .tag": "Valikusse jõuavad ainult tsitaadiplokkides olevad üksikud märksõnad.",
+    ".tags": "Iga märgitud ala annab ühe tsitaadi märksõnad ühte tabelilahtrisse."
   };
+
+  const reviewAnswers = {
+    source: { answer: "csv", hint: "Milline variant on juba tabelifailina olemas?", reason: "CSV-faili saad otse tabelina sisse lugeda." },
+    tags: { answer: ".tags", hint: "Vaata, milline klass tähistab kogu ala.", reason: ".tags valib iga tsitaadi terve märksõnade ala. Nii saad ühe väärtuse iga rea jaoks." },
+    quality: { answer: "compare", hint: "Kus näed, milline autor ja millised märksõnad algse tsitaadi juurde kuuluvad?", reason: "Võrdle vähemalt kaht rida veebilehega. See aitab märgata ka viga, mis ei muuda ridade arvu." },
+    script: { answer: "script", hint: "Mõtle, mis toimub pärast HTML-i jõudmist brauserisse.", reason: "Brauser käivitab JavaScripti ja lisab tsitaadiplokid. Töölehe read_html() loeb serverilt tulnud HTML-i." }
+  };
+  const expectedOrder = ["read", "extract", "merge", "check"];
+  const orderHints = [
+    "Alustamiseks läheb vaja lehtede HTML-i.",
+    "Nüüd saad otsida kummagi lehe HTML-ist vajalikud väljad.",
+    "Mõlema lehe tabelid on käes. Järgmisena saad need kokku panna.",
+    "Kui read on ühes tabelis, saad üle vaadata tulemuse ja faili salvestada."
+  ];
 
   const els = {
     progressValue: $("#progressValue"), progressText: $("#progressText"), progressBar: $("#progressBar"),
@@ -75,8 +89,10 @@
     permissionChecklist: $("#permissionChecklist"), permissionFeedback: $("#permissionFeedback"),
     selectorFields: $("#selectorFields"), selectorFeedback: $("#selectorFeedback"),
     prevLesson: $("#prevLesson"), nextLesson: $("#nextLesson"),
-    practiceSuite: $("#practiceSuite"), scenarioInput: $("#scenarioInput"), methodInput: $("#methodInput"),
-    decisionPreview: $("#decisionPreview"), inspectorHelpOpen: $("#inspectorHelpOpen"),
+    practiceSuite: $("#practiceSuite"), reviewOrder: $("#reviewOrder"), reviewProgress: $("#reviewProgress"),
+    selectorModes: $("#selectorModes"), selectorPreview: $("#selectorPreview"), selectorPreviewNote: $("#selectorPreviewNote"),
+    pageModes: $("#pageModes"), rawQuoteCount: $("#rawQuoteCount"), pageModeNote: $("#pageModeNote"),
+    inspectorHelpOpen: $("#inspectorHelpOpen"),
     inspectorHelpDialog: $("#inspectorHelpDialog"), inspectorHelpClose: $("#inspectorHelpClose"),
     flowDialog: $("#flowDialog"),
     dialogFlowStage: $("#dialogFlowStage"), dialogFlowStatus: $("#dialogFlowStatus"), dialogApiName: $("#dialogApiName"),
@@ -133,7 +149,9 @@
     els.currentStepLabel.textContent = `SAMM ${step} / ${TOTAL_STEPS}`;
     els.prevLesson.disabled = step === 1;
     els.nextLesson.disabled = step === TOTAL_STEPS || step >= completed + 1;
-    setResultPanelVisible(step >= 3 && completed >= 3);
+    const showResult = step >= 3 && completed >= 3;
+    setResultPanelVisible(showResult);
+    if (showResult) applyStepResult(Math.min(step, completed));
     if (manual) $(".control-card").scrollIntoView({ behavior: "smooth", block: "start" });
     syncHeight();
   }
@@ -155,6 +173,10 @@
     return String(value).replace(/[&<>'"]/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" })[character]);
   }
 
+  function pageAddress(page) {
+    return `https://quotes.toscrape.com/page/${page}/`;
+  }
+
   function renderRows(count) {
     const rows = sampleRows.slice(0, count);
     const fullFields = count === 20;
@@ -162,13 +184,17 @@
     $$(".source-column", els.dataPanel).forEach((column) => { column.hidden = !fullFields; });
     els.resultRows.innerHTML = previewRows.map((row) => {
       const sourceCells = fullFields
-        ? `<td role="cell"><span class="row-label" aria-hidden="true">Märksõnad </span>${escapeHtml(row.tags)}</td>
-           <td role="cell"><span class="row-label" aria-hidden="true">Leht </span><a href="https://quotes.toscrape.com/page/${row.page}/" target="_blank" rel="noopener noreferrer" aria-label="Harjutusveebi lehekülg ${row.page} (avaneb uuel vahelehel)">${row.page}</a></td>`
+        ? `<td role="cell"><span class="row-label" aria-hidden="true">Leht </span>${row.page}</td>
+           <td role="cell"><span class="row-label" aria-hidden="true">Allikas </span><a href="${pageAddress(row.page)}" title="${pageAddress(row.page)}" target="_blank" rel="noopener noreferrer">/page/${row.page}/</a></td>
+           <td role="cell"><span class="row-label" aria-hidden="true">Kogutud </span><time datetime="${sampleDate}">${sampleDate}</time></td>`
         : "";
-      return `<tr role="row"><td role="cell">${escapeHtml(row.quote)}</td><td role="cell">${escapeHtml(row.author)}</td>${sourceCells}</tr>`;
+      return `<tr role="row"><td role="cell">${escapeHtml(row.author)}</td><td role="cell">${escapeHtml(row.quote)}</td><td role="cell"><span class="row-label" aria-hidden="true">Märksõnad </span>${escapeHtml(row.tags)}</td>${sourceCells}</tr>`;
     }).join("");
     els.rowCount.textContent = String(rows.length);
     els.pageCount.textContent = String(new Set(rows.map((row) => row.page)).size);
+    $("#rowTarget").textContent = fullFields ? "oodatud 20" : "oodatud 10";
+    $("#pageTarget").textContent = fullFields ? "oodatud 2" : "oodatud 1";
+    $("#sourceHint").hidden = !fullFields;
     els.tableState.textContent = `Näidatud ${previewRows.length} / ${rows.length} kirjet`;
     els.dataPanel.hidden = false;
   }
@@ -180,19 +206,22 @@
     const secondPage = sampleRows.filter((row) => row.page === 2).length;
     els.missingCount.textContent = String(missing);
     els.duplicateCount.textContent = String(duplicate);
-    els.qualityResults.textContent = `Esimese lehe näidises on ${firstPage} kirjet ja teise lehe näidises ${secondPage} kirjet.`;
+    $("#coverageCheck").textContent = `Esimeselt lehelt ${firstPage} rida, teiselt lehelt ${secondPage} rida.`;
+    $("#originCheck").textContent = `Näidise igal real on allika aadress ja kogumise kuupäev ${sampleDate}.`;
     els.qualityResults.hidden = false;
   }
 
   function applyStepResult(step) {
+    els.missingCount.textContent = "—";
+    els.duplicateCount.textContent = "—";
+    els.qualityResults.hidden = true;
     if (step === 3) {
-      setResultPanelVisible(true);
       setStatus("Esimese lehe näidis");
-      setContext("Selektor .quote valib HTML-ist tsitaadiplokid. Iga plokk annab tabelisse ühe rea.");
+      setContext("Iga tsitaadiplokk andis ühe rea autori, tsitaadi ja märksõnadega.");
       renderRows(10);
     } else if (step === 4) {
       setStatus("Kahe lehe näidis");
-      setContext("Eelvaate leheküljenumber avab vastava allikalehe uuel vahelehel.");
+      setContext("Teise lehe read on esimese all. Päritoluveergudest näed, kust ja millal kirje koguti.");
       renderRows(20);
     } else if (step === 5) {
       setStatus("Näidisandmed on kontrollitud");
@@ -203,7 +232,6 @@
   }
 
   function completeStep(step) {
-    applyStepResult(step);
     completed = step;
     const button = $(`[data-run="${step}"]`);
     button.disabled = true;
@@ -212,6 +240,7 @@
     if (step === 2) $$("select", els.selectorFields).forEach((select) => { select.disabled = true; });
     if (step === TOTAL_STEPS) {
       $(`[data-lesson="${step}"]`).classList.add("completed");
+      $("#reviewLink").hidden = false;
       els.practiceSuite.classList.remove("locked");
       els.practiceSuite.removeAttribute("aria-disabled");
       els.practiceSuite.inert = false;
@@ -273,7 +302,7 @@
       tags: $("#tagSelector").value
     };
     const selected = Object.values(values).filter(Boolean).length;
-    const correct = values.record === ".quote" && values.text === ".text" && values.author === ".author" && values.tags === ".tags .tag";
+    const correct = values.record === ".quote" && values.text === ".text" && values.author === ".author" && values.tags === ".tags";
     els.selectorFeedback.className = `selection-feedback ${correct ? "success" : selected === 4 ? "error" : ""}`;
     els.selectorFeedback.textContent = correct
       ? "Kõik neli selektorit sobivad näite HTML-iga."
@@ -283,17 +312,87 @@
     $('[data-run="2"]').disabled = !correct;
   }
 
-  function updateDecisionPractice() {
-    const scenario = els.scenarioInput.value;
-    const method = els.methodInput.value;
-    const answer = decisionAnswers[scenario];
-    els.decisionPreview.hidden = !answer || !method;
-    if (els.decisionPreview.hidden) return;
-    const correct = answer.method === method;
-    els.decisionPreview.className = `decision-preview ${correct ? "good" : "warn"}`;
-    els.decisionPreview.querySelector(":scope > span").textContent = correct ? "✓" : "!";
-    els.decisionPreview.querySelector("h3").textContent = answer.title;
-    els.decisionPreview.querySelector("p").textContent = answer.text;
+  function showSelectorPreview(selector) {
+    $$(".is-selected", els.selectorPreview).forEach((element) => element.classList.remove("is-selected"));
+    const matches = $$(selector, els.selectorPreview);
+    matches.forEach((element) => element.classList.add("is-selected"));
+    $$("button", els.selectorModes).forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.previewSelector === selector));
+    });
+    els.selectorPreviewNote.textContent = `Näidisel leiti ${matches.length} elementi. ${selectorNotes[selector]}`;
+  }
+
+  function showPageMode(mode) {
+    $$("button", els.pageModes).forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.pageMode === mode));
+    });
+    const usesScript = mode === "script";
+    els.rawQuoteCount.textContent = usesScript ? "0" : "10";
+    els.pageModeNote.textContent = usesScript
+      ? "Serveri HTML-is on skript ja andmed, millest brauser hiljem plokid loob. read_html() loeb HTML-i. Brauser käivitab ka skripti."
+      : "Tsitaadiplokid on kohe HTML-is. Nii read_html() kui ka brauser leiavad selles näites 10 plokki.";
+  }
+
+  function updateReviewProgress() {
+    const tasks = $$("[data-review]", els.practiceSuite);
+    const solved = tasks.filter((task) => task.disabled).length;
+    els.reviewProgress.textContent = `${solved} / ${tasks.length} ülesannet tehtud`;
+  }
+
+  function showReviewFeedback(card, text, correct) {
+    const feedback = $(".scrape-review-feedback", card);
+    feedback.hidden = false;
+    feedback.textContent = text;
+    feedback.classList.toggle("success", correct);
+  }
+
+  function addReviewStep(card, button) {
+    const index = els.reviewOrder.children.length;
+    if (button.dataset.order !== expectedOrder[index]) {
+      showReviewFeedback(card, orderHints[index], false);
+      return;
+    }
+
+    const step = document.createElement("li");
+    step.textContent = button.textContent;
+    els.reviewOrder.append(step);
+    button.disabled = true;
+    card.disabled = index + 1 === expectedOrder.length;
+    showReviewFeedback(card, card.disabled
+      ? "Järjekord klapib. CSV-sse jõuavad mõlema lehe kontrollitud read."
+      : orderHints[index + 1], true);
+  }
+
+  function checkReviewAnswer(event) {
+    const button = event.target.closest("[data-answer], [data-order]");
+    if (!button || els.practiceSuite.inert) return;
+    const card = button.closest("[data-review]");
+    if (card.disabled || button.disabled) return;
+
+    if (button.dataset.order) {
+      addReviewStep(card, button);
+    } else {
+      const { answer, hint, reason } = reviewAnswers[card.dataset.review];
+      const correct = button.dataset.answer === answer;
+      button.classList.add(correct ? "correct" : "incorrect");
+      showReviewFeedback(card, correct ? reason : hint, correct);
+      card.disabled = correct;
+    }
+    updateReviewProgress();
+    syncHeight();
+  }
+
+  function resetReview() {
+    els.reviewOrder.replaceChildren();
+    $$("[data-review]", els.practiceSuite).forEach((card) => {
+      card.disabled = false;
+      $(".scrape-review-feedback", card).hidden = true;
+      $$("button", card).forEach((button) => {
+        button.disabled = false;
+        button.classList.remove("correct", "incorrect");
+      });
+    });
+    updateReviewProgress();
     syncHeight();
   }
 
@@ -315,9 +414,12 @@
       select.value = "";
       select.disabled = false;
     });
-    $(".export-example").open = false;
-    els.scenarioInput.value = "";
-    els.methodInput.value = "";
+    $$(".export-example").forEach((details) => { details.open = false; });
+    $('[data-lesson="5"]').classList.remove("completed");
+    $("#reviewLink").hidden = true;
+    showSelectorPreview(".tag");
+    showPageMode("static");
+    resetReview();
     els.practiceSuite.classList.add("locked");
     els.practiceSuite.setAttribute("aria-disabled", "true");
     els.practiceSuite.inert = true;
@@ -333,7 +435,6 @@
     els.qualityResults.hidden = true;
     updatePermissionChecklist();
     updateSelectorChoices();
-    updateDecisionPractice();
     updateProgress();
     showStep(1);
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -341,8 +442,16 @@
 
   els.permissionChecklist.addEventListener("change", updatePermissionChecklist);
   els.selectorFields.addEventListener("change", updateSelectorChoices);
-  els.scenarioInput.addEventListener("change", updateDecisionPractice);
-  els.methodInput.addEventListener("change", updateDecisionPractice);
+  els.selectorModes.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-preview-selector]");
+    if (button) showSelectorPreview(button.dataset.previewSelector);
+  });
+  els.pageModes.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-page-mode]");
+    if (button) showPageMode(button.dataset.pageMode);
+  });
+  els.practiceSuite.addEventListener("click", checkReviewAnswer);
+  $("#reviewReset").addEventListener("click", resetReview);
   $$('[data-run]').forEach((button) => button.addEventListener("click", () => runStep(Number(button.dataset.run))));
   $$(".step").forEach((button) => button.addEventListener("click", () => showStep(Number(button.dataset.step), true)));
   els.prevLesson.addEventListener("click", () => showStep(currentStep - 1, true));
@@ -369,7 +478,8 @@
   if ("ResizeObserver" in window) new ResizeObserver(syncHeight).observe(document.body);
   updatePermissionChecklist();
   updateSelectorChoices();
-  updateDecisionPractice();
+  showSelectorPreview(".tag");
+  showPageMode("static");
   updateProgress();
   showStep(1);
   window.setTimeout(syncHeight, 100);
