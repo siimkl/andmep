@@ -6,7 +6,7 @@
   <meta name="description" content="Veebikraapimise näide. Rakendus küsib lehe HTML-i, leiab sealt tsitaadid ja koostab neist andmetabeli.">
   <title>Veebikraapimine</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styles.css?v=20">
+  <link rel="stylesheet" href="styles.css?v=21">
   <link rel="stylesheet" href="../api-common.css?v=16">
   <link rel="stylesheet" href="../readability.css?v=3">
   <link rel="stylesheet" href="../request-flow.css?v=1">
@@ -21,9 +21,9 @@
       </div>
       <div class="hero-side">
         <div class="mission-label">SINU EDENEMINE</div>
-        <div class="progress-value"><strong id="progressValue">0%</strong><span id="progressText">1. Andmeallika hindamine</span></div>
+        <div class="progress-value"><strong id="progressValue">0%</strong><span id="progressText">1. HTML ja selektorid</span></div>
         <div class="progress-track" aria-hidden="true"><span id="progressBar"></span></div>
-        <div class="progress-meta"><span><b id="completedCount">0</b> / 4 sammu</span></div>
+        <div class="progress-meta"><span><b id="completedCount">0</b> / 3 sammu</span></div>
         <button class="ghost-button" id="resetButton" type="button">Alusta uuesti</button>
       </div>
     </header>
@@ -34,46 +34,20 @@
     </section>
 
     <nav class="stepper scrape-stepper" aria-label="Veebikraapimise töövoo sammud">
-      <button class="step active" type="button" data-step="1"><span>1</span><div><b>Andmeallika hindamine</b></div></button>
-      <button class="step" type="button" data-step="2"><span>2</span><div><b>HTML ja selektorid</b></div></button>
-      <button class="step" type="button" data-step="3"><span>3</span><div><b>Esimese lehe andmed</b></div></button>
-      <button class="step" type="button" data-step="4"><span>4</span><div><b>Kahe lehe ühendamine</b></div></button>
+      <button class="step active" type="button" data-step="1" aria-current="step"><span>1</span><div><b>HTML ja selektorid</b></div></button>
+      <button class="step" type="button" data-step="2" disabled><span>2</span><div><b>Esimese lehe andmed</b></div></button>
+      <button class="step" type="button" data-step="3" disabled><span>3</span><div><b>Kahe lehe ühendamine</b></div></button>
     </nav>
 
     <section class="scrape-workflow" aria-label="Veebikraapimise simulatsioon">
       <div class="control-card card">
         <div class="control-head">
           <span class="section-kicker">TÖÖETAPID</span>
-          <span class="stage-counter" id="currentStepLabel">SAMM 1 / 4</span>
+          <span class="stage-counter" id="currentStepLabel">SAMM 1 / 3</span>
         </div>
 
         <section class="lesson-panel active" data-lesson="1">
-          <div class="control-title"><span>01</span><div><h3>Andmeallika hindamine</h3><p>Enne esimest päringut vaatame, kas harjutusveeb sobib tsitaatide kogumiseks.</p></div></div>
-          <fieldset class="scrape-checklist" id="permissionChecklist">
-            <legend>Märkeruutudega saad järge pidada, millised punktid oled läbi vaadanud.</legend>
-            <label>
-              <input type="checkbox">
-              <span><b>Kust andmed kätte saab?</b><small>Kui samad andmed on saadaval allalaaditava failina või API kaudu, on neid sageli lihtsam sealt lugeda. Selles harjutuses loeme andmed lehe HTML-ist.</small></span>
-            </label>
-            <label>
-              <input type="checkbox">
-              <span><b>Miks sobib Quotes to Scrape?</b><small>See veebileht on loodud kraapimise harjutamiseks. Iga tsitaadi tekst, autor ja märksõnad on ühes plokis.</small></span>
-            </label>
-            <label>
-              <input type="checkbox">
-              <span><b>Mida kontrollida teistel veebilehtedel?</b><small>Kasutustingimustest saab vaadata, millised reeglid kehtivad andmete kogumisele ja kasutamisele. Kui veebilehel on fail <code>robots.txt</code>, annab see robotitele juhiseid, milliseid aadresse külastada või vältida.</small></span>
-            </label>
-            <label>
-              <input type="checkbox">
-              <span><b>Kui mitu lehte on vaja?</b><small>Selle näite jaoks piisab kahest lehest. Töölehel jääb kahe päringu vahele üks sekund.</small></span>
-            </label>
-          </fieldset>
-          <p class="selection-feedback" id="permissionFeedback" aria-live="polite">Läbi vaadatud 0 / 4 punkti.</p>
-          <div class="next-action-guide"><button class="primary-button" type="button" data-run="1" disabled><span>Edasi selektorite juurde</span></button></div>
-        </section>
-
-        <section class="lesson-panel" data-lesson="2" hidden>
-          <div class="control-title"><span>02</span><div><h3>HTML ja CSS-selektorid</h3><p>CSS-selektor aitab HTML-ist kindla elemendi üles leida. Üks tsitaadiplokk annab ühe tabelirea. Siin saad valida, milline selektor leiab terve ploki ja millised leiavad selle seest tsitaadi, autori ning märksõnad.</p></div></div>
+          <div class="control-title"><span>01</span><div><h3>HTML ja CSS-selektorid</h3><p>CSS-selektor aitab HTML-ist kindla elemendi üles leida. Üks tsitaadiplokk annab ühe tabelirea. Siin saad valida, milline selektor leiab terve ploki ja millised leiavad selle seest tsitaadi, autori ning märksõnad.</p></div></div>
           <button class="inspector-help-link" id="inspectorHelpOpen" type="button"><b>HTML-i uurimise juhend brauseris</b></button>
           <section class="scrape-demo" aria-labelledby="selectorDemoTitle">
             <h4 id="selectorDemoTitle">Mida selektor lehelt leiab?</h4>
@@ -153,11 +127,11 @@
               <p class="selection-feedback" id="selectorFeedback" aria-live="polite">0/4 selektorit valitud.</p>
             </div>
           </div>
-          <div class="next-action-guide"><button class="primary-button" type="button" data-run="2" disabled><span>Kinnita selektorid</span></button></div>
+          <div class="next-action-guide"><button class="primary-button" type="button" data-run="1" disabled><span>Kinnita selektorid</span></button></div>
         </section>
 
-        <section class="lesson-panel" data-lesson="3" hidden>
-          <div class="control-title"><span>03</span><div><h3>Esimese lehe andmed</h3><p>Töölehel loed lehe HTML-i funktsiooniga <code>read_html()</code>. Kui annad funktsioonile veebiaadressi, saadab see GET-päringu ehk küsib veebiserverilt selle lehe sisu. Sama päringumeetodit kasutasid ka API-praktikumides.</p></div></div>
+        <section class="lesson-panel" data-lesson="2" hidden>
+          <div class="control-title"><span>02</span><div><h3>Esimese lehe andmed</h3><p>Töölehel loed lehe HTML-i funktsiooniga <code>read_html()</code>. Kui annad funktsioonile veebiaadressi, saadab see GET-päringu ehk küsib veebiserverilt selle lehe sisu. Sama päringumeetodit kasutasid ka API-praktikumides.</p></div></div>
           <pre class="code-block"><code id="firstRequestExample">read_html("https://quotes.toscrape.com/page/1/")</code></pre>
           <div class="scrape-demo">
             <h4>HTML-ist tabelilahtrisse</h4>
@@ -173,18 +147,18 @@
             <p><code>html_elements()</code> leiab HTML-ist elemendid ja <code>html_text2()</code> võtab neist nähtava teksti. Pärast jutumärkide ja sildi „Tags:” eemaldamist saad väljad <code>tibble()</code>-iga tabelisse panna.</p>
             <p>Autorilingi nähtav tekst on „about”. <code>html_attr("href")</code> annab aadressiosa <code>/author/Albert-Einstein</code>. Kui lisad lehe põhiaadressi, saad <a href="https://quotes.toscrape.com/author/Albert-Einstein" target="_blank" rel="noopener noreferrer">autori lehe täisaadressi</a>. <code>unique()</code> sobib eraldi autorilinkide loendi jaoks.</p>
           </details>
-          <div class="next-action-guide"><button class="primary-button" type="button" data-run="3"><span>Näita esimese lehe päringut</span></button></div>
+          <div class="next-action-guide"><button class="primary-button" type="button" data-run="2"><span>Näita esimese lehe päringut</span></button></div>
         </section>
 
-        <section class="lesson-panel" data-lesson="4" hidden>
-          <div class="control-title"><span>04</span><div><h3 id="mergeTitle" tabindex="-1">Kahe lehe ühendamine</h3><p>Teise lehe HTML-i küsitakse samamoodi. Sealt leitud tsitaatide read saab lisada esimese lehe ridadele.</p></div></div>
+        <section class="lesson-panel" data-lesson="3" hidden>
+          <div class="control-title"><span>03</span><div><h3 id="mergeTitle" tabindex="-1">Kahe lehe ühendamine</h3><p>Teise lehe HTML-i küsitakse samamoodi. Sealt leitud tsitaatide read saab lisada esimese lehe ridadele.</p></div></div>
           <ol class="scrape-data-flow page-merge">
             <li><b>Esimene leht</b><span>10 rida</span><code>/page/1/</code></li>
             <li><b>Teine leht</b><span>10 rida</span><code>/page/2/</code></li>
             <li><b>Koondtabel</b><span>20 rida</span></li>
           </ol>
           <p>Töölehel käivitad <code>kraabi_leht(nr)</code> mõlema lehe jaoks, jätad päringute vahele pausi ja ühendad tabelid <code>bind_rows()</code>-iga. Koos sisuga jäävad alles kolm päritoluveergu <code>leht</code>, <code>allikas</code> ja <code>kogutud</code>.</p>
-          <div class="next-action-guide"><button class="primary-button" type="button" data-run="4"><span>Näita teise lehe päringut</span></button></div>
+          <div class="next-action-guide"><button class="primary-button" type="button" data-run="3"><span>Näita teise lehe päringut</span></button></div>
           <a class="scrape-review-link" id="reviewLink" href="#practiceTitle" hidden>Lõpuharjutus</a>
         </section>
       </div>
@@ -314,6 +288,6 @@
   </dialog>
   <script src="../api-nav.js?v=2"></script>
   <script src="../request-flow.js?v=1"></script>
-  <script src="app.js?v=23"></script>
+  <script src="app.js?v=24"></script>
 </body>
 </html>

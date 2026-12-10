@@ -3,32 +3,28 @@
 
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
-  const TOTAL_STEPS = 4;
-
   const stepTitles = [
-    "Andmeallika hindamine",
     "HTML ja selektorid",
     "Esimese lehe andmed",
     "Kahe lehe ühendamine"
   ];
+  const TOTAL_STEPS = stepTitles.length;
 
   const completedLabels = [
-    "Andmeallikas üle vaadatud",
     "Selektorid kinnitatud",
     "Esimese lehe päring vaadatud",
     "Teise lehe päring vaadatud"
   ];
 
   const initialLabels = [
-    "Edasi selektorite juurde",
     "Kinnita selektorid",
     "Näita esimese lehe päringut",
     "Näita teise lehe päringut"
   ];
 
   const dialogConfigs = {
-    3: { endpoint: "/page/1/", action: "Koostab esimese lehe read", close: "Edasi teise lehe juurde" },
-    4: { endpoint: "/page/2/", action: "Lisab teise lehe read", close: "Lõpuharjutuse juurde" }
+    2: { endpoint: "/page/1/", action: "Koostab esimese lehe read", close: "Edasi teise lehe juurde" },
+    3: { endpoint: "/page/2/", action: "Lisab teise lehe read", close: "Lõpuharjutuse juurde" }
   };
 
   const selectorNotes = {
@@ -61,7 +57,6 @@
   const els = {
     progressValue: $("#progressValue"), progressText: $("#progressText"), progressBar: $("#progressBar"),
     completedCount: $("#completedCount"), currentStepLabel: $("#currentStepLabel"),
-    permissionChecklist: $("#permissionChecklist"), permissionFeedback: $("#permissionFeedback"),
     selectorFields: $("#selectorFields"), selectorFeedback: $("#selectorFeedback"),
     practiceSuite: $("#practiceSuite"), reviewOrder: $("#reviewOrder"), reviewProgress: $("#reviewProgress"),
     selectorModes: $("#selectorModes"), selectorPreview: $("#selectorPreview"), selectorPreviewNote: $("#selectorPreviewNote"),
@@ -123,8 +118,7 @@
     const button = $(`[data-run="${step}"]`);
     button.disabled = true;
     button.querySelector("span").textContent = completedLabels[step - 1];
-    if (step === 1) els.permissionChecklist.disabled = true;
-    if (step === 2) $$("select", els.selectorFields).forEach((select) => { select.disabled = true; });
+    if (step === 1) $$("select", els.selectorFields).forEach((select) => { select.disabled = true; });
     if (step === TOTAL_STEPS) {
       $("#reviewLink").hidden = false;
       els.practiceSuite.classList.remove("locked");
@@ -165,20 +159,11 @@
 
   function runStep(step) {
     if (running || step !== currentStep || step !== completed + 1) return;
-    if ([3, 4].includes(step)) openFlowDialog(step);
+    if (dialogConfigs[step]) openFlowDialog(step);
     else {
       running = true;
       completeStep(step);
     }
-  }
-
-  function updatePermissionChecklist() {
-    const inputs = $$("input[type=\"checkbox\"]", els.permissionChecklist);
-    const checked = inputs.filter((input) => input.checked).length;
-    const ready = checked === inputs.length;
-    els.permissionFeedback.textContent = `Läbi vaadatud ${checked} / ${inputs.length} punkti.`;
-    els.permissionFeedback.className = `selection-feedback ${ready ? "success" : ""}`;
-    $('[data-run="1"]').disabled = !ready;
   }
 
   function updateSelectorChoices() {
@@ -196,7 +181,7 @@
       : selected === 4
         ? "Vähemalt üks selektor ei sobi. Kontrolli näite HTML-ist eraldi plokki ja selle sees olevaid välju."
         : `${selected}/4 selektorit valitud.`;
-    $('[data-run="2"]').disabled = !correct;
+    $('[data-run="1"]').disabled = !correct;
   }
 
   function showSelectorPreview(selector) {
@@ -283,10 +268,8 @@
     $$('[data-run]').forEach((button) => {
       const step = Number(button.dataset.run);
       button.querySelector("span").textContent = initialLabels[step - 1];
-      button.disabled = [1, 2].includes(step);
+      button.disabled = step === 1;
     });
-    $$("input[type=\"checkbox\"]", els.permissionChecklist).forEach((input) => { input.checked = false; });
-    els.permissionChecklist.disabled = false;
     $$("select", els.selectorFields).forEach((select) => {
       select.value = "";
       select.disabled = false;
@@ -299,14 +282,12 @@
     els.practiceSuite.classList.add("locked");
     els.practiceSuite.setAttribute("aria-disabled", "true");
     els.practiceSuite.inert = true;
-    updatePermissionChecklist();
     updateSelectorChoices();
     updateProgress();
     showStep(1);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  els.permissionChecklist.addEventListener("change", updatePermissionChecklist);
   els.selectorFields.addEventListener("change", updateSelectorChoices);
   els.selectorModes.addEventListener("click", (event) => {
     const button = event.target.closest("[data-preview-selector]");
@@ -337,7 +318,6 @@
   });
 
   if ("ResizeObserver" in window) new ResizeObserver(syncHeight).observe(document.body);
-  updatePermissionChecklist();
   updateSelectorChoices();
   showSelectorPreview(".quote");
   updateProgress();
