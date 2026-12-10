@@ -3,61 +3,33 @@
 
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
-  const TOTAL_STEPS = 5;
+  const TOTAL_STEPS = 4;
 
   const stepTitles = [
     "Andmeallika hindamine",
     "HTML ja selektorid",
     "Esimese lehe andmed",
-    "Kahe lehe ühendamine",
-    "Tulemuse kontroll"
+    "Kahe lehe ühendamine"
   ];
 
   const completedLabels = [
     "Allika hinnang on kinnitatud",
     "Selektorid kinnitatud",
-    "Esimese lehe näidis on avatud",
-    "Kahe lehe näidis on avatud",
-    "Näidisandmed on kontrollitud"
+    "Esimese lehe päring vaadatud",
+    "Teise lehe päring vaadatud"
   ];
 
   const initialLabels = [
     "Kinnita allika hinnang",
     "Kinnita selektorid",
-    "Kuva esimese lehe näidis",
-    "Kuva kahe lehe näidis",
-    "Kontrolli näidisandmeid"
-  ];
-
-  const sampleRows = [
-    { quote: "The world as we have created it is a process…", author: "Albert Einstein", tags: "change; deep-thoughts; thinking; world", page: 1 },
-    { quote: "It is our choices, Harry, that show what we truly are…", author: "J.K. Rowling", tags: "abilities; choices", page: 1 },
-    { quote: "There are only two ways to live your life…", author: "Albert Einstein", tags: "inspirational; life; live; miracle; miracles", page: 1 },
-    { quote: "The person, be it gentleman or lady, who has not pleasure…", author: "Jane Austen", tags: "aliteracy; books; classic; humor", page: 1 },
-    { quote: "Imperfection is beauty, madness is genius…", author: "Marilyn Monroe", tags: "be-yourself; inspirational", page: 1 },
-    { quote: "Try not to become a man of success. Rather become…", author: "Albert Einstein", tags: "adulthood; success; value", page: 1 },
-    { quote: "It is better to be hated for what you are…", author: "André Gide", tags: "life; love", page: 1 },
-    { quote: "I have not failed. I've just found 10,000 ways…", author: "Thomas A. Edison", tags: "edison; failure; inspirational; paraphrased", page: 1 },
-    { quote: "A woman is like a tea bag; you never know…", author: "Eleanor Roosevelt", tags: "misattributed-eleanor-roosevelt", page: 1 },
-    { quote: "A day without sunshine is like, you know, night.", author: "Steve Martin", tags: "humor; obvious; simile", page: 1 },
-    { quote: "This life is what you make it. No matter what…", author: "Marilyn Monroe", tags: "friends; heartbreak; inspirational; life; love; sisters", page: 2 },
-    { quote: "It takes a great deal of bravery to stand up…", author: "J.K. Rowling", tags: "courage; friends", page: 2 },
-    { quote: "If you can't explain it to a six year old…", author: "Albert Einstein", tags: "simplicity; understand", page: 2 },
-    { quote: "You may not be her first, her last, or her only…", author: "Bob Marley", tags: "love", page: 2 },
-    { quote: "I like nonsense, it wakes up the brain cells…", author: "Dr. Seuss", tags: "fantasy", page: 2 },
-    { quote: "I may not have gone where I intended to go…", author: "Douglas Adams", tags: "life; navigation", page: 2 },
-    { quote: "The opposite of love is not hate, it's indifference…", author: "Elie Wiesel", tags: "activism; apathy; hate; indifference; inspirational; love; opposite; philosophy", page: 2 },
-    { quote: "It is not a lack of love, but a lack of friendship…", author: "Friedrich Nietzsche", tags: "friendship; lack-of-friendship; lack-of-love; love; marriage; unhappy-marriage", page: 2 },
-    { quote: "Good friends, good books, and a sleepy conscience…", author: "Mark Twain", tags: "books; contentment; friends; friendship; life", page: 2 },
-    { quote: "Life is what happens to us while we are making other plans.", author: "Allen Saunders", tags: "fate; life; misattributed-john-lennon; planning; plans", page: 2 }
+    "Näita esimese lehe päringut",
+    "Näita teise lehe päringut"
   ];
 
   const dialogConfigs = {
-    3: { endpoint: "/page/1/", action: "Koostab esimese lehe read", close: "Vaata esimese lehe näidist" },
-    4: { endpoint: "/page/2/", action: "Lisab teise lehe read", close: "Vaata kahe lehe näidist" }
+    3: { endpoint: "/page/1/", action: "Koostab esimese lehe read", close: "Edasi teise lehe juurde" },
+    4: { endpoint: "/page/2/", action: "Lisab teise lehe read", close: "Lõpuharjutuse juurde" }
   };
-
-  const sampleDate = "2026-12-10";
 
   const selectorNotes = {
     "h1": "Selektor valib pealkirja HTML-märgendi järgi.",
@@ -88,14 +60,9 @@
 
   const els = {
     progressValue: $("#progressValue"), progressText: $("#progressText"), progressBar: $("#progressBar"),
-    completedCount: $("#completedCount"), currentStepLabel: $("#currentStepLabel"), labGrid: $(".lab-grid"), stageCard: $("#stageCard"),
-    statusChip: $("#statusChip"), statusText: $("#statusText"), responseContext: $("#responseContext"),
-    dataPanel: $("#dataPanel"), resultRows: $("#resultRows"), rowCount: $("#rowCount"), pageCount: $("#pageCount"),
-    missingCount: $("#missingCount"), duplicateCount: $("#duplicateCount"), tableState: $("#tableState"),
-    qualityResults: $("#qualityResults"),
+    completedCount: $("#completedCount"), currentStepLabel: $("#currentStepLabel"),
     permissionChecklist: $("#permissionChecklist"), permissionFeedback: $("#permissionFeedback"),
     selectorFields: $("#selectorFields"), selectorFeedback: $("#selectorFeedback"),
-    prevLesson: $("#prevLesson"), nextLesson: $("#nextLesson"),
     practiceSuite: $("#practiceSuite"), reviewOrder: $("#reviewOrder"), reviewProgress: $("#reviewProgress"),
     selectorModes: $("#selectorModes"), selectorPreview: $("#selectorPreview"), selectorPreviewNote: $("#selectorPreviewNote"),
     inspectorHelpOpen: $("#inspectorHelpOpen"),
@@ -115,12 +82,6 @@
     const height = Math.ceil(document.documentElement.scrollHeight);
     window.parent.postMessage({ type: "simfluence:resize", height }, "*");
     window.parent.postMessage({ type: "resize", height }, "*");
-  }
-
-  function setResultPanelVisible(visible) {
-    els.stageCard.hidden = !visible;
-    els.labGrid.classList.toggle("result-pending", !visible);
-    syncHeight();
   }
 
   function updateProgress() {
@@ -153,88 +114,8 @@
       else button.removeAttribute("aria-current");
     });
     els.currentStepLabel.textContent = `SAMM ${step} / ${TOTAL_STEPS}`;
-    els.prevLesson.disabled = step === 1;
-    els.nextLesson.disabled = step === TOTAL_STEPS || step >= completed + 1;
-    const showResult = step >= 3 && completed >= 3;
-    setResultPanelVisible(showResult);
-    if (showResult) applyStepResult(Math.min(step, completed));
     if (manual) $(".control-card").scrollIntoView({ behavior: "smooth", block: "start" });
     syncHeight();
-  }
-
-  function setStatus(text) {
-    els.stageCard.classList.remove("awaiting-response");
-    els.stageCard.removeAttribute("aria-disabled");
-    els.statusChip.className = "status-chip success";
-    els.statusText.textContent = text;
-  }
-
-  function setContext(text) {
-    els.responseContext.textContent = text;
-    els.responseContext.hidden = !text;
-    els.responseContext.className = "response-context success";
-  }
-
-  function escapeHtml(value) {
-    return String(value).replace(/[&<>'"]/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" })[character]);
-  }
-
-  function pageAddress(page) {
-    return `https://quotes.toscrape.com/page/${page}/`;
-  }
-
-  function renderRows(count) {
-    const rows = sampleRows.slice(0, count);
-    const fullFields = count === 20;
-    const previewRows = fullFields ? [1, 2].flatMap((page) => rows.filter((row) => row.page === page).slice(0, 4)) : rows.slice(0, 5);
-    $$(".source-column", els.dataPanel).forEach((column) => { column.hidden = !fullFields; });
-    els.resultRows.innerHTML = previewRows.map((row) => {
-      const sourceCells = fullFields
-        ? `<td role="cell"><span class="row-label" aria-hidden="true">Leht </span>${row.page}</td>
-           <td role="cell"><span class="row-label" aria-hidden="true">Allikas </span><a href="${pageAddress(row.page)}" title="${pageAddress(row.page)}" target="_blank" rel="noopener noreferrer">/page/${row.page}/</a></td>
-           <td role="cell"><span class="row-label" aria-hidden="true">Kogutud </span><time datetime="${sampleDate}">${sampleDate}</time></td>`
-        : "";
-      return `<tr role="row"><td role="cell">${escapeHtml(row.author)}</td><td role="cell">${escapeHtml(row.quote)}</td><td role="cell"><span class="row-label" aria-hidden="true">Märksõnad </span>${escapeHtml(row.tags)}</td>${sourceCells}</tr>`;
-    }).join("");
-    els.rowCount.textContent = String(rows.length);
-    els.pageCount.textContent = String(new Set(rows.map((row) => row.page)).size);
-    $("#rowTarget").textContent = fullFields ? "oodatud 20" : "oodatud 10";
-    $("#pageTarget").textContent = fullFields ? "oodatud 2" : "oodatud 1";
-    $("#sourceHint").hidden = !fullFields;
-    els.tableState.textContent = `Näidatud ${previewRows.length} / ${rows.length} kirjet`;
-    els.dataPanel.hidden = false;
-  }
-
-  function renderQuality() {
-    const missing = sampleRows.filter((row) => !row.quote?.trim() || !row.author?.trim()).length;
-    const duplicate = sampleRows.length - new Set(sampleRows.map((row) => row.quote)).size;
-    const firstPage = sampleRows.filter((row) => row.page === 1).length;
-    const secondPage = sampleRows.filter((row) => row.page === 2).length;
-    els.missingCount.textContent = String(missing);
-    els.duplicateCount.textContent = String(duplicate);
-    $("#coverageCheck").textContent = `Esimeselt lehelt ${firstPage} rida, teiselt lehelt ${secondPage} rida.`;
-    $("#originCheck").textContent = `Näidise igal real on allika aadress ja kogumise kuupäev ${sampleDate}.`;
-    els.qualityResults.hidden = false;
-  }
-
-  function applyStepResult(step) {
-    els.missingCount.textContent = "—";
-    els.duplicateCount.textContent = "—";
-    els.qualityResults.hidden = true;
-    if (step === 3) {
-      setStatus("Esimese lehe näidis");
-      setContext("Iga tsitaadiplokk andis ühe rea autori, tsitaadi ja märksõnadega.");
-      renderRows(10);
-    } else if (step === 4) {
-      setStatus("Kahe lehe näidis");
-      setContext("Teise lehe read on esimese all. Päritoluveergudest näed, kust ja millal kirje koguti.");
-      renderRows(20);
-    } else if (step === 5) {
-      setStatus("Näidisandmed on kontrollitud");
-      setContext("Kirjete arvu, puuduvate väljade ja korduste näitajad on arvutatud brauseri näidisandmetest.");
-      renderRows(20);
-      renderQuality();
-    }
   }
 
   function completeStep(step) {
@@ -245,7 +126,6 @@
     if (step === 1) els.permissionChecklist.disabled = true;
     if (step === 2) $$("select", els.selectorFields).forEach((select) => { select.disabled = true; });
     if (step === TOTAL_STEPS) {
-      $(`[data-lesson="${step}"]`).classList.add("completed");
       $("#reviewLink").hidden = false;
       els.practiceSuite.classList.remove("locked");
       els.practiceSuite.removeAttribute("aria-disabled");
@@ -259,13 +139,14 @@
 
   async function openFlowDialog(step) {
     const config = dialogConfigs[step];
+    const finishedStatus = "Lehe andmed on töödeldud";
     pendingDialogStep = step;
     running = true;
     els.dialogApiName.textContent = config.endpoint;
     els.dialogServiceAction.textContent = config.action;
     els.dialogFlowStatus.textContent = "Valmistab päringut ette";
     els.flowDialogClose.disabled = true;
-    els.flowDialogClose.querySelector("span").textContent = "Koostatakse näidistabelit";
+    els.flowDialogClose.querySelector("span").textContent = "Lehte loetakse";
     els.flowDialog.showModal();
     await window.playRequestFlow(els.dialogFlowStage, els.dialogFlowStatus, {
       method: "GET",
@@ -273,10 +154,10 @@
       sending: "Rakendus küsib veebiserverilt lehe sisu",
       returning: "Veebiserver saadab lehe HTML-i rakendusele",
       processing: "Rakendus teeb igast tsitaadiplokist tabelirea",
-      arrived: "Näidistabel on valmis",
+      arrived: finishedStatus,
       processAfterReturn: true
     });
-    els.dialogFlowStatus.textContent = "Näidistabel on valmis";
+    els.dialogFlowStatus.textContent = finishedStatus;
     els.flowDialogClose.querySelector("span").textContent = config.close;
     els.flowDialogClose.disabled = false;
     els.flowDialogClose.focus({ preventScroll: true });
@@ -412,23 +293,12 @@
     });
     $$(".export-example").forEach((details) => { details.open = false; });
     $("#quoteHtml").open = true;
-    $('[data-lesson="5"]').classList.remove("completed");
     $("#reviewLink").hidden = true;
     showSelectorPreview(".quote");
     resetReview();
     els.practiceSuite.classList.add("locked");
     els.practiceSuite.setAttribute("aria-disabled", "true");
     els.practiceSuite.inert = true;
-    setResultPanelVisible(false);
-    els.stageCard.classList.add("awaiting-response");
-    els.stageCard.setAttribute("aria-disabled", "true");
-    els.statusChip.className = "status-chip neutral";
-    els.statusText.textContent = "Kraapimist pole veel käivitatud";
-    setContext("");
-    els.missingCount.textContent = "—";
-    els.duplicateCount.textContent = "—";
-    els.dataPanel.hidden = true;
-    els.qualityResults.hidden = true;
     updatePermissionChecklist();
     updateSelectorChoices();
     updateProgress();
@@ -446,8 +316,6 @@
   $("#reviewReset").addEventListener("click", resetReview);
   $$('[data-run]').forEach((button) => button.addEventListener("click", () => runStep(Number(button.dataset.run))));
   $$(".step").forEach((button) => button.addEventListener("click", () => showStep(Number(button.dataset.step), true)));
-  els.prevLesson.addEventListener("click", () => showStep(currentStep - 1, true));
-  els.nextLesson.addEventListener("click", () => showStep(currentStep + 1, true));
   $("#resetButton").addEventListener("click", reset);
   els.inspectorHelpOpen.addEventListener("click", () => els.inspectorHelpDialog.showModal());
   els.inspectorHelpClose.addEventListener("click", () => els.inspectorHelpDialog.close());
@@ -457,8 +325,9 @@
     if (!step) return;
     pendingDialogStep = 0;
     completeStep(step);
-    $("#result-title").focus({ preventScroll: true });
-    els.stageCard.scrollIntoView({ behavior: "smooth", block: "start" });
+    const destination = step === TOTAL_STEPS ? $("#practiceTitle") : $("#mergeTitle");
+    destination.focus({ preventScroll: true });
+    destination.scrollIntoView({ behavior: "smooth", block: "start" });
   });
   els.flowDialog.addEventListener("cancel", (event) => {
     if (els.flowDialogClose.disabled) event.preventDefault();

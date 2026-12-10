@@ -335,7 +335,6 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
             })()""")
             source_copy = {
                 "/": "Brauser kuvab harjutuste näidisvastused.",
-                "/kraapimine/": "Brauser kuvab väljavõtte harjutusveebi andmetest.",
                 "/ai-andmetoo/": "Tööotsijate andmed on väljamõeldud.",
             }.get(footer.pop("route"), "Brauser kasutab kohalikke näidisvastuseid.")
             assert footer == {
@@ -423,7 +422,8 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
         module_states = {}
         for route, selected in modules.items():
             open_practicum(route)
-            assert_shared_footer(4)
+            if route != "kraapimine":
+                assert_shared_footer(4)
             state = json.loads(evaluate("""JSON.stringify({
               selected: document.querySelector('.api-version-select').value,
               options: document.querySelectorAll('.api-version-select option').length,
@@ -440,13 +440,13 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
               selectHeight: Math.round(document.querySelector('.api-version-select').getBoundingClientRect().height),
               selectBefore: getComputedStyle(document.querySelector('.api-version-switch'), '::before').content,
               resultHidden: document.querySelector('#impactCard, #stageCard, .stage-card')?.hidden ?? null,
-              resultPending: document.querySelector('.lab-grid')?.classList.contains('impact-pending') || document.querySelector('.lab-grid')?.classList.contains('result-pending'),
+              resultPending: Boolean(document.querySelector('.lab-grid:is(.impact-pending, .result-pending)')),
               controlCenterDelta: Math.round(Math.abs((document.querySelector('.control-card').getBoundingClientRect().left + document.querySelector('.control-card').getBoundingClientRect().width / 2) - innerWidth / 2)),
               overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth
             })"""))
             assert state["selected"] == selected and state["options"] == 5, {route: state}
             assert state["homeHref"] == "../" and state["homeText"] == "ANDMEPÄDEVUS", {route: state}
-            assert state["heading"] and state["footer"] and not state["overflow"], {route: state}
+            assert state["heading"] and state["footer"] == (route != "kraapimine") and not state["overflow"], {route: state}
             assert state["homeHeight"] >= 52 and "AVALEHT" in state["homeAfter"], {route: state}
             assert state["selectWidth"] >= 210 and state["selectHeight"] >= 52 and "VALI PRAKTIKUM" in state["selectBefore"], {route: state}
             assert evaluate("""(() => {
@@ -460,7 +460,9 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
             })()"""), route
             if route == "kraapimine":
                 assert not evaluate("Boolean(document.querySelector('.source-profile'))")
-            assert state["resultHidden"] and state["resultPending"], {route: state}
+                assert state["resultHidden"] is None and not state["resultPending"], {route: state}
+            else:
+                assert state["resultHidden"] and state["resultPending"], {route: state}
             assert state["controlCenterDelta"] <= 10, {route: state}
             badge_state = evaluate("""(() => {
                 const badge = document.querySelector('.control-head .stage-counter');
@@ -468,7 +470,7 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
                 return {text: badge.textContent.trim(), fontSize: parseFloat(style.fontSize),
                   height: badge.getBoundingClientRect().height, background: style.backgroundColor, color: style.color};
             })()""")
-            expected_counter = {"api1": "SAMM 1 / 3", "kraapimine": "SAMM 1 / 5", "ai-andmetoo": "ETAPP 1 / 4"}.get(route, "SAMM 1 / 4")
+            expected_counter = {"api1": "SAMM 1 / 3", "ai-andmetoo": "ETAPP 1 / 4"}.get(route, "SAMM 1 / 4")
             assert badge_state["text"] == expected_counter and badge_state["fontSize"] >= 16 and badge_state["height"] >= 40, {route: badge_state}
             assert badge_state["background"] == "rgb(35, 79, 136)" and badge_state["color"] == "rgb(255, 255, 255)", {route: badge_state}
             if route not in ("ai-andmetoo", "api1"):
@@ -824,8 +826,10 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
 
         command("Page.navigate", {"url": URL + "kraapimine/"})
         wait_for_path("/kraapimine/")
+        assert evaluate("""document.readyState === 'complete' || new Promise(resolve =>
+          addEventListener('load', () => resolve(true), {once: true}))""")
         evaluate("[...document.querySelectorAll('#permissionChecklist input')].forEach(input=>input.click()); document.querySelector('[data-run=\"1\"]').click()")
-        wait_for_counter("SAMM 2 / 5")
+        wait_for_counter("SAMM 2 / 4")
         assert evaluate("""quoteHtml.open && selectorModes.querySelector('[aria-pressed="true"]').dataset.previewSelector === '.quote'
           && [...selectorFields.querySelectorAll('select')].every(select => select.value === '')""")
         assert evaluate("""(() => {
@@ -854,34 +858,22 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
         screenshot("kraapimine-selectors-mobile.png")
         command("Emulation.setDeviceMetricsOverride", {"width": 1440, "height": 1000, "deviceScaleFactor": 1, "mobile": False})
         evaluate("recordSelector.value='.quote'; textSelector.value='.text'; authorSelector.value='.author'; tagSelector.value='.tags'; selectorFields.dispatchEvent(new Event('change',{bubbles:true})); document.querySelector('[data-run=\"2\"]').click()")
-        wait_for_counter("SAMM 3 / 5")
-        before_scrape = json.loads(evaluate("JSON.stringify({step:document.querySelector('.lesson-panel:not([hidden])').dataset.lesson,hidden:stageCard.hidden,pending:document.querySelector('.lab-grid').classList.contains('result-pending')})"))
-        assert before_scrape == {"step": "3", "hidden": True, "pending": True}, before_scrape
-        assert evaluate("currentStepLabel.textContent") == "SAMM 3 / 5"
+        wait_for_counter("SAMM 3 / 4")
+        assert evaluate("completedCount.textContent === '2' && practiceSuite.inert")
         assert evaluate("""firstRequestExample.textContent === 'read_html("https://quotes.toscrape.com/page/1/")'
           && flowDialog.querySelector('.request-client b').textContent === 'Rakendus'
           && flowDialog.querySelector('[data-flow-method]').textContent === 'GET'
           && flowDialog.querySelector('[data-flow-format]').textContent === 'HTML'""")
         run_dialog_step(3)
-        wait_for_counter("SAMM 4 / 5")
-        after_scrape = json.loads(evaluate("JSON.stringify({hidden:stageCard.hidden,pending:document.querySelector('.lab-grid').classList.contains('result-pending'),rows:rowCount.textContent})"))
-        assert after_scrape == {"hidden": False, "pending": False, "rows": "10"}, after_scrape
-        assert evaluate("resultRows.rows[0].cells.length === 3 && resultRows.rows[0].cells[0].textContent === 'Albert Einstein'")
-        assert evaluate("rowTarget.textContent === 'oodatud 10' && pageTarget.textContent === 'oodatud 1' && sourceHint.hidden")
+        wait_for_counter("SAMM 4 / 4")
+        assert evaluate("""practiceSuite.inert && document.activeElement === mergeTitle
+          && document.querySelectorAll('.page-merge li').length === 3""")
         run_dialog_step(4)
-        wait_for_counter("SAMM 5 / 5")
-        assert evaluate("""rowCount.textContent === '20' && pageCount.textContent === '2'
-          && resultRows.rows[0].cells.length === 6
-          && rowTarget.textContent === 'oodatud 20' && pageTarget.textContent === 'oodatud 2' && !sourceHint.hidden
-          && resultRows.querySelector('time[datetime="2026-12-10"]') !== null
-          && resultRows.querySelector('a[href="https://quotes.toscrape.com/page/2/"]') !== null""")
-        evaluate("document.querySelector('[data-run=\"5\"]').click()")
-        assert evaluate("""progressValue.textContent === '100%' && missingCount.textContent === '0'
-          && duplicateCount.textContent === '0' && !qualityResults.hidden && !practiceSuite.inert
-          && !reviewLink.hidden
-          && csvExample.textContent.startsWith('autor,tsitaat,marksona,leht,allikas,kogutud')""")
-        assert evaluate("""!document.querySelector('[data-page-mode]')
-          && document.querySelector('.lab-grid').nextElementSibling === practiceSuite
+        assert evaluate("""new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() =>
+          resolve(progressValue.textContent === '100%' && completedCount.textContent === '4'
+            && !practiceSuite.inert && !reviewLink.hidden && document.activeElement === practiceTitle))))""")
+        assert evaluate("""!document.querySelector('[data-page-mode], .stage-card, .lesson-nav, #csvExample, .site-footer')
+          && document.querySelector('.scrape-workflow').nextElementSibling === practiceSuite
           && document.querySelector(reviewLink.hash) === practiceTitle""")
         evaluate("practiceSuite.querySelector('[data-review=source] [data-answer=html]').click()")
         assert evaluate("""!practiceSuite.querySelector('[data-review=source] .scrape-review-feedback').hidden
@@ -895,14 +887,12 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
         assert evaluate("reviewOrder.children.length === 4 && reviewProgress.textContent === '5 / 5 ülesannet tehtud'")
         evaluate("reviewReset.click()")
         assert evaluate("reviewOrder.children.length === 0 && reviewProgress.textContent.startsWith('0 / 5')")
-        assert evaluate("""Array.from(dataPanel.querySelectorAll('th'), th => th.offsetWidth)
-          .every((width, index) => index === 3 ? width >= 45 : width >= 84)""")
-        evaluate("stageCard.scrollIntoView({block:'start', behavior:'instant'})")
-        screenshot("kraapimine-result.png")
+        evaluate("practiceTitle.scrollIntoView({block:'start', behavior:'instant'})")
+        screenshot("kraapimine-review.png")
         command("Emulation.setDeviceMetricsOverride", {"width": 390, "height": 844, "deviceScaleFactor": 1, "mobile": True})
-        evaluate("stageCard.scrollIntoView({block:'start', behavior:'instant'})")
+        evaluate("practiceTitle.scrollIntoView({block:'start', behavior:'instant'})")
         assert evaluate("document.documentElement.scrollWidth === document.documentElement.clientWidth")
-        screenshot("kraapimine-result-mobile.png")
+        screenshot("kraapimine-review-mobile.png")
         evaluate("quoteHtml.open = false; resetButton.click()")
         assert evaluate("quoteHtml.open && recordSelector.value === '' && progressValue.textContent === '0%'")
 
@@ -923,7 +913,8 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
         mobile_modules = {}
         for route in modules:
             open_practicum(route)
-            assert_shared_footer(1)
+            if route != "kraapimine":
+                assert_shared_footer(1)
             state = json.loads(evaluate("""JSON.stringify({
               overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
               homeFits: document.querySelector('.api-home-link').getBoundingClientRect().right <= innerWidth,
@@ -936,11 +927,9 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
               const rect = badge.getBoundingClientRect();
               return rect.left >= 0 && rect.right <= innerWidth && rect.height >= 40;
             })()"""), route
-            reading_sizes = evaluate("""[
-              parseFloat(getComputedStyle(document.querySelector('.hero-description')).fontSize),
-              parseFloat(getComputedStyle(document.querySelector('.footer-note > span')).fontSize)
-            ]""")
-            assert reading_sizes[0] >= 16 and reading_sizes[1] >= 14, {route: reading_sizes}
+            assert evaluate("parseFloat(getComputedStyle(document.querySelector('.hero-description')).fontSize)") >= 16, route
+            if route != "kraapimine":
+                assert evaluate("parseFloat(getComputedStyle(document.querySelector('.footer-note > span')).fontSize)") >= 14, route
             mobile_modules[route] = state
         screenshot("ai-andmetoo-header-mobile.png")
 
