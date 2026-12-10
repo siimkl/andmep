@@ -826,13 +826,33 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
         wait_for_path("/kraapimine/")
         evaluate("[...document.querySelectorAll('#permissionChecklist input')].forEach(input=>input.click()); document.querySelector('[data-run=\"1\"]').click()")
         wait_for_counter("SAMM 2 / 5")
-        assert evaluate("""selectorPreview.querySelectorAll('.is-selected').length === 6
-          && selectorPreview.querySelectorAll('.scrape-sidebar .is-selected').length === 2""")
-        evaluate("selectorModes.querySelector('[data-preview-selector=\".quote .tag\"]').click()")
-        assert evaluate("""selectorPreview.querySelectorAll('.is-selected').length === 4
-          && !selectorPreview.querySelector('.scrape-sidebar .is-selected')""")
-        evaluate("selectorModes.querySelector('[data-preview-selector=\".tags\"]').click()")
-        assert evaluate("selectorPreview.querySelectorAll('.tags.is-selected').length === 2")
+        assert evaluate("""quoteHtml.open && selectorModes.querySelector('[aria-pressed="true"]').dataset.previewSelector === '.quote'
+          && [...selectorFields.querySelectorAll('select')].every(select => select.value === '')""")
+        assert evaluate("""(() => {
+          const counts = {h1: 1, '.quote': 2, '.text': 2, '.author': 2, '.tags': 2, '.tag': 6,
+                          '.tags .tag': 4, '.quote .tag': 4, a: 8, '.quote span a': 2};
+          const buttons = [...selectorModes.querySelectorAll('button')];
+          return buttons.length === Object.keys(counts).length && buttons.every(button => {
+            button.click();
+            const selector = button.dataset.previewSelector;
+            const selected = [...selectorPreview.querySelectorAll('.is-selected')];
+            return selectorModes.querySelectorAll('[aria-pressed="true"]').length === 1
+              && button.getAttribute('aria-pressed') === 'true'
+              && selected.length === counts[selector]
+              && selected.every(element => element.matches(selector))
+              && selectorPreviewNote.textContent.includes(`leiti ${selected.length} element`);
+          });
+        })()""")
+        assert evaluate("selectorPreview.querySelector('.scrape-quote-byline > a.is-selected') !== null")
+        evaluate("selectorModes.querySelector('[data-preview-selector=\".quote\"]').click(); selectorModes.scrollIntoView({block:'start', behavior:'instant'})")
+        screenshot("kraapimine-selectors.png")
+        command("Emulation.setDeviceMetricsOverride", {"width": 390, "height": 844, "deviceScaleFactor": 1, "mobile": True})
+        evaluate("quoteHtml.scrollIntoView({block:'start', behavior:'instant'})")
+        assert evaluate("""quoteHtml.open && document.documentElement.scrollWidth === document.documentElement.clientWidth
+          && quoteHtml.querySelector('pre').scrollHeight === quoteHtml.querySelector('pre').clientHeight
+          && quoteHtml.getBoundingClientRect().bottom <= selectorFields.getBoundingClientRect().top""")
+        screenshot("kraapimine-selectors-mobile.png")
+        command("Emulation.setDeviceMetricsOverride", {"width": 1440, "height": 1000, "deviceScaleFactor": 1, "mobile": False})
         evaluate("recordSelector.value='.quote'; textSelector.value='.text'; authorSelector.value='.author'; tagSelector.value='.tags'; selectorFields.dispatchEvent(new Event('change',{bubbles:true})); document.querySelector('[data-run=\"2\"]').click()")
         wait_for_counter("SAMM 3 / 5")
         before_scrape = json.loads(evaluate("JSON.stringify({step:document.querySelector('.lesson-panel:not([hidden])').dataset.lesson,hidden:stageCard.hidden,pending:document.querySelector('.lab-grid').classList.contains('result-pending')})"))
@@ -883,6 +903,8 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
         evaluate("stageCard.scrollIntoView({block:'start', behavior:'instant'})")
         assert evaluate("document.documentElement.scrollWidth === document.documentElement.clientWidth")
         screenshot("kraapimine-result-mobile.png")
+        evaluate("quoteHtml.open = false; resetButton.click()")
+        assert evaluate("quoteHtml.open && recordSelector.value === '' && progressValue.textContent === '0%'")
 
         command("Emulation.setDeviceMetricsOverride", {"width": 390, "height": 844, "deviceScaleFactor": 1, "mobile": True})
         command("Page.navigate", {"url": URL})

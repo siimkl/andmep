@@ -6,7 +6,7 @@
   <meta name="description" content="Veebikraapimise näide. Rakendus küsib lehe HTML-i, leiab sealt tsitaadid ja koostab neist andmetabeli.">
   <title>Veebikraapimine</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styles.css?v=16">
+  <link rel="stylesheet" href="styles.css?v=17">
   <link rel="stylesheet" href="../api-common.css?v=16">
   <link rel="stylesheet" href="../readability.css?v=3">
   <link rel="stylesheet" href="../request-flow.css?v=1">
@@ -66,41 +66,82 @@
           <button class="inspector-help-link" id="inspectorHelpOpen" type="button"><b>HTML-i uurimise juhend brauseris</b></button>
           <section class="scrape-demo" aria-labelledby="selectorDemoTitle">
             <h4 id="selectorDemoTitle">Mida selektor lehelt leiab?</h4>
-            <p>Kui valid selektori, tõusevad selle leitud elemendid näidisel esile.</p>
-            <div class="scrape-toggles" id="selectorModes" role="group" aria-label="Märksõnade selektor">
-              <button type="button" data-preview-selector=".tag" aria-pressed="true"><code>.tag</code></button>
-              <button type="button" data-preview-selector=".quote .tag" aria-pressed="false"><code>.quote .tag</code></button>
-              <button type="button" data-preview-selector=".tags" aria-pressed="false"><code>.tags</code></button>
-            </div>
-            <div class="scrape-page-example" id="selectorPreview" aria-label="Kahe tsitaadi ja külgriba märksõnade näide">
-              <div class="scrape-quote-list">
-                <article class="quote"><b>Albert Einstein</b><div class="tags"><span class="tag">change</span><span class="tag">world</span></div></article>
-                <article class="quote"><b>J.K. Rowling</b><div class="tags"><span class="tag">abilities</span><span class="tag">choices</span></div></article>
+            <p>Selektori valimisel näed, millised elemendid see näitelehelt leiab.</p>
+            <div class="selector-modes" id="selectorModes">
+              <div role="group" aria-labelledby="selectorContentLabel">
+                <b id="selectorContentLabel">Pealkiri ja tsitaat</b>
+                <div class="scrape-toggles">
+                  <button type="button" data-preview-selector="h1" aria-pressed="false"><code>h1</code></button>
+                  <button type="button" data-preview-selector=".quote" aria-pressed="true"><code>.quote</code></button>
+                  <button type="button" data-preview-selector=".text" aria-pressed="false"><code>.text</code></button>
+                  <button type="button" data-preview-selector=".author" aria-pressed="false"><code>.author</code></button>
+                </div>
               </div>
-              <aside class="scrape-sidebar"><b>Külgriba</b><div><span class="tag">books</span><span class="tag">humor</span></div></aside>
+              <div role="group" aria-labelledby="selectorTagsLabel">
+                <b id="selectorTagsLabel">Märksõnad</b>
+                <div class="scrape-toggles">
+                  <button type="button" data-preview-selector=".tags" aria-pressed="false"><code>.tags</code></button>
+                  <button type="button" data-preview-selector=".tag" aria-pressed="false"><code>.tag</code></button>
+                  <button type="button" data-preview-selector=".tags .tag" aria-pressed="false"><code>.tags .tag</code></button>
+                  <button type="button" data-preview-selector=".quote .tag" aria-pressed="false"><code>.quote .tag</code></button>
+                </div>
+              </div>
+              <div role="group" aria-labelledby="selectorLinksLabel">
+                <b id="selectorLinksLabel">Lingid</b>
+                <div class="scrape-toggles">
+                  <button type="button" data-preview-selector="a" aria-pressed="false"><code>a</code></button>
+                  <button type="button" data-preview-selector=".quote span a" aria-pressed="false"><code>.quote span a</code></button>
+                </div>
+              </div>
+            </div>
+            <div class="scrape-page-example" id="selectorPreview">
+              <h1 class="scrape-example-title" aria-level="5">Quotes to Scrape</h1>
+              <div class="scrape-quote-list">
+                <div class="quote">
+                  <span class="text">“The world …”</span>
+                  <span class="scrape-quote-byline"><small class="author">Albert Einstein</small> <a href="https://quotes.toscrape.com/author/Albert-Einstein" target="_blank" rel="noopener noreferrer">(about)</a></span>
+                  <div class="tags"><a class="tag" href="https://quotes.toscrape.com/tag/change/" target="_blank" rel="noopener noreferrer">change</a><a class="tag" href="https://quotes.toscrape.com/tag/world/" target="_blank" rel="noopener noreferrer">world</a></div>
+                </div>
+                <div class="quote">
+                  <span class="text">“It is our choices …”</span>
+                  <span class="scrape-quote-byline"><small class="author">J.K. Rowling</small> <a href="https://quotes.toscrape.com/author/J-K-Rowling" target="_blank" rel="noopener noreferrer">(about)</a></span>
+                  <div class="tags"><a class="tag" href="https://quotes.toscrape.com/tag/abilities/" target="_blank" rel="noopener noreferrer">abilities</a><a class="tag" href="https://quotes.toscrape.com/tag/choices/" target="_blank" rel="noopener noreferrer">choices</a></div>
+                </div>
+              </div>
+              <aside class="scrape-sidebar"><b>Külgriba</b><div><a class="tag" href="https://quotes.toscrape.com/tag/books/" target="_blank" rel="noopener noreferrer">books</a><a class="tag" href="https://quotes.toscrape.com/tag/humor/" target="_blank" rel="noopener noreferrer">humor</a></div></aside>
             </div>
             <p id="selectorPreviewNote" class="scrape-demo-note" role="status"></p>
           </section>
-          <details class="export-example">
-            <summary>Tsitaadiploki HTML</summary>
-          <pre class="code-block html-sample"><code>&lt;div class=<span class="str">"quote"</span> itemscope&gt;
-  &lt;span class=<span class="str">"text"</span> itemprop=<span class="str">"text"</span>&gt;“The world …”&lt;/span&gt;
+          <div class="selector-workbench">
+            <details class="export-example" id="quoteHtml" open>
+              <summary>Tsitaadiploki HTML</summary>
+              <pre class="code-block html-sample"><code>&lt;div class=<span class="str">"quote"</span>&gt;
+  &lt;span class=<span class="str">"text"</span>&gt;“…”&lt;/span&gt;
   &lt;span&gt;
-    &lt;small class=<span class="str">"author"</span>&gt;Albert Einstein&lt;/small&gt;
-    &lt;a href=<span class="str">"/author/Albert-Einstein"</span>&gt;(about)&lt;/a&gt;
+    &lt;small class=<span class="str">"author"</span>&gt;
+      Albert Einstein
+    &lt;/small&gt;
+    &lt;a href=<span class="str">"/author/Albert-Einstein"</span>&gt;
+      (about)
+    &lt;/a&gt;
   &lt;/span&gt;
   &lt;div class=<span class="str">"tags"</span>&gt;
-    Tags: &lt;a class=<span class="str">"tag"</span>&gt;change&lt;/a&gt;
+    &lt;a class=<span class="str">"tag"</span> href=<span class="str">"/tag/change/page/1/"</span>&gt;
+      change
+    &lt;/a&gt;
   &lt;/div&gt;
 &lt;/div&gt;</code></pre>
-          </details>
-          <div class="selector-grid" id="selectorFields">
-            <label><span>Kirje plokk</span><select id="recordSelector"><option value="">Selektor veel valimata</option><option value=".text">.text</option><option value=".quote">.quote</option><option value="body">body</option></select></label>
-            <label><span>Tsitaadi tekst</span><select id="textSelector"><option value="">Selektor veel valimata</option><option value=".quote">.quote</option><option value=".author">.author</option><option value=".text">.text</option></select></label>
-            <label><span>Autor</span><select id="authorSelector"><option value="">Selektor veel valimata</option><option value=".tags">.tags</option><option value=".author">.author</option><option value="small.quote">small.quote</option></select></label>
-            <label><span>Ühe tsitaadi märksõnade ala</span><select id="tagSelector"><option value="">Selektor veel valimata</option><option value=".tag">.tag kogu lehelt</option><option value=".quote .tag">.quote .tag üksikute märksõnade jaoks</option><option value=".tags">.tags kogu märksõnade ala jaoks</option></select></label>
+            </details>
+            <div>
+              <div class="selector-grid" id="selectorFields">
+                <label><span>Tsitaadiplokk</span><select id="recordSelector"><option value="">Vali selektor</option><option value=".text">.text</option><option value=".quote">.quote</option><option value="body">body</option></select></label>
+                <label><span>Tsitaadi tekst</span><select id="textSelector"><option value="">Vali selektor</option><option value=".quote">.quote</option><option value=".author">.author</option><option value=".text">.text</option></select></label>
+                <label><span>Autor</span><select id="authorSelector"><option value="">Vali selektor</option><option value=".tags">.tags</option><option value=".author">.author</option><option value="small.quote">small.quote</option></select></label>
+                <label><span>Ühe tsitaadi märksõnade ala</span><select id="tagSelector"><option value="">Vali selektor</option><option value=".tag">.tag</option><option value=".quote .tag">.quote .tag</option><option value=".tags">.tags</option></select></label>
+              </div>
+              <p class="selection-feedback" id="selectorFeedback" aria-live="polite">0/4 selektorit valitud.</p>
+            </div>
           </div>
-          <p class="selection-feedback" id="selectorFeedback" aria-live="polite">0/4 selektorit valitud.</p>
           <div class="next-action-guide"><button class="primary-button" type="button" data-run="2" disabled><span>Kinnita selektorid</span></button></div>
         </section>
 
@@ -353,6 +394,6 @@ Albert Einstein,The world …,change; deep-thoughts; thinking; world,1,https://q
   </dialog>
   <script src="../api-nav.js?v=2"></script>
   <script src="../request-flow.js?v=1"></script>
-  <script src="app.js?v=18"></script>
+  <script src="app.js?v=19"></script>
 </body>
 </html>

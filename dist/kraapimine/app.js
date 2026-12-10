@@ -60,9 +60,16 @@
   const sampleDate = "2026-12-10";
 
   const selectorNotes = {
-    ".tag": "Valikusse jõuavad ka külgriba märksõnad.",
-    ".quote .tag": "Valikusse jõuavad ainult tsitaadiplokkides olevad üksikud märksõnad.",
-    ".tags": "Iga märgitud ala annab ühe tsitaadi märksõnad ühte tabelilahtrisse."
+    "h1": "Selektor valib pealkirja HTML-märgendi järgi.",
+    ".quote": "Punkt tähistab klassi. Iga quote-klassi plokk sisaldab üht tsitaati koos autori ja märksõnadega.",
+    ".text": "Selektor valib tsitaatide teksti sisaldavad elemendid.",
+    ".author": "Selektor valib autorinimed.",
+    ".tags": "Iga valitud ala sisaldab ühe tsitaadi kõiki märksõnu.",
+    ".tag": "Selektor valib üksikud märksõnad kogu lehelt, sealhulgas külgribalt.",
+    ".tags .tag": "Tühik tähendab, et .tag-elementi otsitakse .tags-elemendi seest.",
+    ".quote .tag": "Selektor valib üksikud märksõnad ainult tsitaadiplokkidest.",
+    "a": "Selektor valib kõik lehe lingid, sealhulgas märksõnalingid.",
+    ".quote span a": "Selektor valib tsitaadiplokkides span-elementide sees olevad autorilingid. Lingi aadress on href-atribuudis."
   };
 
   const reviewAnswers = {
@@ -319,7 +326,8 @@
     $$("button", els.selectorModes).forEach((button) => {
       button.setAttribute("aria-pressed", String(button.dataset.previewSelector === selector));
     });
-    els.selectorPreviewNote.textContent = `Näidisel leiti ${matches.length} elementi. ${selectorNotes[selector]}`;
+    const elementWord = matches.length === 1 ? "element" : "elementi";
+    els.selectorPreviewNote.textContent = `Näites leiti ${matches.length} ${elementWord}. ${selectorNotes[selector]}`;
   }
 
   function showPageMode(mode) {
@@ -415,9 +423,10 @@
       select.disabled = false;
     });
     $$(".export-example").forEach((details) => { details.open = false; });
+    $("#quoteHtml").open = true;
     $('[data-lesson="5"]').classList.remove("completed");
     $("#reviewLink").hidden = true;
-    showSelectorPreview(".tag");
+    showSelectorPreview(".quote");
     showPageMode("static");
     resetReview();
     els.practiceSuite.classList.add("locked");
@@ -478,7 +487,7 @@
   if ("ResizeObserver" in window) new ResizeObserver(syncHeight).observe(document.body);
   updatePermissionChecklist();
   updateSelectorChoices();
-  showSelectorPreview(".tag");
+  showSelectorPreview(".quote");
   showPageMode("static");
   updateProgress();
   showStep(1);

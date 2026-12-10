@@ -963,6 +963,28 @@ body:has(.flow-dialog[open]){overflow:hidden}
   gap: .5rem;
   margin: .85rem 0;
 }
+.selector-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 1.4rem;
+  margin: .85rem 0;
+}
+.selector-modes .scrape-toggles { margin: .35rem 0 0; }
+.selector-workbench {
+  display: grid;
+  gap: 1rem;
+  align-items: start;
+}
+.selector-workbench .export-example,
+.selector-workbench .selector-grid { margin: 0; }
+#quoteHtml .html-sample {
+  max-height: none;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 880px) {
+  .selector-workbench { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+}
 .scrape-toggles button,
 .scrape-review-options button {
   min-height: 44px;
@@ -985,6 +1007,17 @@ body:has(.flow-dialog[open]){overflow:hidden}
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   gap: .65rem;
 }
+.scrape-page-example .scrape-example-title {
+  grid-column: 1 / -1;
+  width: fit-content;
+  margin: 0;
+  padding: .15rem .35rem;
+  border-radius: .35rem;
+  color: #173d69;
+  font-size: 1.15rem;
+  line-height: 1.4;
+  letter-spacing: normal;
+}
 .scrape-quote-list { display: grid; gap: .6rem; }
 .scrape-page-example :is(.quote, .scrape-sidebar) {
   padding: .6rem;
@@ -992,6 +1025,11 @@ body:has(.flow-dialog[open]){overflow:hidden}
   border-radius: .6rem;
   background: #fff;
 }
+.scrape-page-example .text, .scrape-quote-byline { display: block; }
+.scrape-quote-byline { margin-top: .2rem; }
+.scrape-page-example .author { font-size: .9rem; font-weight: 700; }
+.scrape-page-example :is(.text, .author, a) { border-radius: .2rem; }
+.scrape-page-example a { color: #234f88; text-underline-offset: .15em; }
 .scrape-page-example :is(.tags, .scrape-sidebar > div) {
   display: flex;
   flex-wrap: wrap;
