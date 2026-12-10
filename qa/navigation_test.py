@@ -879,10 +879,9 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
           && duplicateCount.textContent === '0' && !qualityResults.hidden && !practiceSuite.inert
           && !reviewLink.hidden
           && csvExample.textContent.startsWith('autor,tsitaat,marksona,leht,allikas,kogutud')""")
-        evaluate("pageModes.querySelector('[data-page-mode=script]').click()")
-        assert evaluate("rawQuoteCount.textContent === '0' && pageModeNote.textContent.includes('read_html()')")
-        evaluate("pageModes.querySelector('[data-page-mode=static]').click()")
-        assert evaluate("rawQuoteCount.textContent === '10'")
+        assert evaluate("""!document.querySelector('[data-page-mode]')
+          && document.querySelector('.lab-grid').nextElementSibling === practiceSuite
+          && document.querySelector(reviewLink.hash) === practiceTitle""")
         evaluate("practiceSuite.querySelector('[data-review=source] [data-answer=html]').click()")
         assert evaluate("""!practiceSuite.querySelector('[data-review=source] .scrape-review-feedback').hidden
           && reviewProgress.textContent.startsWith('0 / 5')""")

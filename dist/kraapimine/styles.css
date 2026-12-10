@@ -953,7 +953,6 @@ body:has(.flow-dialog[open]){overflow:hidden}
   color: #23465f;
   background: #f0f7fb;
 }
-.scrape-js-demo { margin: 1.75rem 0 0; }
 .scrape-demo :is(h2, h4) { margin: 0 0 .4rem; color: #173d69; }
 .scrape-demo h4 { font-size: 1.125rem; }
 .scrape-demo p { margin: .55rem 0; }
@@ -1072,9 +1071,8 @@ body:has(.flow-dialog[open]){overflow:hidden}
 }
 .scrape-data-flow > :last-child { border-top-color: #087f82; background: #f0faf8; }
 .page-merge li > span { color: #102f55; font-size: 1.25rem; font-weight: 800; }
-.js-comparison { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.js-comparison strong { color: #102f55; font-size: 1.8rem; }
-.js-comparison .compare-author { font-size: 1rem; }
+.source-comparison { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.source-comparison strong { color: #102f55; font-size: 1rem; }
 
 .scrape-review-grid {
   display: grid;
@@ -1149,6 +1147,6 @@ body:has(.flow-dialog[open]){overflow:hidden}
   #resultRows td:nth-child(6) { grid-column: 1 / -1; }
   #resultRows td:nth-child(5) { justify-self: end; }
   .row-label { display: inline; font-weight: 700; }
-  .scrape-data-flow:not(.js-comparison),
+  .scrape-data-flow:not(.source-comparison),
   .scrape-review-sequence .scrape-review-options { grid-template-columns: minmax(0, 1fr); }
 }

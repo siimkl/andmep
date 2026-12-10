@@ -98,7 +98,6 @@
     prevLesson: $("#prevLesson"), nextLesson: $("#nextLesson"),
     practiceSuite: $("#practiceSuite"), reviewOrder: $("#reviewOrder"), reviewProgress: $("#reviewProgress"),
     selectorModes: $("#selectorModes"), selectorPreview: $("#selectorPreview"), selectorPreviewNote: $("#selectorPreviewNote"),
-    pageModes: $("#pageModes"), rawQuoteCount: $("#rawQuoteCount"), pageModeNote: $("#pageModeNote"),
     inspectorHelpOpen: $("#inspectorHelpOpen"),
     inspectorHelpDialog: $("#inspectorHelpDialog"), inspectorHelpClose: $("#inspectorHelpClose"),
     flowDialog: $("#flowDialog"),
@@ -330,17 +329,6 @@
     els.selectorPreviewNote.textContent = `Näites leiti ${matches.length} ${elementWord}. ${selectorNotes[selector]}`;
   }
 
-  function showPageMode(mode) {
-    $$("button", els.pageModes).forEach((button) => {
-      button.setAttribute("aria-pressed", String(button.dataset.pageMode === mode));
-    });
-    const usesScript = mode === "script";
-    els.rawQuoteCount.textContent = usesScript ? "0" : "10";
-    els.pageModeNote.textContent = usesScript
-      ? "Serveri HTML-is on skript ja andmed, millest brauser hiljem plokid loob. read_html() loeb HTML-i. Brauser käivitab ka skripti."
-      : "Tsitaadiplokid on kohe HTML-is. Nii read_html() kui ka brauser leiavad selles näites 10 plokki.";
-  }
-
   function updateReviewProgress() {
     const tasks = $$("[data-review]", els.practiceSuite);
     const solved = tasks.filter((task) => task.disabled).length;
@@ -427,7 +415,6 @@
     $('[data-lesson="5"]').classList.remove("completed");
     $("#reviewLink").hidden = true;
     showSelectorPreview(".quote");
-    showPageMode("static");
     resetReview();
     els.practiceSuite.classList.add("locked");
     els.practiceSuite.setAttribute("aria-disabled", "true");
@@ -454,10 +441,6 @@
   els.selectorModes.addEventListener("click", (event) => {
     const button = event.target.closest("[data-preview-selector]");
     if (button) showSelectorPreview(button.dataset.previewSelector);
-  });
-  els.pageModes.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-page-mode]");
-    if (button) showPageMode(button.dataset.pageMode);
   });
   els.practiceSuite.addEventListener("click", checkReviewAnswer);
   $("#reviewReset").addEventListener("click", resetReview);
@@ -488,7 +471,6 @@
   updatePermissionChecklist();
   updateSelectorChoices();
   showSelectorPreview(".quote");
-  showPageMode("static");
   updateProgress();
   showStep(1);
   window.setTimeout(syncHeight, 100);

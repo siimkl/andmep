@@ -6,7 +6,7 @@
   <meta name="description" content="Veebikraapimise näide. Rakendus küsib lehe HTML-i, leiab sealt tsitaadid ja koostab neist andmetabeli.">
   <title>Veebikraapimine</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styles.css?v=17">
+  <link rel="stylesheet" href="styles.css?v=18">
   <link rel="stylesheet" href="../api-common.css?v=16">
   <link rel="stylesheet" href="../readability.css?v=3">
   <link rel="stylesheet" href="../request-flow.css?v=1">
@@ -187,14 +187,14 @@ Albert Einstein,The world …,change; deep-thoughts; thinking; world,1,https://q
           <details class="export-example">
             <summary>Kui tabeli koostas tehisaru</summary>
             <p>Ka tehisaru võib panna tsitaadi, autori ja märksõnad ühele reale. Mõlemas tabelis võib olla 20 rida, isegi kui ühes on tsitaadi juurde sattunud vale autor.</p>
-            <div class="scrape-data-flow js-comparison">
-              <div><b>Allikalehel</b><span>„The world …”</span><strong class="compare-author">Albert Einstein</strong></div>
-              <div><b>Vigane näidistabel</b><span>„The world …”</span><strong class="compare-author">Jane Austen</strong></div>
+            <div class="scrape-data-flow source-comparison">
+              <div><b>Allikalehel</b><span>„The world …”</span><strong>Albert Einstein</strong></div>
+              <div><b>Vigane näidistabel</b><span>„The world …”</span><strong>Jane Austen</strong></div>
             </div>
             <p>Näidistabelis on harjutamiseks üks väli muudetud. Allikalehe järgi saad vaadata, milline.</p>
           </details>
           <div class="next-action-guide"><button class="primary-button orange" type="button" data-run="5"><span>Kontrolli näidisandmeid</span></button></div>
-          <a class="scrape-review-link" id="reviewLink" href="#pageModeTitle" hidden>JavaScripti näide ja lõpuharjutus</a>
+          <a class="scrape-review-link" id="reviewLink" href="#practiceTitle" hidden>Lõpuharjutus</a>
         </section>
 
         <div class="lesson-nav"><button id="prevLesson" type="button" disabled>Eelmine samm</button><button id="nextLesson" type="button" disabled>Järgmine samm</button></div>
@@ -236,20 +236,6 @@ Albert Einstein,The world …,change; deep-thoughts; thinking; world,1,https://q
           </div>
         </div>
       </section>
-    </section>
-
-    <section class="scrape-demo scrape-js-demo" aria-labelledby="pageModeTitle">
-      <h2 id="pageModeTitle">Kas tsitaadid on kohe HTML-is?</h2>
-      <p>Teisel harjutuslehel lisab brauser tsitaadid JavaScripti abil. Kummaski vaates saad võrrelda sama selektori <code>.quote</code> tulemust.</p>
-      <div class="scrape-toggles" id="pageModes" role="group" aria-label="Lehe tüüp">
-        <button type="button" data-page-mode="static" aria-pressed="true">Tavaline leht</button>
-        <button type="button" data-page-mode="script" aria-pressed="false">JavaScriptiga leht</button>
-      </div>
-      <div class="scrape-data-flow js-comparison">
-        <div><b>Serverist saadud HTML</b><strong id="rawQuoteCount">10</strong><span>tsitaadiplokki</span></div>
-        <div><b>Brauseris pärast laadimist</b><strong>10</strong><span>tsitaadiplokki</span></div>
-      </div>
-      <p id="pageModeNote" class="scrape-demo-note" role="status"></p>
     </section>
 
     <section class="practice-suite locked" id="practiceSuite" aria-labelledby="practiceTitle" aria-disabled="true" inert>
@@ -394,6 +380,6 @@ Albert Einstein,The world …,change; deep-thoughts; thinking; world,1,https://q
   </dialog>
   <script src="../api-nav.js?v=2"></script>
   <script src="../request-flow.js?v=1"></script>
-  <script src="app.js?v=19"></script>
+  <script src="app.js?v=20"></script>
 </body>
 </html>
