@@ -4,28 +4,23 @@
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const stepTitles = [
-    "HTML ja selektorid",
-    "Esimese lehe andmed",
-    "Kahe lehe ühendamine"
+    "Veebilehe laadimine",
+    "Selektorite valimine",
+    "Andmete eraldamine"
   ];
   const TOTAL_STEPS = stepTitles.length;
 
   const completedLabels = [
+    "Lehe HTML on laaditud",
     "Selektorid kinnitatud",
-    "Esimese lehe päring vaadatud",
-    "Teise lehe päring vaadatud"
+    "Andmed on eraldatud"
   ];
 
   const initialLabels = [
+    "Laadi lehe HTML",
     "Kinnita selektorid",
-    "Näita esimese lehe päringut",
-    "Näita teise lehe päringut"
+    "Eralda andmed"
   ];
-
-  const dialogConfigs = {
-    2: { endpoint: "/page/1/", action: "Koostab esimese lehe read", close: "Edasi teise lehe juurde" },
-    3: { endpoint: "/page/2/", action: "Lisab teise lehe read", close: "Lõpuharjutuse juurde" }
-  };
 
   const selectorNotes = {
     "h1": "Selektor valib pealkirja HTML-märgendi järgi.",
@@ -46,31 +41,36 @@
     quality: { answer: "compare", hint: "Kus näed, milline autor ja millised märksõnad algse tsitaadi juurde kuuluvad?", reason: "Võrdle vähemalt kaht rida veebilehega. See aitab märgata ka viga, mis ei muuda ridade arvu." },
     script: { answer: "script", hint: "Mõtle, mis toimub pärast HTML-i jõudmist brauserisse.", reason: "Brauser käivitab JavaScripti ja lisab tsitaadiplokid. Töölehe read_html() loeb serverilt tulnud HTML-i." }
   };
-  const expectedOrder = ["read", "extract", "merge", "check"];
+  const expectedOrder = ["read", "select", "extract", "check"];
   const orderHints = [
-    "Alustamiseks läheb vaja lehtede HTML-i.",
-    "Nüüd saad otsida kummagi lehe HTML-ist vajalikud väljad.",
-    "Mõlema lehe tabelid on käes. Järgmisena saad need kokku panna.",
-    "Kui read on ühes tabelis, saad üle vaadata tulemuse ja faili salvestada."
+    "Alustamiseks on vaja lehe HTML-i.",
+    "Kui HTML on olemas, saad valida vajalikud selektorid.",
+    "Valitud selektoritega saad HTML-ist väljad eraldada ja tabeli koostada.",
+    "Kui tabel on valmis, saad selle ridu algse veebilehega võrrelda."
   ];
 
   const els = {
     progressValue: $("#progressValue"), progressText: $("#progressText"), progressBar: $("#progressBar"),
     completedCount: $("#completedCount"), currentStepLabel: $("#currentStepLabel"),
+    workflow: $(".scrape-workflow"),
+    rawPanel: $("#rawPanel"), rawTitle: $("#rawTitle"), rawScroller: $("#rawScroller"),
+    rawSource: $("#rawSource"), rawLineCount: $("#rawLineCount"), selectNext: $("#selectNext"),
+    extractedPanel: $("#extractedPanel"), extractedTitle: $("#extractedTitle"),
+    extractedRows: $("#extractedRows"), resultCount: $("#resultCount"),
+    selectorTitle: $("#selectorTitle"), extractTitle: $("#extractTitle"),
     selectorFields: $("#selectorFields"), selectorFeedback: $("#selectorFeedback"),
     practiceSuite: $("#practiceSuite"), reviewOrder: $("#reviewOrder"), reviewProgress: $("#reviewProgress"),
     selectorModes: $("#selectorModes"), selectorPreview: $("#selectorPreview"), selectorPreviewNote: $("#selectorPreviewNote"),
     inspectorHelpOpen: $("#inspectorHelpOpen"),
     inspectorHelpDialog: $("#inspectorHelpDialog"), inspectorHelpClose: $("#inspectorHelpClose"),
     flowDialog: $("#flowDialog"),
-    dialogFlowStage: $("#dialogFlowStage"), dialogFlowStatus: $("#dialogFlowStatus"), dialogApiName: $("#dialogApiName"),
-    dialogServiceAction: $("#dialogServiceAction"), flowDialogClose: $("#flowDialogClose")
+    dialogFlowStage: $("#dialogFlowStage"), dialogFlowStatus: $("#dialogFlowStatus"), flowDialogClose: $("#flowDialogClose")
   };
 
   let currentStep = 1;
   let completed = 0;
-  let running = false;
-  let pendingDialogStep = 0;
+  let loadController = null;
+  let sourceDocument = null;
 
   function syncHeight() {
     if (window.self === window.top) return;
@@ -95,7 +95,7 @@
   }
 
   function showStep(step, manual = false) {
-    if (running || step < 1 || step > TOTAL_STEPS || step > completed + 1) return;
+    if (loadController || step < 1 || step > TOTAL_STEPS || step > completed + 1) return;
     currentStep = step;
     $$(".lesson-panel").forEach((panel) => {
       const active = Number(panel.dataset.lesson) === step;
@@ -109,8 +109,18 @@
       else button.removeAttribute("aria-current");
     });
     els.currentStepLabel.textContent = `SAMM ${step} / ${TOTAL_STEPS}`;
+    const showTable = step === TOTAL_STEPS && completed === TOTAL_STEPS;
+    els.rawPanel.hidden = !sourceDocument || showTable;
+    els.extractedPanel.hidden = !showTable;
+    els.workflow.classList.toggle("has-output", !els.rawPanel.hidden || showTable);
+    els.selectNext.hidden = step !== 1;
     if (manual) $(".control-card").scrollIntoView({ behavior: "smooth", block: "start" });
     syncHeight();
+  }
+
+  function focusAndReveal(element) {
+    element.focus({ preventScroll: true });
+    element.scrollIntoView({ block: "start", behavior: "instant" });
   }
 
   function completeStep(step) {
@@ -118,61 +128,103 @@
     const button = $(`[data-run="${step}"]`);
     button.disabled = true;
     button.querySelector("span").textContent = completedLabels[step - 1];
-    if (step === 1) $$("select", els.selectorFields).forEach((select) => { select.disabled = true; });
+    if (step === 2) $$("select", els.selectorFields).forEach((select) => { select.disabled = true; });
     if (step === TOTAL_STEPS) {
-      $("#reviewLink").hidden = false;
       els.practiceSuite.classList.remove("locked");
       els.practiceSuite.removeAttribute("aria-disabled");
       els.practiceSuite.inert = false;
     }
     updateProgress();
-    running = false;
-    showStep(Math.min(step + 1, TOTAL_STEPS));
-    syncHeight();
+    showStep(step === 2 ? TOTAL_STEPS : step);
+    focusAndReveal([els.rawTitle, els.extractTitle, els.extractedTitle][step - 1]);
   }
 
-  async function openFlowDialog(step) {
-    const config = dialogConfigs[step];
-    const finishedStatus = "Lehe andmed on töödeldud";
-    pendingDialogStep = step;
-    running = true;
-    els.dialogApiName.textContent = config.endpoint;
-    els.dialogServiceAction.textContent = config.action;
+  async function fetchSource(signal) {
+    const response = await fetch("./quotes-page.html?v=1", { signal });
+    if (!response.ok) throw new Error(`HTML-i laadimine ebaõnnestus (${response.status})`);
+    return response.text();
+  }
+
+  async function loadPage() {
+    loadController = new AbortController();
+    const { signal } = loadController;
     els.dialogFlowStatus.textContent = "Valmistab päringut ette";
     els.flowDialogClose.disabled = true;
     els.flowDialogClose.querySelector("span").textContent = "Lehte loetakse";
     els.flowDialog.showModal();
-    await window.playRequestFlow(els.dialogFlowStage, els.dialogFlowStatus, {
-      method: "GET",
-      format: "HTML",
-      sending: "Rakendus küsib veebiserverilt lehe sisu",
-      returning: "Veebiserver saadab lehe HTML-i rakendusele",
-      processing: "Rakendus teeb igast tsitaadiplokist tabelirea",
-      arrived: finishedStatus,
-      processAfterReturn: true
-    });
-    els.dialogFlowStatus.textContent = finishedStatus;
-    els.flowDialogClose.querySelector("span").textContent = config.close;
+    const finishedStatus = "Kogu lehe HTML on laaditud";
+    try {
+      const [source] = await Promise.all([
+        fetchSource(signal),
+        window.playRequestFlow(els.dialogFlowStage, els.dialogFlowStatus, {
+          method: "GET",
+          format: "HTML",
+          sending: "Rakendus küsib veebiserverilt lehe sisu",
+          returning: "Veebiserver saadab lehe HTML-i rakendusele",
+          processing: "Rakendus loeb saadud HTML-i",
+          arrived: "Rakendus sai veebilehe HTML-i",
+          processAfterReturn: true,
+          signal
+        })
+      ]);
+      if (signal.aborted) return;
+      const parsed = new DOMParser().parseFromString(source, "text/html");
+      if (!parsed.querySelector(".quote")) throw new Error("Näidislehe HTML-is pole tsitaate.");
+      sourceDocument = parsed;
+      els.rawSource.textContent = source;
+      els.rawLineCount.textContent = `${source.trimEnd().split(/\r?\n/).length} rida`;
+      els.rawScroller.scrollTop = 0;
+      els.dialogFlowStatus.textContent = finishedStatus;
+      els.flowDialogClose.querySelector("span").textContent = "Vaata laaditud HTML-i";
+    } catch {
+      if (signal.aborted) return;
+      loadController.abort();
+      els.dialogFlowStatus.textContent = "HTML-i laadimine ei õnnestunud. Saad uuesti proovida.";
+      els.flowDialogClose.querySelector("span").textContent = "Tagasi laadimise juurde";
+    }
     els.flowDialogClose.disabled = false;
     els.flowDialogClose.focus({ preventScroll: true });
   }
 
-  function runStep(step) {
-    if (running || step !== currentStep || step !== completed + 1) return;
-    if (dialogConfigs[step]) openFlowDialog(step);
-    else {
-      running = true;
-      completeStep(step);
-    }
+  function extractRows() {
+    const { record, text, author, tags } = selectedSelectors();
+    const records = $$(record, sourceDocument);
+    const rows = records.map((quote) => {
+      const row = document.createElement("tr");
+      const tagsArea = $(tags, quote);
+      const fields = [
+        $(text, quote)?.textContent.trim().replace(/^[“"]|[”"]$/g, "") ?? "",
+        $(author, quote)?.textContent.trim() ?? "",
+        tagsArea ? $$(".tag", tagsArea).map((tag) => tag.textContent.trim()).join(", ") : ""
+      ];
+      fields.forEach((value) => { row.insertCell().textContent = value; });
+      return row;
+    });
+    els.extractedRows.replaceChildren(...rows);
+    els.resultCount.textContent = `${rows.length} rida, 3 veergu`;
   }
 
-  function updateSelectorChoices() {
-    const values = {
+  function runStep(step) {
+    if (loadController || step !== currentStep || step !== completed + 1) return;
+    if (step === 1) {
+      loadPage();
+      return;
+    }
+    if (step === TOTAL_STEPS) extractRows();
+    completeStep(step);
+  }
+
+  function selectedSelectors() {
+    return {
       record: $("#recordSelector").value,
       text: $("#textSelector").value,
       author: $("#authorSelector").value,
       tags: $("#tagSelector").value
     };
+  }
+
+  function updateSelectorChoices() {
+    const values = selectedSelectors();
     const selected = Object.values(values).filter(Boolean).length;
     const correct = values.record === ".quote" && values.text === ".text" && values.author === ".author" && values.tags === ".tags";
     els.selectorFeedback.className = `selection-feedback ${correct ? "success" : selected === 4 ? "error" : ""}`;
@@ -181,7 +233,7 @@
       : selected === 4
         ? "Vähemalt üks selektor ei sobi. Kontrolli näite HTML-ist eraldi plokki ja selle sees olevaid välju."
         : `${selected}/4 selektorit valitud.`;
-    $('[data-run="1"]').disabled = !correct;
+    $('[data-run="2"]').disabled = !correct;
   }
 
   function showSelectorPreview(selector) {
@@ -221,7 +273,7 @@
     button.disabled = true;
     card.disabled = index + 1 === expectedOrder.length;
     showReviewFeedback(card, card.disabled
-      ? "Järjekord klapib. CSV-sse jõuavad mõlema lehe kontrollitud read."
+      ? "Järjekord klapib. Tabelisse jõuavad valitud väljad samalt veebilehelt."
       : orderHints[index + 1], true);
   }
 
@@ -261,22 +313,25 @@
   function reset() {
     currentStep = 1;
     completed = 0;
-    running = false;
-    pendingDialogStep = 0;
+    loadController?.abort();
+    loadController = null;
+    sourceDocument = null;
     if (els.inspectorHelpDialog.open) els.inspectorHelpDialog.close();
     if (els.flowDialog.open) els.flowDialog.close();
     $$('[data-run]').forEach((button) => {
       const step = Number(button.dataset.run);
       button.querySelector("span").textContent = initialLabels[step - 1];
-      button.disabled = step === 1;
+      button.disabled = step === 2;
     });
     $$("select", els.selectorFields).forEach((select) => {
       select.value = "";
       select.disabled = false;
     });
-    $$(".export-example").forEach((details) => { details.open = false; });
     $("#quoteHtml").open = true;
-    $("#reviewLink").hidden = true;
+    els.rawSource.textContent = "";
+    els.rawLineCount.textContent = "";
+    els.extractedRows.replaceChildren();
+    els.resultCount.textContent = "";
     showSelectorPreview(".quote");
     resetReview();
     els.practiceSuite.classList.add("locked");
@@ -297,18 +352,19 @@
   $("#reviewReset").addEventListener("click", resetReview);
   $$('[data-run]').forEach((button) => button.addEventListener("click", () => runStep(Number(button.dataset.run))));
   $$(".step").forEach((button) => button.addEventListener("click", () => showStep(Number(button.dataset.step), true)));
+  els.selectNext.addEventListener("click", () => {
+    showStep(2);
+    focusAndReveal(els.selectorTitle);
+  });
   $("#resetButton").addEventListener("click", reset);
   els.inspectorHelpOpen.addEventListener("click", () => els.inspectorHelpDialog.showModal());
   els.inspectorHelpClose.addEventListener("click", () => els.inspectorHelpDialog.close());
   els.flowDialogClose.addEventListener("click", () => els.flowDialog.close());
   els.flowDialog.addEventListener("close", () => {
-    const step = pendingDialogStep;
-    if (!step) return;
-    pendingDialogStep = 0;
-    completeStep(step);
-    const destination = step === TOTAL_STEPS ? $("#practiceTitle") : $("#mergeTitle");
-    destination.focus({ preventScroll: true });
-    destination.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (!loadController || els.flowDialog.open) return;
+    loadController = null;
+    if (sourceDocument) completeStep(1);
+    else $('[data-run="1"]').focus();
   });
   els.flowDialog.addEventListener("cancel", (event) => {
     if (els.flowDialogClose.disabled) event.preventDefault();

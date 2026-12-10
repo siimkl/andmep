@@ -829,11 +829,30 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
         assert evaluate("""document.readyState === 'complete' || new Promise(resolve =>
           addEventListener('load', () => resolve(true), {once: true}))""")
         wait_for_counter("SAMM 1 / 3")
-        assert evaluate("""!document.querySelector('#permissionChecklist')
-          && document.querySelector('.lesson-panel:not([hidden]) h3').textContent === 'HTML ja CSS-selektorid'
+        assert evaluate("""document.querySelector('.lesson-panel:not([hidden]) h3').textContent === 'Veebilehe laadimine'
           && document.querySelectorAll('.scrape-stepper .step').length === 3
           && document.querySelectorAll('.scrape-stepper .step:disabled').length === 2
-          && document.querySelector('[data-run="1"]').disabled""")
+          && !document.querySelector('[data-run="1"]').disabled && rawPanel.hidden && extractedPanel.hidden
+          && firstRequestExample.textContent === 'read_html("https://quotes.toscrape.com/page/1/")'
+          && flowDialog.querySelector('[data-flow-method]').textContent === 'GET'
+          && flowDialog.querySelector('[data-flow-format]').textContent === 'HTML'""")
+        run_dialog_step(1)
+        assert evaluate("""new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() =>
+          resolve(!rawPanel.hidden && extractedPanel.hidden && !selectNext.hidden && document.activeElement === rawTitle
+            && currentStepLabel.textContent === 'SAMM 1 / 3' && progressValue.textContent === '33%'))))""")
+        assert evaluate("""(async () => {
+          const response = await fetch('./quotes-page.html?v=1');
+          const source = await response.text();
+          return response.ok && rawSource.textContent === source && rawSource.childElementCount === 0
+            && source.startsWith('<!doctype html>') && source.trimEnd().endsWith('</html>')
+            && source.includes('aria-label="Top tags"') && rawScroller.scrollHeight > rawScroller.clientHeight
+            && rawPanel.getBoundingClientRect().left >= document.querySelector('.control-card').getBoundingClientRect().right;
+        })()""")
+        screenshot("kraapimine-laaditud-html.png")
+        evaluate("selectNext.click()")
+        wait_for_counter("SAMM 2 / 3")
+        assert evaluate("""selectNext.hidden && !rawPanel.hidden && document.activeElement === selectorTitle
+          && practiceSuite.inert && document.querySelector('[data-run="2"]').disabled""")
         assert evaluate("""quoteHtml.open && selectorModes.querySelector('[aria-pressed="true"]').dataset.previewSelector === '.quote'
           && [...selectorFields.querySelectorAll('select')].every(select => select.value === '')""")
         assert evaluate("""(() => {
@@ -858,27 +877,36 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
         evaluate("quoteHtml.scrollIntoView({block:'start', behavior:'instant'})")
         assert evaluate("""quoteHtml.open && document.documentElement.scrollWidth === document.documentElement.clientWidth
           && quoteHtml.querySelector('pre').scrollHeight === quoteHtml.querySelector('pre').clientHeight
-          && quoteHtml.getBoundingClientRect().bottom <= selectorFields.getBoundingClientRect().top""")
+          && quoteHtml.getBoundingClientRect().bottom <= selectorFields.getBoundingClientRect().top
+          && rawPanel.getBoundingClientRect().top >= document.querySelector('.control-card').getBoundingClientRect().bottom""")
         screenshot("kraapimine-selectors-mobile.png")
         command("Emulation.setDeviceMetricsOverride", {"width": 1440, "height": 1000, "deviceScaleFactor": 1, "mobile": False})
-        evaluate("recordSelector.value='.quote'; textSelector.value='.text'; authorSelector.value='.author'; tagSelector.value='.tags'; selectorFields.dispatchEvent(new Event('change',{bubbles:true})); document.querySelector('[data-run=\"1\"]').click()")
-        wait_for_counter("SAMM 2 / 3")
-        assert evaluate("completedCount.textContent === '1' && progressValue.textContent === '33%' && practiceSuite.inert")
-        assert evaluate("""firstRequestExample.textContent === 'read_html("https://quotes.toscrape.com/page/1/")'
-          && flowDialog.querySelector('.request-client b').textContent === 'Rakendus'
-          && flowDialog.querySelector('[data-flow-method]').textContent === 'GET'
-          && flowDialog.querySelector('[data-flow-format]').textContent === 'HTML'""")
-        run_dialog_step(2)
+        evaluate("recordSelector.value='.quote'; textSelector.value='.text'; authorSelector.value='.author'; tagSelector.value='.tags'; selectorFields.dispatchEvent(new Event('change',{bubbles:true})); document.querySelector('[data-run=\"2\"]').click()")
         wait_for_counter("SAMM 3 / 3")
-        assert evaluate("""practiceSuite.inert && document.activeElement === mergeTitle
-          && dialogApiName.textContent === '/page/1/' && progressValue.textContent === '67%'
-          && document.querySelectorAll('.page-merge li').length === 3""")
-        run_dialog_step(3)
-        assert evaluate("""new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() =>
-          resolve(progressValue.textContent === '100%' && completedCount.textContent === '3'
-            && dialogApiName.textContent === '/page/2/'
-            && !practiceSuite.inert && !reviewLink.hidden && document.activeElement === practiceTitle))))""")
-        assert evaluate("""!document.querySelector('[data-page-mode], .stage-card, .lesson-nav, #csvExample, .site-footer')
+        assert evaluate("""practiceSuite.inert && document.activeElement === extractTitle && progressValue.textContent === '67%'
+          && !rawPanel.hidden && extractedPanel.hidden && !flowDialog.open""")
+        evaluate("document.querySelector('[data-run=\"3\"]').click()")
+        assert evaluate("""progressValue.textContent === '100%' && completedCount.textContent === '3'
+          && !practiceSuite.inert && rawPanel.hidden && !extractedPanel.hidden && document.activeElement === extractedTitle""")
+        assert evaluate("""(() => {
+          const source = new DOMParser().parseFromString(rawSource.textContent, 'text/html');
+          const blocks = [...source.querySelectorAll('.quote')];
+          const rows = [...extractedRows.rows];
+          return blocks.length === 10 && rows.length === blocks.length
+            && blocks.every((block, index) => {
+              const cells = [...rows[index].cells].map(cell => cell.textContent);
+              const text = block.querySelector('.text').textContent.slice(1, -1);
+              const author = block.querySelector('.author').textContent;
+              const tags = [...block.querySelectorAll('.tags .tag')].map(tag => tag.textContent).join(', ');
+              return cells.length === 3 && cells[0] === text && cells[1] === author && cells[2] === tags;
+            }) && resultCount.textContent === '10 rida, 3 veergu';
+        })()""")
+        screenshot("kraapimine-eraldatud-andmed.png")
+        evaluate("document.querySelector('[data-step=\"1\"]').click()")
+        assert evaluate("!rawPanel.hidden && extractedPanel.hidden && completedCount.textContent === '3'")
+        evaluate("document.querySelector('[data-step=\"3\"]').click()")
+        assert evaluate("""rawPanel.hidden && !extractedPanel.hidden && extractedRows.rows.length === 10
+          && !document.querySelector('[data-page-mode], .stage-card, .lesson-nav, #csvExample, .site-footer')
           && document.querySelector('.scrape-workflow').nextElementSibling === practiceSuite
           && document.querySelector(reviewLink.hash) === practiceTitle""")
         evaluate("practiceSuite.querySelector('[data-review=source] [data-answer=html]').click()")
@@ -886,7 +914,7 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
           && reviewProgress.textContent.startsWith('0 / 5')""")
         evaluate("practiceSuite.querySelector('[data-order=check]').click()")
         assert evaluate("reviewOrder.children.length === 0")
-        evaluate("""['read', 'extract', 'merge', 'check'].forEach(step =>
+        evaluate("""['read', 'select', 'extract', 'check'].forEach(step =>
           practiceSuite.querySelector('[data-order="' + step + '"]').click());
           ['csv', '.tags', 'compare', 'script'].forEach(answer =>
             practiceSuite.querySelector('[data-answer="' + answer + '"]').click());""")
@@ -901,7 +929,8 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
         screenshot("kraapimine-review-mobile.png")
         evaluate("quoteHtml.open = false; resetButton.click()")
         assert evaluate("""quoteHtml.open && recordSelector.value === '' && progressValue.textContent === '0%'
-          && currentStepLabel.textContent === 'SAMM 1 / 3' && practiceSuite.inert""")
+          && currentStepLabel.textContent === 'SAMM 1 / 3' && practiceSuite.inert
+          && rawPanel.hidden && rawSource.textContent === '' && extractedPanel.hidden && extractedRows.rows.length === 0""")
 
         command("Emulation.setDeviceMetricsOverride", {"width": 390, "height": 844, "deviceScaleFactor": 1, "mobile": True})
         command("Page.navigate", {"url": URL})
