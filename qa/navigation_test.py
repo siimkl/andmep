@@ -908,7 +908,8 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
         assert evaluate("""rawPanel.hidden && !extractedPanel.hidden && extractedRows.rows.length === 10
           && !document.querySelector('[data-page-mode], .stage-card, .lesson-nav, #csvExample, .site-footer')
           && document.querySelector('.scrape-workflow').nextElementSibling === practiceSuite
-          && document.querySelector(reviewLink.hash) === practiceTitle""")
+          && !document.querySelector('a[href="#practiceTitle"]')
+          && practiceTitle.textContent === 'Vasta küsimustele'""")
         evaluate("practiceSuite.querySelector('[data-review=source] [data-answer=html]').click()")
         assert evaluate("""!practiceSuite.querySelector('[data-review=source] .scrape-review-feedback').hidden
           && reviewProgress.textContent.startsWith('0 / 5')""")
