@@ -875,6 +875,8 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
         assert evaluate("reviewOrder.children.length === 4 && reviewProgress.textContent === '5 / 5 ülesannet tehtud'")
         evaluate("reviewReset.click()")
         assert evaluate("reviewOrder.children.length === 0 && reviewProgress.textContent.startsWith('0 / 5')")
+        assert evaluate("""Array.from(dataPanel.querySelectorAll('th'), th => th.offsetWidth)
+          .every((width, index) => index === 3 ? width >= 45 : width >= 84)""")
         evaluate("stageCard.scrollIntoView({block:'start', behavior:'instant'})")
         screenshot("kraapimine-result.png")
         command("Emulation.setDeviceMetricsOverride", {"width": 390, "height": 844, "deviceScaleFactor": 1, "mobile": True})
