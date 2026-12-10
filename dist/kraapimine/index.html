@@ -6,7 +6,7 @@
   <meta name="description" content="Veebikraapimise näide. Rakendus küsib lehe HTML-i, leiab sealt tsitaadid ja koostab neist andmetabeli.">
   <title>Veebikraapimine</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styles.css?v=23">
+  <link rel="stylesheet" href="styles.css?v=24">
   <link rel="stylesheet" href="../api-common.css?v=16">
   <link rel="stylesheet" href="../readability.css?v=3">
   <link rel="stylesheet" href="../request-flow.css?v=1">
@@ -85,21 +85,46 @@
                 </div>
               </div>
             </div>
-            <div class="scrape-page-example" id="selectorPreview">
-              <h1 class="scrape-example-title" aria-level="5">Quotes to Scrape</h1>
-              <div class="scrape-quote-list">
-                <div class="quote">
-                  <span class="text">“The world …”</span>
-                  <span class="scrape-quote-byline"><small class="author">Albert Einstein</small> <a href="https://quotes.toscrape.com/author/Albert-Einstein" target="_blank" rel="noopener noreferrer">(about)</a></span>
-                  <div class="tags"><a class="tag" href="https://quotes.toscrape.com/tag/change/" target="_blank" rel="noopener noreferrer">change</a><a class="tag" href="https://quotes.toscrape.com/tag/world/" target="_blank" rel="noopener noreferrer">world</a></div>
-                </div>
-                <div class="quote">
-                  <span class="text">“It is our choices …”</span>
-                  <span class="scrape-quote-byline"><small class="author">J.K. Rowling</small> <a href="https://quotes.toscrape.com/author/J-K-Rowling" target="_blank" rel="noopener noreferrer">(about)</a></span>
-                  <div class="tags"><a class="tag" href="https://quotes.toscrape.com/tag/abilities/" target="_blank" rel="noopener noreferrer">abilities</a><a class="tag" href="https://quotes.toscrape.com/tag/choices/" target="_blank" rel="noopener noreferrer">choices</a></div>
-                </div>
+            <div class="scrape-browser">
+              <div class="scrape-browser-bar">
+                <span class="scrape-browser-controls" aria-hidden="true"></span>
+                <a class="scrape-browser-address" href="https://quotes.toscrape.com/page/1/" target="_blank" rel="noopener noreferrer">
+                  <span>quotes.toscrape.com/page/1/</span><span aria-hidden="true">↗</span>
+                </a>
               </div>
-              <aside class="scrape-sidebar"><b>Külgriba</b><div><a class="tag" href="https://quotes.toscrape.com/tag/books/" target="_blank" rel="noopener noreferrer">books</a><a class="tag" href="https://quotes.toscrape.com/tag/humor/" target="_blank" rel="noopener noreferrer">humor</a></div></aside>
+              <div class="scrape-page-example" id="selectorPreview">
+                <header class="scrape-site-header">
+                  <h1 class="scrape-example-title" aria-level="5"><a href="https://quotes.toscrape.com/" target="_blank" rel="noopener noreferrer">Quotes to Scrape</a></h1>
+                  <a class="scrape-site-login" href="https://quotes.toscrape.com/login" target="_blank" rel="noopener noreferrer">Login</a>
+                </header>
+                <div class="scrape-quote-list">
+                  <div class="quote">
+                    <span class="text">“The world …”</span>
+                    <span class="scrape-quote-byline">by <small class="author">Albert Einstein</small> <a href="https://quotes.toscrape.com/author/Albert-Einstein" target="_blank" rel="noopener noreferrer">(about)</a></span>
+                    <div class="tags">
+                      <span class="scrape-tag-label">Tags:</span>
+                      <a class="tag" href="https://quotes.toscrape.com/tag/change/" target="_blank" rel="noopener noreferrer">change</a>
+                      <a class="tag" href="https://quotes.toscrape.com/tag/world/" target="_blank" rel="noopener noreferrer">world</a>
+                    </div>
+                  </div>
+                  <div class="quote">
+                    <span class="text">“It is our choices …”</span>
+                    <span class="scrape-quote-byline">by <small class="author">J.K. Rowling</small> <a href="https://quotes.toscrape.com/author/J-K-Rowling" target="_blank" rel="noopener noreferrer">(about)</a></span>
+                    <div class="tags">
+                      <span class="scrape-tag-label">Tags:</span>
+                      <a class="tag" href="https://quotes.toscrape.com/tag/abilities/" target="_blank" rel="noopener noreferrer">abilities</a>
+                      <a class="tag" href="https://quotes.toscrape.com/tag/choices/" target="_blank" rel="noopener noreferrer">choices</a>
+                    </div>
+                  </div>
+                </div>
+                <aside class="scrape-sidebar" aria-labelledby="scrapeSidebarTitle">
+                  <h2 id="scrapeSidebarTitle" aria-level="6">Top tags</h2>
+                  <div>
+                    <a class="tag" href="https://quotes.toscrape.com/tag/books/" target="_blank" rel="noopener noreferrer">books</a>
+                    <a class="tag" href="https://quotes.toscrape.com/tag/humor/" target="_blank" rel="noopener noreferrer">humor</a>
+                  </div>
+                </aside>
+              </div>
             </div>
             <p id="selectorPreviewNote" class="scrape-demo-note" role="status"></p>
           </section>

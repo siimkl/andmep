@@ -1030,46 +1030,119 @@ body:has(.flow-dialog[open]){overflow:hidden}
   background: #234f88;
 }
 .scrape-toggles button code { color: inherit; }
+.scrape-browser {
+  container-type: inline-size;
+  overflow: hidden;
+  border: 1px solid #aebfce;
+  border-radius: .85rem;
+  background: #fff;
+  box-shadow: 0 6px 16px rgba(37, 67, 94, .09);
+}
+.scrape-browser-bar {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  align-items: center;
+  gap: .55rem;
+  padding: .5rem .65rem;
+  border-bottom: 1px solid #c8d6e0;
+  background: #e6edf3;
+}
+.scrape-browser-controls::before {
+  content: "";
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #839cad;
+  box-shadow: 11px 0 #9eafbc, 22px 0 #b5c3ce;
+}
+.scrape-browser-address {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .35rem;
+  min-width: 0;
+  padding: .32rem .55rem;
+  border: 1px solid #c8d6e0;
+  border-radius: .5rem;
+  color: #234f73;
+  background: #fff;
+  font-size: .8125rem;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.scrape-browser-address:hover { text-decoration: underline; }
 .scrape-page-example {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  gap: .65rem;
+  grid-template-columns: minmax(0, 2.45fr) minmax(0, 1fr);
+  align-items: start;
+  gap: .75rem;
+  padding: clamp(.65rem, 2vw, 1rem);
+}
+.scrape-site-header {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .5rem;
+  padding-bottom: .45rem;
+  border-bottom: 1px solid #d5e0e8;
 }
 .scrape-page-example .scrape-example-title {
-  grid-column: 1 / -1;
-  width: fit-content;
   margin: 0;
-  padding: .15rem .35rem;
-  border-radius: .35rem;
+  padding: .12rem .2rem;
+  border-radius: .25rem;
   color: #173d69;
-  font-size: 1.15rem;
-  line-height: 1.4;
+  font-size: clamp(1.05rem, 2vw, 1.55rem);
+  line-height: 1.2;
   letter-spacing: normal;
 }
+.scrape-site-header .scrape-example-title a { text-decoration: none; }
+.scrape-site-header .scrape-example-title a:hover { text-decoration: underline; }
+.scrape-site-login { padding: .16rem .25rem; font-size: .8125rem; }
 .scrape-quote-list { display: grid; gap: .6rem; }
 .scrape-page-example :is(.quote, .scrape-sidebar) {
-  padding: .6rem;
+  padding: .65rem;
   border: 1px solid #c8d8e3;
-  border-radius: .6rem;
+  border-radius: .5rem;
   background: #fff;
 }
+.scrape-page-example .quote { box-shadow: 0 2px 6px rgba(37, 67, 94, .07); }
 .scrape-page-example .text, .scrape-quote-byline { display: block; }
-.scrape-quote-byline { margin-top: .2rem; }
-.scrape-page-example .author { font-size: .9rem; font-weight: 700; }
+.scrape-page-example .text {
+  width: fit-content;
+  padding: .05rem .15rem;
+  color: #193852;
+  font: italic 1.05rem/1.35 Georgia, serif;
+}
+.scrape-quote-byline { margin-top: .35rem; color: #4a6276; font-size: .875rem; }
+.scrape-page-example .author { color: #285d56; font-weight: 800; }
 .scrape-page-example :is(.text, .author, a) { border-radius: .2rem; }
 .scrape-page-example a { color: #234f88; text-underline-offset: .15em; }
 .scrape-page-example :is(.tags, .scrape-sidebar > div) {
   display: flex;
+  align-items: baseline;
   flex-wrap: wrap;
   gap: .25rem;
   margin-top: .35rem;
 }
 .scrape-page-example .tags { padding: .2rem; border-radius: .35rem; }
+.scrape-tag-label { color: #4a6276; font-size: .8125rem; }
 .scrape-page-example .tag {
-  padding: .2rem .35rem;
-  border: 1px solid #c8d8e3;
+  padding: .14rem .35rem;
+  border: 1px solid #c8dbe8;
   border-radius: .3rem;
-  font-size: .875rem;
+  background: #eaf3f9;
+  font-size: .8125rem;
+  text-decoration: none;
+}
+.scrape-page-example .tag:hover { text-decoration: underline; }
+.scrape-page-example .scrape-sidebar {
+  background: #f4f8fb;
+}
+.scrape-sidebar h2 { font-size: .9375rem; line-height: 1.25; }
+@container (max-width: 260px) {
+  .scrape-page-example { grid-template-columns: minmax(0, 1fr); }
 }
 .scrape-page-example .is-selected {
   outline: 2px solid #087f82;

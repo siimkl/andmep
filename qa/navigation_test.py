@@ -857,8 +857,9 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
           && [...selectorFields.querySelectorAll('select')].every(select => select.value === '')""")
         assert evaluate("""(() => {
           const counts = {h1: 1, '.quote': 2, '.text': 2, '.author': 2, '.tags': 2, '.tag': 6,
-                          '.tags .tag': 4, '.quote .tag': 4, a: 8, '.quote span a': 2};
+                          '.tags .tag': 4, '.quote .tag': 4, a: 10, '.quote span a': 2};
           const buttons = [...selectorModes.querySelectorAll('button')];
+          const address = document.querySelector('.scrape-browser-address');
           return buttons.length === Object.keys(counts).length && buttons.every(button => {
             button.click();
             const selector = button.dataset.previewSelector;
@@ -867,6 +868,7 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
               && button.getAttribute('aria-pressed') === 'true'
               && selected.length === counts[selector]
               && selected.every(element => element.matches(selector))
+              && !address.classList.contains('is-selected')
               && selectorPreviewNote.textContent.includes(`leiti ${selected.length} element`);
           });
         })()""")
