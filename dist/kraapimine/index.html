@@ -6,7 +6,7 @@
   <meta name="description" content="Veebikraapimise näide. Rakendus küsib lehe HTML-i, leiab sealt tsitaadid ja koostab neist andmetabeli.">
   <title>Veebikraapimine</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styles.css?v=18">
+  <link rel="stylesheet" href="styles.css?v=19">
   <link rel="stylesheet" href="../api-common.css?v=16">
   <link rel="stylesheet" href="../readability.css?v=3">
   <link rel="stylesheet" href="../request-flow.css?v=1">
@@ -244,64 +244,74 @@ Albert Einstein,The world …,change; deep-thoughts; thinking; world,1,https://q
         <p id="reviewProgress" role="status">0 / 5 ülesannet tehtud</p>
       </header>
       <div class="scrape-review-grid">
-        <fieldset class="scrape-review" data-review="source">
-          <legend>1. Sobiva allika valik</legend>
-          <p>Veebis on tulemuste tabel ja samade andmetega ametlik CSV-fail. Tahad kogu tabelit analüüsida.</p>
-          <h3>Millest alustad?</h3>
-          <div class="scrape-review-options">
-            <button type="button" data-answer="html">Loen veebilehe HTML-i.</button>
-            <button type="button" data-answer="csv">Laadin alla CSV-faili.</button>
-            <button type="button" data-answer="copy">Kopeerin read käsitsi.</button>
-          </div>
-          <p class="scrape-review-feedback" role="status" hidden></p>
-        </fieldset>
-        <fieldset class="scrape-review" data-review="tags">
-          <legend>2. Märksõnad õigel real</legend>
-          <p>Iga tsitaadi märksõnad on ühes <code>.tags</code>-alas. Üksiku märksõna klass on <code>.tag</code>.</p>
-          <h3>Milline selektor annab iga tsitaadi kohta ühe terve märksõnade ala?</h3>
-          <div class="scrape-review-options">
-            <button type="button" data-answer=".tags"><code>.tags</code></button>
-            <button type="button" data-answer=".tag"><code>.tag</code></button>
-            <button type="button" data-answer=".quote .tag"><code>.quote .tag</code></button>
-          </div>
-          <p class="scrape-review-feedback" role="status" hidden></p>
-        </fieldset>
-        <fieldset class="scrape-review scrape-review-sequence" data-review="order">
-          <legend>3. Sammude järjekord</legend>
-          <p>Andmed on harjutusveebi kahel lehel. Sul on vaja ühte kontrollitud CSV-faili.</p>
-          <h3>Mis järjekorras töö käib?</h3>
-          <p>Nupule vajutades lisad sammu järjekorda.</p>
-          <div class="scrape-review-options">
-            <button type="button" data-order="check">Kontrollin ridu ja salvestan CSV.</button>
-            <button type="button" data-order="extract">Leian väljad ja koostan lehtede tabelid.</button>
-            <button type="button" data-order="read">Loen lehtede HTML-i.</button>
-            <button type="button" data-order="merge">Liidan lehtede tabelid.</button>
-          </div>
-          <ol id="reviewOrder" class="scrape-review-order" aria-label="Sinu valitud sammud" aria-live="polite"></ol>
-          <p class="scrape-review-feedback" role="status" hidden></p>
-        </fieldset>
-        <fieldset class="scrape-review" data-review="quality">
-          <legend>4. Tabeli kontroll</legend>
-          <p>Selektoritega ja tehisaru abil kogutud tabelis on mõlemas 20 rida.</p>
-          <h3>Kuidas kontrollid, kas tsitaadid said õiged autorid ja märksõnad?</h3>
-          <div class="scrape-review-options">
-            <button type="button" data-answer="count">Loendan mõlema tabeli read uuesti.</button>
-            <button type="button" data-answer="names">Võrdlen veergude nimesid.</button>
-            <button type="button" data-answer="compare">Võrdlen mõnda rida algse veebilehega.</button>
-          </div>
-          <p class="scrape-review-feedback" role="status" hidden></p>
-        </fieldset>
-        <fieldset class="scrape-review" data-review="script">
-          <legend>5. HTML ja JavaScript</legend>
-          <p>Harjutusveebi aadressil <code>/js/</code> näed brauseris tsitaate. Serverist saadud HTML-is leiab <code>.quote</code> null plokki.</p>
-          <h3>Kust tulevad brauseris nähtavad tsitaadiplokid?</h3>
-          <div class="scrape-review-options">
-            <button type="button" data-answer="script">Brauser lisab need JavaScripti abil.</button>
-            <button type="button" data-answer="csv">Brauser loeb siin töölehe CSV-faili.</button>
-            <button type="button" data-answer="selector">Selektor <code>.quote</code> loob plokid.</button>
-          </div>
-          <p class="scrape-review-feedback" role="status" hidden></p>
-        </fieldset>
+        <div class="scrape-review-card">
+          <fieldset class="scrape-review" data-review="source">
+            <legend>1. Sobiva allika valik</legend>
+            <p>Veebis on tulemuste tabel ja samade andmetega ametlik CSV-fail. Tahad kogu tabelit analüüsida.</p>
+            <h3>Millest alustad?</h3>
+            <div class="scrape-review-options">
+              <button type="button" data-answer="html">Loen veebilehe HTML-i.</button>
+              <button type="button" data-answer="csv">Laadin alla CSV-faili.</button>
+              <button type="button" data-answer="copy">Kopeerin read käsitsi.</button>
+            </div>
+            <p class="scrape-review-feedback" role="status" hidden></p>
+          </fieldset>
+        </div>
+        <div class="scrape-review-card">
+          <fieldset class="scrape-review" data-review="tags">
+            <legend>2. Märksõnad õigel real</legend>
+            <p>Iga tsitaadi märksõnad on ühes <code>.tags</code>-alas. Üksiku märksõna klass on <code>.tag</code>.</p>
+            <h3>Milline selektor annab iga tsitaadi kohta ühe terve märksõnade ala?</h3>
+            <div class="scrape-review-options">
+              <button type="button" data-answer=".tags"><code>.tags</code></button>
+              <button type="button" data-answer=".tag"><code>.tag</code></button>
+              <button type="button" data-answer=".quote .tag"><code>.quote .tag</code></button>
+            </div>
+            <p class="scrape-review-feedback" role="status" hidden></p>
+          </fieldset>
+        </div>
+        <div class="scrape-review-card scrape-review-sequence">
+          <fieldset class="scrape-review" data-review="order">
+            <legend>3. Sammude järjekord</legend>
+            <p>Andmed on harjutusveebi kahel lehel. Sul on vaja ühte kontrollitud CSV-faili.</p>
+            <h3>Mis järjekorras töö käib?</h3>
+            <p>Nupule vajutades lisad sammu järjekorda.</p>
+            <div class="scrape-review-options">
+              <button type="button" data-order="check">Kontrollin ridu ja salvestan CSV.</button>
+              <button type="button" data-order="extract">Leian väljad ja koostan lehtede tabelid.</button>
+              <button type="button" data-order="read">Loen lehtede HTML-i.</button>
+              <button type="button" data-order="merge">Liidan lehtede tabelid.</button>
+            </div>
+            <ol id="reviewOrder" class="scrape-review-order" aria-label="Sinu valitud sammud" aria-live="polite"></ol>
+            <p class="scrape-review-feedback" role="status" hidden></p>
+          </fieldset>
+        </div>
+        <div class="scrape-review-card">
+          <fieldset class="scrape-review" data-review="quality">
+            <legend>4. Tabeli kontroll</legend>
+            <p>Selektoritega ja tehisaru abil kogutud tabelis on mõlemas 20 rida.</p>
+            <h3>Kuidas kontrollid, kas tsitaadid said õiged autorid ja märksõnad?</h3>
+            <div class="scrape-review-options">
+              <button type="button" data-answer="count">Loendan mõlema tabeli read uuesti.</button>
+              <button type="button" data-answer="names">Võrdlen veergude nimesid.</button>
+              <button type="button" data-answer="compare">Võrdlen mõnda rida algse veebilehega.</button>
+            </div>
+            <p class="scrape-review-feedback" role="status" hidden></p>
+          </fieldset>
+        </div>
+        <div class="scrape-review-card">
+          <fieldset class="scrape-review" data-review="script">
+            <legend>5. HTML ja JavaScript</legend>
+            <p>Harjutusveebi aadressil <code>/js/</code> näed brauseris tsitaate. Serverist saadud HTML-is leiab <code>.quote</code> null plokki.</p>
+            <h3>Kust tulevad brauseris nähtavad tsitaadiplokid?</h3>
+            <div class="scrape-review-options">
+              <button type="button" data-answer="script">Brauser lisab need JavaScripti abil.</button>
+              <button type="button" data-answer="csv">Brauser loeb siin töölehe CSV-faili.</button>
+              <button type="button" data-answer="selector">Selektor <code>.quote</code> loob plokid.</button>
+            </div>
+            <p class="scrape-review-feedback" role="status" hidden></p>
+          </fieldset>
+        </div>
       </div>
       <button class="ghost-button scrape-review-reset" id="reviewReset" type="button">Proovin lõpuharjutust uuesti</button>
     </section>
