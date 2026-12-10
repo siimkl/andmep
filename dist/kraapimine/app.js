@@ -270,7 +270,7 @@
     await window.playRequestFlow(els.dialogFlowStage, els.dialogFlowStatus, {
       method: "GET",
       format: "HTML",
-      sending: "Rakendus saadab veebiserverisse GET-päringu",
+      sending: "Rakendus küsib veebiserverilt lehe sisu",
       returning: "Veebiserver saadab lehe HTML-i rakendusele",
       processing: "Rakendus teeb igast tsitaadiplokist tabelirea",
       arrived: "Näidistabel on valmis",

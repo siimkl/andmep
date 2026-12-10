@@ -858,8 +858,9 @@ with tempfile.TemporaryDirectory(prefix="andmep-chrome-") as profile:
         before_scrape = json.loads(evaluate("JSON.stringify({step:document.querySelector('.lesson-panel:not([hidden])').dataset.lesson,hidden:stageCard.hidden,pending:document.querySelector('.lab-grid').classList.contains('result-pending')})"))
         assert before_scrape == {"step": "3", "hidden": True, "pending": True}, before_scrape
         assert evaluate("currentStepLabel.textContent") == "SAMM 3 / 5"
-        assert evaluate("""firstRequestExample.textContent === 'GET https://quotes.toscrape.com/page/1/'
+        assert evaluate("""firstRequestExample.textContent === 'read_html("https://quotes.toscrape.com/page/1/")'
           && flowDialog.querySelector('.request-client b').textContent === 'Rakendus'
+          && flowDialog.querySelector('[data-flow-method]').textContent === 'GET'
           && flowDialog.querySelector('[data-flow-format]').textContent === 'HTML'""")
         run_dialog_step(3)
         wait_for_counter("SAMM 4 / 5")

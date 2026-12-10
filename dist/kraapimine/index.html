@@ -146,8 +146,8 @@
         </section>
 
         <section class="lesson-panel" data-lesson="3" hidden>
-          <div class="control-title"><span>03</span><div><h3>Esimese lehe andmed</h3><p>Rakendus saadab esimese lehe aadressile GET-päringu ja veebiserver vastab lehe HTML-iga. Kui vastus jõuab tagasi, leiab rakendus sinu valitud selektoritega iga tsitaadiploki ja loeb sellest andmed ühele tabelireale.</p></div></div>
-          <pre class="code-block"><code id="firstRequestExample">GET https://quotes.toscrape.com/page/1/</code></pre>
+          <div class="control-title"><span>03</span><div><h3>Esimese lehe andmed</h3><p>Töölehel loed lehe HTML-i funktsiooniga <code>read_html()</code>. Kui annad funktsioonile veebiaadressi, saadab see GET-päringu ehk küsib veebiserverilt selle lehe sisu. Sama päringumeetodit kasutasid ka API-praktikumides.</p></div></div>
+          <pre class="code-block"><code id="firstRequestExample">read_html("https://quotes.toscrape.com/page/1/")</code></pre>
           <div class="scrape-demo">
             <h4>HTML-ist tabelilahtrisse</h4>
             <ol class="scrape-data-flow">
@@ -159,7 +159,7 @@
           </div>
           <details class="export-example">
             <summary>Tekst ja lingi aadress töölehel</summary>
-            <p><code>read_html()</code> loeb lehe HTML-i. <code>html_elements()</code> leiab elemendid ja <code>html_text2()</code> võtab neist nähtava teksti. Pärast jutumärkide ja sildi „Tags:” eemaldamist saad väljad <code>tibble()</code>-iga tabelisse panna.</p>
+            <p><code>html_elements()</code> leiab HTML-ist elemendid ja <code>html_text2()</code> võtab neist nähtava teksti. Pärast jutumärkide ja sildi „Tags:” eemaldamist saad väljad <code>tibble()</code>-iga tabelisse panna.</p>
             <p>Autorilingi nähtav tekst on „about”. <code>html_attr("href")</code> annab aadressiosa <code>/author/Albert-Einstein</code>. Kui lisad lehe põhiaadressi, saad <a href="https://quotes.toscrape.com/author/Albert-Einstein" target="_blank" rel="noopener noreferrer">autori lehe täisaadressi</a>. <code>unique()</code> sobib eraldi autorilinkide loendi jaoks.</p>
           </details>
           <div class="next-action-guide"><button class="primary-button" type="button" data-run="3"><span>Kuva esimese lehe näidis</span></button></div>
@@ -367,7 +367,7 @@ Albert Einstein,The world …,change; deep-thoughts; thinking; world,1,https://q
   <dialog class="flow-dialog" id="flowDialog" aria-labelledby="flowDialogTitle" aria-describedby="flowDialogDescription">
     <div class="flow-dialog-shell">
       <div class="flow-dialog-head">
-        <div><h2 id="flowDialogTitle">HTML-ist andmetabeliks</h2><p id="flowDialogDescription">GET-päring liigub rakendusest veebiserverisse. Kui lehe HTML jõuab tagasi rakendusse, leiab rakendus sinu valitud selektorite abil tsitaadid.</p></div>
+        <div><h2 id="flowDialogTitle">HTML-ist andmetabeliks</h2><p id="flowDialogDescription">GET tähistab siin lehe sisu päringut. Server saadab vastuseks HTML-i, millest rakendus leiab sinu valitud selektoritega tsitaadid.</p></div>
         <div class="flow-status" role="status" aria-live="polite"><span>PÄRINGU OLEK</span><b id="dialogFlowStatus">Valmistab päringut ette</b></div>
       </div>
       <div class="request-flow" id="dialogFlowStage" data-processing-side="client" aria-hidden="true">
@@ -375,11 +375,11 @@ Albert Einstein,The world …,change; deep-thoughts; thinking; world,1,https://q
         <div class="request-node request-server"><span class="request-icon">&lt;/&gt;</span><small>Harjutusveeb</small><b id="dialogApiName">/page/1/</b></div>
         <div class="request-wires">
           <div class="request-lane request-lane--outbound">
-            <b>Päring serverile</b>
+            <b>Lehe sisu päring</b>
             <div class="request-track"><span class="request-trail"></span><span class="request-packet-track"><span class="request-packet" data-flow-method>GET</span></span></div>
           </div>
           <div class="request-lane request-lane--response">
-            <b>Vastus kliendile</b>
+            <b>Lehe HTML</b>
             <div class="request-track"><span class="request-trail"></span><span class="request-packet-track"><span class="request-packet" data-flow-format>HTML</span></span></div>
           </div>
         </div>
@@ -390,6 +390,6 @@ Albert Einstein,The world …,change; deep-thoughts; thinking; world,1,https://q
   </dialog>
   <script src="../api-nav.js?v=2"></script>
   <script src="../request-flow.js?v=1"></script>
-  <script src="app.js?v=20"></script>
+  <script src="app.js?v=21"></script>
 </body>
 </html>
