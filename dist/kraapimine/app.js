@@ -13,14 +13,14 @@
   ];
 
   const completedLabels = [
-    "Allika hinnang on kinnitatud",
+    "Andmeallikas üle vaadatud",
     "Selektorid kinnitatud",
     "Esimese lehe päring vaadatud",
     "Teise lehe päring vaadatud"
   ];
 
   const initialLabels = [
-    "Kinnita allika hinnang",
+    "Edasi selektorite juurde",
     "Kinnita selektorid",
     "Näita esimese lehe päringut",
     "Näita teise lehe päringut"
@@ -176,7 +176,7 @@
     const inputs = $$("input[type=\"checkbox\"]", els.permissionChecklist);
     const checked = inputs.filter((input) => input.checked).length;
     const ready = checked === inputs.length;
-    els.permissionFeedback.textContent = `${checked}/${inputs.length} asjaolu läbi vaadatud.`;
+    els.permissionFeedback.textContent = `Läbi vaadatud ${checked} / ${inputs.length} punkti.`;
     els.permissionFeedback.className = `selection-feedback ${ready ? "success" : ""}`;
     $('[data-run="1"]').disabled = !ready;
   }

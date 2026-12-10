@@ -48,16 +48,28 @@
         </div>
 
         <section class="lesson-panel active" data-lesson="1">
-          <div class="control-title"><span>01</span><div><h3>Andmeallika hindamine</h3><p>Kui andmed on saadaval failina või API kaudu, on neid sageli lihtsam sealt võtta. Selles näites tulevad tsitaadid veebilehe HTML-ist. Enne päringut saad üle vaadata, milleks leht on mõeldud ja milliseid andmeid sealt vajad.</p></div></div>
+          <div class="control-title"><span>01</span><div><h3>Andmeallika hindamine</h3><p>Enne esimest päringut vaatame, kas harjutusveeb sobib tsitaatide kogumiseks.</p></div></div>
           <fieldset class="scrape-checklist" id="permissionChecklist">
-            <legend>Märkeruutudega saad järge pidada, millised asjaolud on üle vaadatud.</legend>
-            <label><input type="checkbox"><span><b>Andmete vorming</b><small>Selles harjutuses loetakse tsitaadikirjed veebilehe HTML-ist.</small></span></label>
-            <label><input type="checkbox"><span><b>Harjutusveebi otstarve</b><small>Quotes to Scrape on loodud veebikraapimise harjutamiseks.</small></span></label>
-            <label><input type="checkbox"><span><b>Ligipääs ja kasutamine</b><small>Kasutustingimused ja luba aitavad otsustada, kas andmeid võib koguda ja kasutada. Failist <code>robots.txt</code> leiad veebirobotitele mõeldud juhised.</small></span></label>
-            <label><input type="checkbox"><span><b>Kogumise maht</b><small>Selles näites piisab kahest lehest. Töölehel on päringute vahel paus.</small></span></label>
+            <legend>Märkeruutudega saad järge pidada, millised punktid oled läbi vaadanud.</legend>
+            <label>
+              <input type="checkbox">
+              <span><b>Kust andmed kätte saab?</b><small>Kui samad andmed on saadaval allalaaditava failina või API kaudu, on neid sageli lihtsam sealt lugeda. Selles harjutuses loeme andmed lehe HTML-ist.</small></span>
+            </label>
+            <label>
+              <input type="checkbox">
+              <span><b>Miks sobib Quotes to Scrape?</b><small>See veebileht on loodud kraapimise harjutamiseks. Iga tsitaadi tekst, autor ja märksõnad on ühes plokis.</small></span>
+            </label>
+            <label>
+              <input type="checkbox">
+              <span><b>Mida kontrollida teistel veebilehtedel?</b><small>Kasutustingimustest saab vaadata, millised reeglid kehtivad andmete kogumisele ja kasutamisele. Kui veebilehel on fail <code>robots.txt</code>, annab see robotitele juhiseid, milliseid aadresse külastada või vältida.</small></span>
+            </label>
+            <label>
+              <input type="checkbox">
+              <span><b>Kui mitu lehte on vaja?</b><small>Selle näite jaoks piisab kahest lehest. Töölehel jääb kahe päringu vahele üks sekund.</small></span>
+            </label>
           </fieldset>
-          <p class="selection-feedback" id="permissionFeedback" aria-live="polite">0/4 asjaolu läbi vaadatud.</p>
-          <div class="next-action-guide"><button class="primary-button" type="button" data-run="1" disabled><span>Kinnita allika hinnang</span></button></div>
+          <p class="selection-feedback" id="permissionFeedback" aria-live="polite">Läbi vaadatud 0 / 4 punkti.</p>
+          <div class="next-action-guide"><button class="primary-button" type="button" data-run="1" disabled><span>Edasi selektorite juurde</span></button></div>
         </section>
 
         <section class="lesson-panel" data-lesson="2" hidden>
@@ -302,6 +314,6 @@
   </dialog>
   <script src="../api-nav.js?v=2"></script>
   <script src="../request-flow.js?v=1"></script>
-  <script src="app.js?v=22"></script>
+  <script src="app.js?v=23"></script>
 </body>
 </html>
