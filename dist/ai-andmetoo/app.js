@@ -307,7 +307,6 @@ function invalidateFrom(stage) {
   }
   if (changed) {
     state.maxUnlocked = Math.min(state.maxUnlocked, stage);
-    $("#resultSection").hidden = true;
     showToast("Muutsid varasemat valikut. Vaata mõjutatud etapid üle ja kinnita need uuesti.");
   }
   updateNavigation();
@@ -705,14 +704,14 @@ const dialogMessages = {
     ]
   },
   4: {
-    title: "Mudeli paranduskava kinnitatud",
+    title: "Mudeli paranduskava ülevaade",
     startLabel: "VASTUTUS",
     start: "Valisid, kelle ülesanne on juhist ja andmeid hallata.",
     middleLabel: "PARANDUSKAVA",
     middle: "Määrasid ülevaatamise sageduse ja vaidlustamise korra.",
     endLabel: "KONTROLLMATERJALID",
     end: "Valisid materjalid, mille alusel saab parandusi kontrollida.",
-    continueText: "Mudeli paranduskava juurde",
+    continueText: "Lõpeta harjutus",
     sections: [
       {
         title: "Kuidas kontrollida parandust?",
@@ -800,37 +799,6 @@ function completeStage(stage) {
     $("#dialogTitle").focus({ preventScroll: true });
     dialog.scrollTop = 0;
   }
-  if (stage === 4) renderResults();
-}
-
-function renderResults() {
-  const metrics = calculateLabelMetrics();
-  const alignedReviews = outputCases.filter((item, index) => state.reviews[index] === expectedReview(item)).length;
-  const tradeoffs = [
-    ["Märgenduse vastavus juhisele", `Kinnitatud juhisele vastas ${metrics.aligned} märgendit ${labelCases.length}-st.`],
-    ["Puudulik või vastuoluline info", `Sinu märgendite järgi vajab andmete täiendamist ${metrics.supplement} kirjet ning inimese ülevaatust ${metrics.review} kirjet.`],
-    ["Kontrollkirjete hinnangud", `Harjutuse kontrolliga kattus ${alignedReviews} hinnangut ${outputCases.length}-st.`],
-    ["Vaidlustusest paranduse kavandamiseni", state.appeal === "owned"
-      ? "Sinu valitud korras lisatakse parandus seirelogisse. Logi põhjal saab otsustada, mida juhises, treeningandmetes või kontrollkirjetes muuta."
-      : "Sinu valitud kord jätab lahtiseks, kuidas jõuab vaidlustuse põhjus ameti seirelogisse ja järgmisse märgendusvooru."]
-  ];
-  $("#tradeoffList").innerHTML = tradeoffs.map(([heading, text]) => `<article><b>${heading}</b><p>${text}</p></article>`).join("");
-
-  const choices = $$("#ownershipGrid select, #maintenanceCadence, #appealPolicy").map(confirmedRuleSection);
-  choices.push({
-    title: "Säilitatavad materjalid",
-    text: $$("#exitAssets input:checked").map(input => input.closest("label").querySelector("b").textContent).join(", ")
-  });
-  $("#planSummary").replaceChildren(...choices.map(({ title, text }) => {
-    const row = document.createElement("div");
-    const term = document.createElement("dt");
-    const description = document.createElement("dd");
-    term.textContent = title;
-    description.textContent = text;
-    row.append(term, description);
-    return row;
-  }));
-  $("#resultSection").hidden = false;
 }
 
 let toastTimer;
@@ -854,7 +822,6 @@ function resetSimulation() {
   state.cadence = ""; state.appeal = ""; state.assets.clear();
   $$('input[type="checkbox"], input[type="radio"]').forEach(input => { input.checked = false; });
   $$('select').forEach(select => { select.selectedIndex = 0; });
-  $("#resultSection").hidden = true;
   updateNavigation(); updateControls();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -994,7 +961,7 @@ $("#dialogContinue").addEventListener("click", () => {
   $("#impactDialog").close();
   if (stage === 2) focusImpactSummary();
   else if (stage < 4) showStage(stage + 1);
-  else $("#resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
+  else showToast("Harjutus lõpetatud.");
 });
 
 $("#resetButton").addEventListener("click", resetSimulation);
