@@ -97,10 +97,10 @@ function caseDataHtml(item) {
 }
 
 const stageCopy = {
-  1: "Andmed ja märgendusjuhis",
+  1: "Kujunda andmed ja märgendusjuhis",
   2: "Treeningkirjete märgendamine",
-  3: "Soovituste hindamine",
-  4: "Paranduskava koostamine"
+  3: "Treeningandmetel põhineva mudeli hindamine",
+  4: "Treeningandmetel põhineva mudeli paranduskava"
 };
 
 const state = {
@@ -380,7 +380,7 @@ function renderLabelCase() {
     $$("#labelActions button").forEach(button => { button.disabled = true; button.classList.remove("selected"); });
   } else {
     const item = labelCases[state.labels.length];
-    container.innerHTML = `<div class="case-top"><span>${item.id} · ${state.labels.length + 1}/${labelCases.length}</span><b>MÄRGENDAMISÜLESANNE</b></div><h4>${item.title}</h4>${caseDataHtml(item)}<p class="case-prompt">Milline märgend sobib märgendusjuhise järgi?</p><div class="case-meta"><span>${selectedFieldNames().length} nähtavat välja</span></div>`;
+    container.innerHTML = `<div class="case-top"><span>${item.id} · ${state.labels.length + 1}/${labelCases.length}</span><b>TÖÖOTSIJA KIRJE</b></div><h4>${item.title}</h4>${caseDataHtml(item)}<p class="case-prompt">Milline märgend sobib märgendusjuhise järgi?</p><div class="case-meta"><span>${selectedFieldNames().length} nähtavat välja</span></div>`;
     actions.hidden = false;
     explanation.hidden = true;
     const labelingReady = Boolean(state.labelRule && state.disagreement);
@@ -684,11 +684,11 @@ const dialogMessages = {
   1: {
     title: "Andmete ja juhise kokkuvõte",
     startLabel: "ANDMEVÄLJAD",
-    start: "Otsustasid, millist viit välja märgendaja iga kirje juures näeb.",
+    start: "Märgendaja näeb iga kirje juures viit välja.",
     middleLabel: "MÄRGENDID",
-    middle: "Juhis aitab valida kirje andmete põhjal ühe viiest märgendist.",
+    middle: "Valida saab viie märgendi vahel.",
     endLabel: "JÄRGMINE ETAPP",
-    end: "Järgmisena saad juhise järgi viis treeningkirjet märgendada.",
+    end: "Kinnitatud juhise järgi märgendatakse viis kirjet.",
     continueText: "Märgendamise juurde"
   },
   2: {
@@ -696,27 +696,27 @@ const dialogMessages = {
     startLabel: "TREENINGKIRJED",
     start: "Valisid viiele kirjele märgendi.",
     middleLabel: "TREENINGANDMED",
-    middle: "Iga valitud märgend jääb oma treeningkirje juurde.",
+    middle: "Valitud märgendid jäävad selles harjutuses treeningkirjete juurde.",
     endLabel: "KONTROLLKIRJED",
-    end: "Iga kontrollkirje näidissoovitus tuleb sellega seotud treeningkirje märgendist.",
+    end: "Nende põhjal loob näidismudel kontrollkirjetele soovitused.",
     continueText: "Märgenduse kokkuvõtte juurde",
     sections: [
-      { title: "Märgendusvea mõju", text: "Kui treeningkirje sai vale märgendi, kandub sama märgend näidissoovitusse. Järgmisel etapil saad vaadata, kas soovitus sobib kontrollkirje andmetega." }
+      { title: "Märgenditest mudeli soovitusteni", text: "Märgistatud kirjetest moodustuvad treeningandmed. Harjutuse näidismudel kannab treeningkirje märgendi seotud kontrollkirje soovitusse, mistõttu kandub sinna edasi ka märgendusviga." }
     ]
   },
   4: {
-    title: "Paranduskava kinnitatud",
+    title: "Mudeli paranduskava kinnitatud",
     startLabel: "VASTUTUS",
     start: "Valisid, kelle ülesanne on juhist ja andmeid hallata.",
     middleLabel: "PARANDUSKAVA",
     middle: "Määrasid ülevaatamise sageduse ja vaidlustamise korra.",
     endLabel: "KONTROLLMATERJALID",
     end: "Valisid materjalid, mille alusel saab parandusi kontrollida.",
-    continueText: "Paranduskava juurde",
+    continueText: "Mudeli paranduskava juurde",
     sections: [
       {
         title: "Kuidas kontrollida parandust?",
-        text: "Kui leidsid vea, saad selle juhtumi jätta kontrollkirjeks. Uues versioonis saad sama kirje abil vaadata, kas viga kordub."
+        text: "Hindamisel leitud vea põhjal saab koostada kontrollkirje. Sama kirje abil saab järgmises versioonis kontrollida, kas viga kordub."
       },
     ]
   }

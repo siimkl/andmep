@@ -382,3 +382,177 @@ button{font-size:1rem}
   .stepper .step b { font-size: .875rem; }
   .plan-summary > div { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Erista märgendusjuhis aktiivsest märgendamisülesandest. */
+.label-guide {
+  margin: 20px 0 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #8fc7c5;
+  border-left: 5px solid var(--teal);
+  background: #edf9f7;
+  box-shadow: 0 8px 20px rgba(7, 127, 131, .08);
+}
+.label-guide summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 16px;
+  list-style: none;
+  background: #dff3f1;
+}
+.label-guide summary::-webkit-details-marker { display: none; }
+.guide-summary-copy {
+  display: grid;
+  gap: 3px;
+}
+.guide-summary-copy small {
+  color: #087f83;
+  font-size: .62rem;
+  font-weight: 900;
+  letter-spacing: .12em;
+}
+.guide-summary-copy strong {
+  color: #102f55;
+  font-size: .96rem;
+}
+.guide-summary-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 9px;
+  border: 1px solid #8fc7c5;
+  border-radius: 999px;
+  color: #28686b;
+  background: #fff;
+  font-size: .67rem;
+  font-style: normal;
+  font-weight: 800;
+}
+.guide-summary-meta::after {
+  content: "−";
+  font-size: .9rem;
+  line-height: 1;
+}
+.label-guide:not([open]) .guide-summary-meta::after { content: "+"; }
+.label-guide > div {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 12px 14px 14px;
+  border-top: 1px solid #a9d2d0;
+}
+.label-guide article {
+  border-top: 1px solid #d5e5e4;
+  border-right: 1px solid #d5e5e4;
+  border-bottom: 1px solid #d5e5e4;
+}
+.label-guide article:last-child { grid-column: 1 / -1; }
+
+.labeling-progress {
+  align-items: center;
+  margin: 28px 0 9px;
+  padding: 13px 14px;
+  border: 1px solid #efb78f;
+  border-left: 5px solid var(--orange);
+  border-radius: 12px;
+  color: #173f73;
+  background: #fff4ea;
+}
+.labeling-progress > span {
+  display: grid;
+  gap: 3px;
+}
+.labeling-progress > span small {
+  color: #c84e0a;
+  font-size: .62rem;
+  font-weight: 900;
+  letter-spacing: .12em;
+}
+.labeling-progress > span strong {
+  color: #102f55;
+  font-size: .88rem;
+}
+.labeling-progress > b {
+  padding: 6px 9px;
+  border: 1px solid #efc3a4;
+  border-radius: 999px;
+  background: #fff;
+  color: #9c4314;
+  font-size: .68rem;
+}
+.decision-stage[data-stage="2"] .case-card {
+  border: 2px solid #df7a3a;
+  background: #fffdfb;
+  box-shadow: 0 10px 24px rgba(200, 78, 10, .1);
+}
+.decision-stage[data-stage="2"] .case-card .case-top b {
+  color: #b34209;
+  background: #ffeadc;
+}
+.decision-stage[data-stage="2"] .case-card .case-prompt {
+  margin-top: 15px;
+  padding: 11px 12px;
+  border-left: 4px solid var(--orange);
+  border-radius: 8px;
+  color: #173f73;
+  background: #fff4ea;
+  font-weight: 800;
+}
+
+@media (max-width: 680px) {
+  .label-guide summary { padding: 12px; }
+  .label-guide > div { grid-template-columns: minmax(0, 1fr); padding: 10px; }
+  .label-guide article:last-child { grid-column: auto; }
+  .labeling-progress { align-items: flex-start; }
+  .labeling-progress > b { white-space: nowrap; }
+}
+
+/* Näita, kuidas eelmise etapi märgenditest jõutakse mudeli soovitusteni. */
+.model-training-explainer {
+  border-left-color: #2f60a0;
+  background: #eef5fa;
+}
+.model-lineage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 7px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.model-lineage > span {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  padding: 9px 7px;
+  border: 1px solid #b8cfdd;
+  border-radius: 9px;
+  background: #fff;
+  text-align: center;
+}
+.model-lineage small {
+  color: #e85f14;
+  font: 800 .62rem "DM Mono", monospace;
+}
+.model-lineage b {
+  overflow-wrap: anywhere;
+  color: #173f73;
+  font-size: .68rem;
+  line-height: 1.25;
+}
+.model-lineage i {
+  color: #2f60a0;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 900;
+}
+.model-training-explainer > p {
+  padding-top: 11px;
+  border-top: 1px solid #c5d8e3;
+}
+
+@media (max-width: 680px) {
+  .model-lineage { grid-template-columns: minmax(0, 1fr); }
+  .model-lineage i { justify-self: center; transform: rotate(90deg); }
+}
