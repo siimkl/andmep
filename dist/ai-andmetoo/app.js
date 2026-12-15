@@ -961,7 +961,11 @@ $("#dialogContinue").addEventListener("click", () => {
   $("#impactDialog").close();
   if (stage === 2) focusImpactSummary();
   else if (stage < 4) showStage(stage + 1);
-  else showToast("Harjutus lõpetatud.");
+  else {
+    showToast("Harjutus lõpetatud.");
+    window.scrollTo({ top: 0, behavior: "instant" });
+    $("#resetButton").focus({ preventScroll: true });
+  }
 });
 
 $("#resetButton").addEventListener("click", resetSimulation);
